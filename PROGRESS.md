@@ -606,3 +606,10 @@ Home e Idraulico sono più corti di 90 s già in origine: il loop prende quasi t
 
 **Da provare a mano sul telefono**
 - Nuovo APK di test: musica della Home all'avvio, effetti, passaggio ai giochi, ripresa dopo un annuncio e dal background.
+
+
+## Consolidamento 03 — 27 novembre 2026
+
+Monorepo definitivo nella root Progetti; originali e impostazioni temporanee preservati fuori dal repository.
+Recuperati i prompt locali e i quattro WAV sorgente (ignorati da Git). Nessun cambiamento applicativo.
+Nuove verifiche e problemi aperti nel [Report 03](../x-Comuni/Audit/03_Report.md).
