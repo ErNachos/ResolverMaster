@@ -1,5 +1,14 @@
 # PROGRESS — Resolver Master
 
+## 27/11/2026 - Consolidamento 02 (copia isolata)
+
+CROSS-005: callback rewarded associate al singolo tentativo; tre casi riproducevano un premio o una chiusura causati dall'annuncio precedente. Aggiunto controllo I/O sintetico su file bloccato e retry idempotente.
+Le versioni osservate sono preservate, senza bump. Sorgenti originali conservati.
+Esiti, comandi, artefatti, limiti Android e gate GitHub nel
+[report consolidato](../x-Comuni/Audit/02_Report_Consolidamento.md).
+Nessuna attestazione di prontezza per produzione.
+
+
 ## Update ErNa-001 — Struttura base (2026-11-17)
 
 **Fatto**

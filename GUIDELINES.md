@@ -184,3 +184,10 @@
 - PG-001: Pino (§4, §7a, §9, §10, §11); nel Core "Sei bloccato" (`IsStuck`, `StuckIsLost`), `ShowsMessages`, `SwipeGesture`/`SwipeArea`, `SdfArt` (da Traffic jam), terreno di neve e sfondi Distesa di ghiaccio e Aurora, 7 temi.
 - TJ-001: Traffic jam (§4, §7a, §7b, §9, §10, §11); spostati nel Core `StoryBook.Build`, `BoardFrame`, mosse gratuite, "Mosse finite", `StateIndex`, 5 temi.
 - ErNa-003: capitoli da 9 livelli, sblocco e id stabili nel Core (§7b); pulsante d'azione opzionale e messaggi brevi nella schermata di gioco (§7b); `Decoration` (§9); nuove regole e controlli dell'Idraulico (§10, `docs/idraulico-regole.md`); anteprime aggiornate (§11).
+
+## Consolidamento 02 - 27/11/2026
+
+Il controller rewarded associa le callback al tentativo che le registra: quelle di un annuncio
+precedente non possono premiare o concludere il successivo (CROSS-005). Varianti di ID,
+economia e benefici restano quelli documentati sopra. Contratti e risultati:
+[report 02](../x-Comuni/Audit/02_Report_Consolidamento.md).

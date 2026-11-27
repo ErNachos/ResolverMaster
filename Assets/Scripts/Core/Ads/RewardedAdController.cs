@@ -49,6 +49,7 @@ namespace ResolverMaster.Core.Ads
         readonly float _watchdogSeconds, _retrySeconds;
 
         bool _started, _showing, _earned, _ended, _failed;
+        long _showAttempt;
         int _endTicks;
         float _focusTime, _retryIn = -1f;
         Action _onRewarded, _onFailedOrClosed;
@@ -96,7 +97,13 @@ namespace ResolverMaster.Core.Ads
             _onRewarded = onRewarded;
             _onFailedOrClosed = onFailedOrClosed;
             _host?.AdStarted();
-            _provider.Show(OnEarned, OnClosed, OnFailed);
+            // A callback is valid only for the show that registered it. The SDK may deliver
+            // a previous ad's callbacks after the next ad has already started.
+            long attempt = ++_showAttempt;
+            _provider.Show(
+                () => { if (attempt == _showAttempt) OnEarned(); },
+                () => { if (attempt == _showAttempt) OnClosed(); },
+                () => { if (attempt == _showAttempt) OnFailed(); });
         }
 
         void OnEarned()
