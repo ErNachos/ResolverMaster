@@ -63,6 +63,10 @@ namespace ResolverMaster.Core.UI.Screens
                 () => ctx.Data.settings.vibration, v => ctx.Data.settings.vibration = v, "icon_vibration", "icon_vibration", true);
             screen._refreshToggles = () => { music(); sound(); vibration(); };
 
+            var policy = ui.SecondaryButton("PrivacyPolicy", layout.Body, PrivacyPolicy.Key, out _);
+            UiFactory.Layout((RectTransform)policy.transform, preferredHeight: s.buttonHeight);
+            policy.onClick.AddListener(() => Application.OpenURL(PrivacyPolicy.Url(ctx.Loc.Current)));
+
             // ---- ErNa-013: privacy options (UMP), below the window ----
             screen._privacy = ui.SecondaryButton("PrivacyOptions", layout.Body, LocKeys.SettingsPrivacy, out _);
             UiFactory.Layout((RectTransform)screen._privacy.transform, preferredHeight: s.buttonHeight);

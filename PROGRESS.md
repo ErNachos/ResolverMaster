@@ -613,3 +613,11 @@ Home e Idraulico sono più corti di 90 s già in origine: il loop prende quasi t
 Monorepo definitivo nella root Progetti; originali e impostazioni temporanee preservati fuori dal repository.
 Recuperati i prompt locali e i quattro WAV sorgente (ignorati da Git). Nessun cambiamento applicativo.
 Nuove verifiche e problemi aperti nel [Report 03](../x-Comuni/Audit/03_Report.md).
+
+
+## Consolidamento 04 — 28 novembre 2026
+
+Policy ufficiali IT/EN integrate nelle Impostazioni; comando separato dalle opzioni UMP. Revoca: blocco di nuove richieste e invalidazione di annunci precaricati/caricamenti obsoleti. Premi, ID, frequenze e pubblico preservati.
+Salvataggi: temporaneo con flush, backup dell'ultimo principale valido, recupero e protezione da scritture di versioni future. Schema e nome file invariati; fixture e copie di test isolate dai dati reali.
+EditMode: 87 pass, 0 fail, 0 skip; validatore e build di verifica riusciti. Le verifiche SDK/dispositivo non sono sostituite dai test locali.
+Stato e decisioni nel [Report 04](../x-Comuni/Audit/04_Report.md); [checklist Android](../x-Comuni/Guide/04_Checklist_Android.md).

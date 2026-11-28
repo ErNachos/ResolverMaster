@@ -116,3 +116,5 @@ theme.thaw.name = Thaw
 theme.glacier.name = Glacier
 theme.pole.name = Pole
 theme.aurora.name = Northern lights
+
+settings.privacy_policy = Privacy policy

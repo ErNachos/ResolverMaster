@@ -116,3 +116,5 @@ theme.thaw.name = Disgelo
 theme.glacier.name = Ghiacciaio
 theme.pole.name = Polo
 theme.aurora.name = Aurora
+
+settings.privacy_policy = Informativa sulla privacy

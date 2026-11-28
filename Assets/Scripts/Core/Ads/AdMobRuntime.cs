@@ -18,6 +18,8 @@ namespace ResolverMaster.Core.Ads
     {
         readonly ConcurrentQueue<Action> _mainThread = new ConcurrentQueue<Action>();
         RewardedAdController _controller;
+        AdMobRewardedProvider _provider;
+        bool _initialized;
         BuildKind _kind;
         AdConfig _config;
         bool _initStarted, _hasFocus = true;
@@ -35,6 +37,7 @@ namespace ResolverMaster.Core.Ads
             rt._kind = kind;
             rt._config = config;
             var provider = new AdMobRewardedProvider(AdMobIds.RewardedUnitId(kind), rt.Post);
+            rt._provider = provider;
             rt._controller = new RewardedAdController(provider, host, config.adWatchdogSeconds, config.loadRetrySeconds);
             return rt;
         }
@@ -69,15 +72,13 @@ namespace ResolverMaster.Core.Ads
             if (error != null)
             {
                 Debug.LogWarning($"AdMob: consent update failed ({error.ErrorCode}): {error.Message}. Ads only with an earlier consent.");
-                if (ConsentInformation.CanRequestAds()) InitializeAds();
-                Changed?.Invoke();
+                ApplyConsent(discardLoaded: true);
                 return;
             }
             ConsentForm.LoadAndShowConsentFormIfRequired(formError => Post(() =>
             {
                 if (formError != null) Debug.LogWarning($"AdMob: consent form not shown ({formError.ErrorCode}): {formError.Message}");
-                if (ConsentInformation.CanRequestAds()) InitializeAds();
-                Changed?.Invoke();
+                ApplyConsent(discardLoaded: true);
             }));
         }
 
@@ -85,7 +86,20 @@ namespace ResolverMaster.Core.Ads
         {
             if (_initStarted) return;
             _initStarted = true;
-            MobileAds.Initialize(_ => Post(() => _controller.Start()));
+            MobileAds.Initialize(_ => Post(() =>
+            {
+                _initialized = true;
+                ApplyConsent();
+            }));
+        }
+
+        void ApplyConsent(bool discardLoaded = false)
+        {
+            if (discardLoaded) _provider.Discard();
+            if (!ConsentInformation.CanRequestAds()) _controller.Stop();
+            else if (_initialized) _controller.Start();
+            else InitializeAds();
+            Changed?.Invoke();
         }
 
         public bool PrivacyOptionsRequired =>
@@ -96,8 +110,7 @@ namespace ResolverMaster.Core.Ads
             ConsentForm.ShowPrivacyOptionsForm(error => Post(() =>
             {
                 if (error != null) Debug.LogWarning($"AdMob: privacy options form ({error.ErrorCode}): {error.Message}");
-                if (ConsentInformation.CanRequestAds()) InitializeAds();
-                Changed?.Invoke();
+                ApplyConsent(discardLoaded: true);
                 done?.Invoke();
             }));
         }
@@ -126,6 +139,7 @@ namespace ResolverMaster.Core.Ads
         readonly string _unitId;
         readonly Action<Action> _post;
         RewardedAd _ad;
+        long _loadVersion;
 
         public AdMobRewardedProvider(string unitId, Action<Action> post)
         {
@@ -133,16 +147,28 @@ namespace ResolverMaster.Core.Ads
             _post = post;
         }
 
-        public bool IsReady => _ad != null && _ad.CanShowAd();
+        public bool IsReady => ConsentInformation.CanRequestAds() && _ad != null && _ad.CanShowAd();
 
         public bool IsLoading { get; private set; }
 
+        public void Discard()
+        {
+            ++_loadVersion;
+            IsLoading = false;
+            _ad?.Destroy();
+            _ad = null;
+        }
+
         public void Load(Action<bool> done)
         {
+            if (!ConsentInformation.CanRequestAds()) { done?.Invoke(false); return; }
+            long version = ++_loadVersion;
             IsLoading = true;
             RewardedAd.Load(_unitId, new AdRequest(), (ad, error) => _post(() =>
             {
+                if (version != _loadVersion) { ad?.Destroy(); return; }
                 IsLoading = false;
+                if (!ConsentInformation.CanRequestAds()) { ad?.Destroy(); done?.Invoke(false); return; }
                 if (error != null || ad == null)
                 {
                     Debug.LogWarning("AdMob: rewarded ad not loaded: " + (error != null ? error.GetMessage() : "no ad"));
@@ -159,7 +185,7 @@ namespace ResolverMaster.Core.Ads
         {
             var ad = _ad;
             _ad = null;   // one show per ad: the next one is loaded after it
-            if (ad == null || !ad.CanShowAd())
+            if (!ConsentInformation.CanRequestAds() || ad == null || !ad.CanShowAd())
             {
                 ad?.Destroy();
                 failed?.Invoke();

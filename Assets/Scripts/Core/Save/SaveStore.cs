@@ -20,29 +20,28 @@ namespace ResolverMaster.Core.Save
         /// <summary>The store used by the app: persistentDataPath/save.json.</summary>
         public static SaveStore Default() => new SaveStore(System.IO.Path.Combine(Application.persistentDataPath, FileName));
 
+        public bool IsReadOnly { get; private set; }
+
         public SaveData Load()
         {
-            try
+            IsReadOnly = false;
+            foreach (string candidate in new[] { Path, Path + ".tmp", Path + ".bak" })
             {
-                return File.Exists(Path) ? SaveSerializer.FromJson(File.ReadAllText(Path, Encoding.UTF8)) : new SaveData();
+                if (ResilientSaveFile.TryReadVersion(candidate, out var version) && version > SaveData.CurrentVersion) IsReadOnly = true;
+                if (!ResilientSaveFile.TryRead(candidate, out var json)) continue;
+                var data = SaveSerializer.FromJson(json);
+                IsReadOnly |= data.version > SaveData.CurrentVersion;
+                return data;
             }
-            catch (Exception e)
-            {
-                Debug.LogWarning("SaveStore: cannot read the save, defaults used. " + e.Message);
-                return new SaveData();
-            }
+            return new SaveData();
         }
 
         public bool Save(SaveData data)
         {
-            string tmp = Path + ".tmp";
             try
             {
-                string dir = System.IO.Path.GetDirectoryName(Path);
-                if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
-                File.WriteAllText(tmp, SaveSerializer.ToJson(data), new UTF8Encoding(false));
-                if (File.Exists(Path)) File.Replace(tmp, Path, null);
-                else File.Move(tmp, Path);
+                if (IsReadOnly) throw new InvalidOperationException("A newer save version is read-only in this app.");
+                ResilientSaveFile.Write(Path, SaveSerializer.ToJson(data), SaveData.CurrentVersion);
                 return true;
             }
             catch (Exception e)

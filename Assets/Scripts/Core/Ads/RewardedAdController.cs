@@ -70,6 +70,13 @@ namespace ResolverMaster.Core.Ads
         public bool IsShowing => _showing;
 
         /// <summary>Called once the SDK is initialised and the consent allows ads: preloads the first ad.</summary>
+        /// <summary>Blocks new shows and retries after consent withdrawal; an already running ad keeps its completion.</summary>
+        public void Stop()
+        {
+            _started = false;
+            _retryIn = -1f;
+        }
+
         public void Start()
         {
             _started = true;
