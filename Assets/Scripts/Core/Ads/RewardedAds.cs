@@ -13,7 +13,8 @@ namespace ResolverMaster.Core.Ads
         /// <summary>An ad can be shown now. Buttons that need an ad are disabled while this is false.</summary>
         bool IsAvailable { get; }
 
-        /// <summary>Shows the ad. Exactly one of the callbacks is called: watched to the end, or failed / closed early.</summary>
+        /// <summary>Shows the ad. Reward is delivered at most once per native entitlement. Dismissal without an entitlement
+        /// calls onFailedOrClosed to refresh UI; a later native entitlement can still deliver onRewarded.</summary>
         void Show(Action onRewarded, Action onFailedOrClosed);
 
         /// <summary>ErNa-013: an ad is on screen (the game ignores Back and taps until it ends).</summary>

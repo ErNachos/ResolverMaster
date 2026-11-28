@@ -22,7 +22,7 @@ namespace ResolverMaster.Core.Ads
         bool _initialized;
         BuildKind _kind;
         AdConfig _config;
-        bool _initStarted, _hasFocus = true;
+        bool _initStarted, _hasFocus = true, _paused;
 
         public event Action Changed;
 
@@ -39,6 +39,7 @@ namespace ResolverMaster.Core.Ads
             var provider = new AdMobRewardedProvider(AdMobIds.RewardedUnitId(kind), rt.Post);
             rt._provider = provider;
             rt._controller = new RewardedAdController(provider, host, config.adWatchdogSeconds, config.loadRetrySeconds);
+            rt._controller.Diagnostic = message => Debug.Log("Rewarded06 " + message);
             return rt;
         }
 
@@ -50,10 +51,9 @@ namespace ResolverMaster.Core.Ads
 
         void Start()
         {
-            // before anything else of the SDK; obsolete in plugin 11.x but still honoured. Every callback is also moved to the main
-            // thread by Post, so the ads work either way.
+            // One dispatch boundary: SDK callbacks enqueue into Post; Unity objects are touched only in Update.
 #pragma warning disable CS0618
-            MobileAds.RaiseAdEventsOnUnityMainThread = true;
+            MobileAds.RaiseAdEventsOnUnityMainThread = false;
 #pragma warning restore CS0618
             var request = new ConsentRequestParameters();
             if (_kind != BuildKind.Release && _config.consentDebugEea)
@@ -71,13 +71,13 @@ namespace ResolverMaster.Core.Ads
         {
             if (error != null)
             {
-                Debug.LogWarning($"AdMob: consent update failed ({error.ErrorCode}): {error.Message}. Ads only with an earlier consent.");
+                Debug.LogWarning($"Rewarded06 consent-update-error code={error.ErrorCode}");
                 ApplyConsent(discardLoaded: true);
                 return;
             }
             ConsentForm.LoadAndShowConsentFormIfRequired(formError => Post(() =>
             {
-                if (formError != null) Debug.LogWarning($"AdMob: consent form not shown ({formError.ErrorCode}): {formError.Message}");
+                if (formError != null) Debug.LogWarning($"Rewarded06 consent-form-error code={formError.ErrorCode}");
                 ApplyConsent(discardLoaded: true);
             }));
         }
@@ -103,6 +103,7 @@ namespace ResolverMaster.Core.Ads
             if (!ConsentInformation.CanRequestAds()) _controller.Stop();
             else if (_initialized) _controller.Start();
             else InitializeAds();
+            Debug.Log($"Rewarded06 consent canRequest={ConsentInformation.CanRequestAds()} initialized={_initialized}");
             Changed?.Invoke();
         }
 
@@ -113,17 +114,24 @@ namespace ResolverMaster.Core.Ads
         {
             ConsentForm.ShowPrivacyOptionsForm(error => Post(() =>
             {
-                if (error != null) Debug.LogWarning($"AdMob: privacy options form ({error.ErrorCode}): {error.Message}");
+                if (error != null) Debug.LogWarning($"Rewarded06 privacy-form-error code={error.ErrorCode}");
                 ApplyConsent(discardLoaded: true);
                 done?.Invoke();
             }));
         }
 
-        void OnApplicationFocus(bool focus) => _hasFocus = focus;
+        void OnApplicationFocus(bool focus)
+        {
+            _hasFocus = focus;
+            _controller?.ObserveAppPresence(focus && !_paused);
+            Debug.Log($"Rewarded06 focus={focus}");
+        }
 
         void OnApplicationPause(bool paused)
         {
-            if (paused) _hasFocus = false;
+            _paused = paused;
+            _controller?.ObserveAppPresence(_hasFocus && !paused);
+            Debug.Log($"Rewarded06 paused={paused}");
         }
 
         void Update()
@@ -133,7 +141,7 @@ namespace ResolverMaster.Core.Ads
                 try { action(); }
                 catch (Exception e) { Debug.LogException(e); }
             }
-            _controller.Tick(Time.unscaledDeltaTime, _hasFocus);
+            _controller.Tick(Time.unscaledDeltaTime, _hasFocus && !_paused);
         }
     }
 
@@ -175,12 +183,14 @@ namespace ResolverMaster.Core.Ads
                 if (!ConsentInformation.CanRequestAds()) { ad?.Destroy(); done?.Invoke(false); return; }
                 if (error != null || ad == null)
                 {
-                    Debug.LogWarning("AdMob: rewarded ad not loaded: " + (error != null ? error.GetMessage() : "no ad"));
+                    ad?.Destroy();
+                    Debug.LogWarning($"Rewarded06 load-failed code={error?.GetCode()}");
                     done?.Invoke(false);
                     return;
                 }
                 _ad?.Destroy();
                 _ad = ad;
+                Debug.Log($"Rewarded06 loaded generation={version}");
                 done?.Invoke(true);
             }));
         }
@@ -195,18 +205,27 @@ namespace ResolverMaster.Core.Ads
                 failed?.Invoke();
                 return;
             }
+            bool destroyed = false;
+            Action destroy = () => { if (destroyed) return; destroyed = true; ad.Destroy(); };
+            ad.OnAdFullScreenContentOpened += () => _post(() => Debug.Log("Rewarded06 native-opened"));
             ad.OnAdFullScreenContentClosed += () => _post(() =>
             {
-                closed?.Invoke();
-                ad.Destroy();
+                try { closed?.Invoke(); }
+                finally { destroy(); }
             });
             ad.OnAdFullScreenContentFailed += error => _post(() =>
             {
-                Debug.LogWarning("AdMob: rewarded ad not shown: " + error?.GetMessage());
-                failed?.Invoke();
-                ad.Destroy();
+                Debug.LogWarning($"Rewarded06 show-failed code={error?.GetCode()}");
+                try { failed?.Invoke(); }
+                finally { destroy(); }
             });
-            ad.Show(_ => _post(earned));
+            try { ad.Show(_ => _post(earned)); }
+            catch (Exception)
+            {
+                Debug.LogWarning("Rewarded06 show-exception");
+                try { failed?.Invoke(); }
+                finally { destroy(); }
+            }
         }
     }
 }

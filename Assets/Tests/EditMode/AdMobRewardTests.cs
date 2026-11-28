@@ -183,9 +183,10 @@ namespace ResolverMaster.Tests
             ads.Show(() => rewards++, () => noReward++);
             ads.Tick(60f, hasFocus: false);
             Assert.IsTrue(ads.IsShowing, "the ad is in front: wait");
-            ads.Tick(5f, true);
+            ads.Tick(60f, true); // first resume frame does not count
+            for (int i = 0; i < 50; i++) ads.Tick(0.1f, true);
             Assert.IsTrue(ads.IsShowing);
-            ads.Tick(5f, true);
+            for (int i = 0; i < 40; i++) ads.Tick(0.1f, true);
             Assert.IsFalse(ads.IsShowing, "the game is never left blocked");
             Assert.AreEqual(0, rewards, "no 'earned': no reward");
             Assert.AreEqual(1, noReward);
