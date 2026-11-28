@@ -86,6 +86,10 @@ namespace ResolverMaster.Core.Ads
         {
             if (_initStarted) return;
             _initStarted = true;
+            MobileAds.SetRequestConfiguration(new RequestConfiguration
+            {
+                MaxAdContentRating = MaxAdContentRating.T,
+            });
             MobileAds.Initialize(_ => Post(() =>
             {
                 _initialized = true;

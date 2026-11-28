@@ -191,3 +191,8 @@ Il controller rewarded associa le callback al tentativo che le registra: quelle 
 precedente non possono premiare o concludere il successivo (CROSS-005). Varianti di ID,
 economia e benefici restano quelli documentati sopra. Contratti e risultati:
 [report 02](../x-Comuni/Audit/02_Report_Consolidamento.md).
+
+
+## Follow-up 05: limite contenuti pubblicitari
+
+MaxAdContentRating.T prima dell’inizializzazione SDK, autorizzato dal proprietario per tutte le app; non equivale ad AgeRestrictedTreatment.Teen e non cambia il pubblico. Le impostazioni di portale eventualmente più restrittive restano applicabili. Prima della distribuzione verificare classificazione Play compatibile con gli annunci.

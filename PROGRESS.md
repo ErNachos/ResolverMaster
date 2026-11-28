@@ -621,3 +621,8 @@ Policy ufficiali IT/EN integrate nelle Impostazioni; comando separato dalle opzi
 Salvataggi: temporaneo con flush, backup dell'ultimo principale valido, recupero e protezione da scritture di versioni future. Schema e nome file invariati; fixture e copie di test isolate dai dati reali.
 EditMode: 87 pass, 0 fail, 0 skip; validatore e build di verifica riusciti. Le verifiche SDK/dispositivo non sono sostituite dai test locali.
 Stato e decisioni nel [Report 04](../x-Comuni/Audit/04_Report.md); [checklist Android](../x-Comuni/Guide/04_Checklist_Android.md).
+
+
+## Follow-up 05 — 28 novembre 2026
+
+Autorizzazione del proprietario: limite MaxAdContentRating.T prima di MobileAds.Initialize, coerente con le policy già verificate. Nessun cambio a età, frequenza, formati o premi. Classificazione effettiva Play/filtri portale da verificare dal proprietario; Google Play non modificato. Suite completa 87/87, validatore e APK Android debug riusciti; backup resta proposta separata.
