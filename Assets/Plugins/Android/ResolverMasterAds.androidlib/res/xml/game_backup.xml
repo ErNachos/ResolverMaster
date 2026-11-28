@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <include domain="external" path="save.json" />
+    <include domain="external" path="save.json.bak" />
+    <include domain="external" path="save.json.tmp" />
+</full-backup-content>

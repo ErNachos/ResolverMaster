@@ -625,4 +625,7 @@ Stato e decisioni nel [Report 04](../x-Comuni/Audit/04_Report.md); [checklist An
 
 ## Follow-up 05 — 28 novembre 2026
 
-Autorizzazione del proprietario: limite MaxAdContentRating.T prima di MobileAds.Initialize, coerente con le policy già verificate. Nessun cambio a età, frequenza, formati o premi. Classificazione effettiva Play/filtri portale da verificare dal proprietario; Google Play non modificato. Suite completa 87/87, validatore e APK Android debug riusciti; backup resta proposta separata.
+Autorizzazione del proprietario: limite MaxAdContentRating.T prima di MobileAds.Initialize, coerente con le policy già verificate. Nessun cambio a età, frequenza, formati o premi. Classificazione effettiva Play/filtri portale da verificare dal proprietario; Google Play non modificato. Suite completa 92/92, validatore e APK Android debug riusciti; backup JSON completo autorizzato successivamente: allowlist Android; informative in bozza.
+
+
+Audit funzionale 05: casi su progressione completa, replay/sblocchi e dati limite; RM anche 27 sfide da nuovi seed con minimo verificato dal solver e navigazione in pausa. Nessun bug di gameplay accertato che richiedesse modifiche in TM/RM. Manifest e regole backup inclusi nelle nuove build; prove di ripristino su Android ancora necessarie. SDK/prefs esclusi dalla selezione, bozza policy non pubblicata.
