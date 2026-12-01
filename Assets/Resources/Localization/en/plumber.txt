@@ -21,3 +21,9 @@ plumber.chapter10.name = A Thousand Fountains
 plumber.chapter11.name = Crossing Tracks
 plumber.chapter12.name = Deep Tunnels
 plumber.chapter13.name = The Great Palace
+# ErNa-017: chapters 14-18
+plumber.chapter14.name = The maze
+plumber.chapter15.name = The aqueduct
+plumber.chapter16.name = The water garden
+plumber.chapter17.name = The bazaar
+plumber.chapter18.name = The golden city

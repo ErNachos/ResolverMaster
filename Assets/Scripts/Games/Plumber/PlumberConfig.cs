@@ -155,6 +155,12 @@ namespace ResolverMaster.Games.Plumber
             new ChapterTheme(PlumberKeys.Chapter11, "train", new Color32(0xA8, 0x8F, 0x7A, 0xFF), ThemeConfig.Station),
             new ChapterTheme(PlumberKeys.Chapter12, "hardware", new Color32(0x8C, 0x7A, 0x66, 0xFF), ThemeConfig.Mine),
             new ChapterTheme(PlumberKeys.Chapter13, "crown", new Color32(0xC9, 0xA9, 0xB0, 0xFF), ThemeConfig.Palace),
+            // ErNa-017: chapters 14-18 (maze of locked pieces, aqueduct bridges, water garden, bazaar of decoys, golden city)
+            new ChapterTheme(PlumberKeys.Chapter14, "terrain", new Color32(0x7E, 0x9C, 0x6E, 0xFF), ThemeConfig.Maze),
+            new ChapterTheme(PlumberKeys.Chapter15, "waves", new Color32(0xA6, 0x9A, 0x86, 0xFF), ThemeConfig.Aqueduct),
+            new ChapterTheme(PlumberKeys.Chapter16, "auto_awesome", new Color32(0x86, 0xB0, 0x96, 0xFF), ThemeConfig.WaterGarden),
+            new ChapterTheme(PlumberKeys.Chapter17, "storefront", new Color32(0xB5, 0x9A, 0x7A, 0xFF), ThemeConfig.Bazaar),
+            new ChapterTheme(PlumberKeys.Chapter18, "location_city", new Color32(0xC2, 0xB0, 0x86, 0xFF), ThemeConfig.GoldenCity),
         };
 
         [Header("Story difficulty (one tier per level, numbered across chapters)")]

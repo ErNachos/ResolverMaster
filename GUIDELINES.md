@@ -138,12 +138,14 @@
   - Pino (PG-001): capitoli (icona, nome, tema), gradini (griglie verticali, limiti di pinguini, blocchi, pesci), colori delle sciarpe distanti; ogni livello leggibile, non risolto all'inizio, minimo salvato = risolutore, stati sotto il tetto, valori nel gradino, novità usata e non troppi elementi inutili (`PenguinGenerator.Problems`), difficoltà mai in discesa dentro un capitolo e capitolo successivo più facile, livello 1 al massimo 2 mosse; avviso se il seed non lo riproduce più;
   - Traffic jam (TJ-002): ogni disegno di veicoli e ostacoli presente (file e libreria `TrafficJamArt`), tabella degli ostacoli con temi e ostacoli esistenti;
   - Traffic jam (TJ-001): colori riservati delle auto obiettivo; capitoli (icona, nome, tema), gradini (griglie verticali, tetto delle mosse), 9 livelli per capitolo; ogni livello leggibile, nessuna auto obiettivo già uscita, mosse minime salvate = risolutore, posizioni sotto il tetto, valori nel gradino, difficoltà mai in discesa dentro un capitolo e capitolo successivo più facile, livello 1 al massimo 2 mosse; avviso se il seed non lo riproduce più (in parallelo);
+  - Idraulico, 162 livelli (ErNa-017): i livelli 1–117 hanno ancora l'impronta SHA-256 salvata (`PlumberLevelSet.FrozenFingerprint`: numero, capitolo, indice, griglia, minimo); i capitoli 14–18 seguono le regole di sempre (gradini, minimo esatto, dente di sega, minimo mai in discesa nel capitolo, ultimo livello entro il massimo del capitolo prima + 30%);
   - Idraulico, capitoli 10–13 (ErNa-009): fontane per colore nel gradino e almeno una fonte verso 2 o più fontane, croci divisori dove il gradino lo chiede, minimo mai in discesa dentro il capitolo, primo livello più facile dell'ultimo del capitolo prima, ultimo livello entro il massimo del capitolo precedente + 30%;
   - Idraulico, su ogni livello della Storia (ErNa-006: anche ponte necessario dove il gradino lo chiede, bloccati e ponti nel gradino, ultimo livello entro il massimo del Capitolo 8 + 30%): leggibile e risolvibile con le regole ErNa-003; mosse minime salvate = risolutore; aprendo l'acqua all'inizio non è già risolto; valori nel gradino; ogni capitolo ha esattamente 9 livelli; nel capitolo 1 la soluzione non usa T e non ne ha bisogno; avviso se il seed non lo riproduce più.
 
 ## 11. Anteprime e misure
 - *Resolver Master > Make Previews*, in IT ed EN, a 1080x1920 (9:16) e 1080x2520 (9:21), in `Previews/` (ignorata da git). La zona fuori dalla safe area simulata è tinta di rosso. Schermate:
   - Home con la scheda Idraulico e con la scheda Traffic jam al centro, scelta della modalità, Impostazioni, lista dei capitoli, griglia dei livelli di ogni capitolo (con il suo tema);
+  - ErNa-017: pagine dei capitoli 14–18 e un livello per capitolo nuovo (`game_c14`…`game_c18`).
   - ErNa-009: pagine dei capitoli 10–13 e due livelli per capitolo nuovo (anche aperti, con la croce divisore);
   - Gioco: un livello per capitolo prima dell'apertura (1: 3x4, 14: 5x7, 27: 6x8), acqua a metà percorso, apertura riuscita a due colori, apertura sbagliata per perdita nel momento dell'effetto, pannello di vittoria.
 - Traffic jam (TJ-001): scelta modalità, capitoli, livelli (capitoli 1, 4, 7), due livelli per capitolo, metà soluzione, freccia della lampadina, trascinamento, vittoria, auto obiettivo a metà uscita (felice) a 4x6 e 7x9 (TJ-002), Challenge (in gioco, "Mosse finite", run persa), sfida del giorno, Home con il record; misura del lato corto dei veicoli rispetto alla cella.
@@ -165,6 +167,7 @@
 - ErNa-013: il plugin degli annunci crea `Assets/Plugins/Android/mainTemplate.gradle` e `gradleTemplate.properties` (EDM vi scrive le dipendenze): sono nel repository. Il build ha bisogno di rete (Gradle scarica le librerie di Google).
 
 ## Changelog
+- ErNa-017: Idraulico a 18 capitoli e 162 livelli, livelli 1–117 bloccati dall'impronta (§10, §11), `ConfigAssets.AddMissingPlumberStory` (capitoli e gradini nuovi aggiunti all'asset senza toccare gli esistenti), 5 temi nuovi.
 - ErNa-017: Challenge in risalto nella scelta della modalità e sulla Home (§9, `Pulse`).
 - ErNa-017: annunci con premio: messaggio di chiusura anticipata, rete di sicurezza `adMaxSeconds`, `MainThreadQueue`, log `[RMAds]` (§7a).
 - ErNa-016: `AudioListener` creato dal gestore audio, audio mai in pausa all'avvio, musica robusta (§9); *Apply Project Settings* imposta l'audio (§12), controllo `AudioSettings` (§10).

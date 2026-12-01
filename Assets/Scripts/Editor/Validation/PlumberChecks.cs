@@ -167,6 +167,11 @@ namespace ResolverMaster.Editor.Validation
             }
             int last = cfg.storyDifficulty.LastLevel;
             if (set.levels.Count != last) report.Error($"{set.levels.Count} Story levels saved, the difficulty table has {last}");
+            // ErNa-017: the levels already played (1-117) are exactly the ones saved before chapters 14-18
+            if (set.levels.Count < PlumberLevelSet.FrozenLevels)
+                report.Error($"{set.levels.Count} Story levels saved, the first {PlumberLevelSet.FrozenLevels} must stay");
+            else if (PlumberLevelSet.Fingerprint(set.levels, PlumberLevelSet.FrozenLevels) != PlumberLevelSet.FrozenFingerprint)
+                report.Error($"the first {PlumberLevelSet.FrozenLevels} Story levels changed (grids, order or minimum moves): saved progress would not match");
 
             // chapters: consecutive, exactly 9 levels each, a theme for each
             var book = PlumberModule.BuildBook(set.levels, cfg.chapters);

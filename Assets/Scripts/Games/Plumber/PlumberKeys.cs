@@ -20,6 +20,11 @@ namespace ResolverMaster.Games.Plumber
         public const string Chapter11 = "plumber.chapter11.name";
         public const string Chapter12 = "plumber.chapter12.name";
         public const string Chapter13 = "plumber.chapter13.name";
+        public const string Chapter14 = "plumber.chapter14.name";
+        public const string Chapter15 = "plumber.chapter15.name";
+        public const string Chapter16 = "plumber.chapter16.name";
+        public const string Chapter17 = "plumber.chapter17.name";
+        public const string Chapter18 = "plumber.chapter18.name";
         /// <summary>Main action button: "Open the water".</summary>
         public const string OpenWater = "plumber.action.open";
         public const string FailLeak = "plumber.fail.leak";

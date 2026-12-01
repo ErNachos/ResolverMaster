@@ -275,7 +275,7 @@ namespace ResolverMaster.Tests
         {
             var book = new ResolverMaster.Games.Plumber.PlumberModule().Story;
             int chapters = book.Chapters.Count;
-            Assert.AreEqual(13, chapters);
+            Assert.AreEqual(18, chapters);   // ErNa-017: 18 chapters
             var pages = new ResolverMaster.Core.UI.CardCarousel(chapters, 1000f);
             pages.JumpTo(2);   // chapter 3
 

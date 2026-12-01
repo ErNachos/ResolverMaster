@@ -46,7 +46,32 @@ namespace ResolverMaster.Editor
             Ensure<PenguinConfig>(PenguinConfigPath);
             Ensure<ResolverMaster.Core.Audio.AudioConfig>(AudioConfigPath);
             AddMissingThemes();
+            AddMissingPlumberStory();
             AssetDatabase.SaveAssets();
+        }
+
+        /// <summary>
+        /// ErNa-017: appends to PlumberConfig.asset the Story chapters and difficulty tiers of the class defaults that come after the
+        /// ones it already has (new chapters); the chapters and tiers already in the asset, edited or not, stay as they are.
+        /// </summary>
+        public static void AddMissingPlumberStory()
+        {
+            var asset = AssetDatabase.LoadAssetAtPath<PlumberConfig>(PlumberConfigPath);
+            if (asset == null) return;
+            var defaults = ScriptableObject.CreateInstance<PlumberConfig>();
+            int chapters = 0, tiers = 0;
+            for (int i = asset.chapters.Count; i < defaults.chapters.Count; i++, chapters++) asset.chapters.Add(defaults.chapters[i]);
+            int last = asset.storyDifficulty.LastLevel;
+            foreach (var t in defaults.storyDifficulty.tiers)
+                if (t.firstLevel > last)
+                {
+                    asset.storyDifficulty.tiers.Add(t);
+                    tiers++;
+                }
+            Object.DestroyImmediate(defaults);
+            if (chapters == 0 && tiers == 0) return;
+            EditorUtility.SetDirty(asset);
+            Debug.Log($"ConfigAssets: {chapters} chapter(s) and {tiers} Story tier(s) added to {PlumberConfigPath}");
         }
 
         /// <summary>

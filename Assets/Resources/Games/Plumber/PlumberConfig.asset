@@ -123,6 +123,26 @@ MonoBehaviour:
     icon: crown
     color: {r: 0.7882353, g: 0.6627451, b: 0.6901961, a: 1}
     theme: palace
+  - nameKey: plumber.chapter14.name
+    icon: terrain
+    color: {r: 0.49411765, g: 0.6117647, b: 0.43137255, a: 1}
+    theme: maze
+  - nameKey: plumber.chapter15.name
+    icon: waves
+    color: {r: 0.6509804, g: 0.6039216, b: 0.5254902, a: 1}
+    theme: aqueduct
+  - nameKey: plumber.chapter16.name
+    icon: auto_awesome
+    color: {r: 0.5254902, g: 0.6901961, b: 0.5882353, a: 1}
+    theme: watergarden
+  - nameKey: plumber.chapter17.name
+    icon: storefront
+    color: {r: 0.70980394, g: 0.6039216, b: 0.47843137, a: 1}
+    theme: bazaar
+  - nameKey: plumber.chapter18.name
+    icon: location_city
+    color: {r: 0.7607843, g: 0.6901961, b: 0.5254902, a: 1}
+    theme: goldencity
   storyDifficulty:
     tiers:
     - id: c1-1
@@ -4313,6 +4333,1752 @@ MonoBehaviour:
       - key: locked
         min: 4
         max: 6
+      - key: bridges
+        min: 1
+        max: 2
+      - key: needBridge
+        min: 0
+        max: 0
+    - id: c14-1
+      firstLevel: 118
+      lastLevel: 118
+      values:
+      - key: cols
+        min: 6
+        max: 6
+      - key: rows
+        min: 8
+        max: 8
+      - key: minMoves
+        min: 12
+        max: 14
+      - key: path
+        min: 13
+        max: 24
+      - key: tees
+        min: 0
+        max: 1
+      - key: crosses
+        min: 0
+        max: 0
+      - key: sinks
+        min: 2
+        max: 2
+      - key: colors
+        min: 2
+        max: 2
+      - key: locked
+        min: 7
+        max: 8
+      - key: bridges
+        min: 0
+        max: 0
+      - key: needBridge
+        min: 0
+        max: 0
+    - id: c14-2
+      firstLevel: 119
+      lastLevel: 119
+      values:
+      - key: cols
+        min: 6
+        max: 6
+      - key: rows
+        min: 8
+        max: 8
+      - key: minMoves
+        min: 13
+        max: 15
+      - key: path
+        min: 14
+        max: 25
+      - key: tees
+        min: 0
+        max: 1
+      - key: crosses
+        min: 0
+        max: 0
+      - key: sinks
+        min: 2
+        max: 2
+      - key: colors
+        min: 2
+        max: 2
+      - key: locked
+        min: 7
+        max: 9
+      - key: bridges
+        min: 0
+        max: 0
+      - key: needBridge
+        min: 0
+        max: 0
+    - id: c14-3
+      firstLevel: 120
+      lastLevel: 120
+      values:
+      - key: cols
+        min: 6
+        max: 6
+      - key: rows
+        min: 8
+        max: 8
+      - key: minMoves
+        min: 15
+        max: 17
+      - key: path
+        min: 16
+        max: 27
+      - key: tees
+        min: 0
+        max: 1
+      - key: crosses
+        min: 0
+        max: 0
+      - key: sinks
+        min: 3
+        max: 3
+      - key: colors
+        min: 3
+        max: 3
+      - key: locked
+        min: 8
+        max: 9
+      - key: bridges
+        min: 0
+        max: 0
+      - key: needBridge
+        min: 0
+        max: 0
+    - id: c14-4
+      firstLevel: 121
+      lastLevel: 121
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 16
+        max: 18
+      - key: path
+        min: 17
+        max: 29
+      - key: tees
+        min: 0
+        max: 1
+      - key: crosses
+        min: 0
+        max: 0
+      - key: sinks
+        min: 2
+        max: 2
+      - key: colors
+        min: 2
+        max: 2
+      - key: locked
+        min: 8
+        max: 10
+      - key: bridges
+        min: 0
+        max: 1
+      - key: needBridge
+        min: 0
+        max: 0
+    - id: c14-5
+      firstLevel: 122
+      lastLevel: 122
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 17
+        max: 19
+      - key: path
+        min: 18
+        max: 30
+      - key: tees
+        min: 0
+        max: 1
+      - key: crosses
+        min: 0
+        max: 1
+      - key: sinks
+        min: 3
+        max: 3
+      - key: colors
+        min: 3
+        max: 3
+      - key: locked
+        min: 9
+        max: 10
+      - key: bridges
+        min: 0
+        max: 1
+      - key: needBridge
+        min: 0
+        max: 0
+    - id: c14-6
+      firstLevel: 123
+      lastLevel: 123
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 19
+        max: 21
+      - key: path
+        min: 20
+        max: 32
+      - key: tees
+        min: 0
+        max: 2
+      - key: crosses
+        min: 0
+        max: 1
+      - key: sinks
+        min: 3
+        max: 3
+      - key: colors
+        min: 3
+        max: 3
+      - key: locked
+        min: 9
+        max: 11
+      - key: bridges
+        min: 0
+        max: 1
+      - key: needBridge
+        min: 0
+        max: 0
+    - id: c14-7
+      firstLevel: 124
+      lastLevel: 124
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 20
+        max: 22
+      - key: path
+        min: 21
+        max: 33
+      - key: tees
+        min: 0
+        max: 2
+      - key: crosses
+        min: 0
+        max: 1
+      - key: sinks
+        min: 3
+        max: 3
+      - key: colors
+        min: 3
+        max: 3
+      - key: locked
+        min: 10
+        max: 11
+      - key: bridges
+        min: 1
+        max: 1
+      - key: needBridge
+        min: 1
+        max: 1
+    - id: c14-8
+      firstLevel: 125
+      lastLevel: 125
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 22
+        max: 24
+      - key: path
+        min: 23
+        max: 35
+      - key: tees
+        min: 0
+        max: 2
+      - key: crosses
+        min: 0
+        max: 1
+      - key: sinks
+        min: 4
+        max: 4
+      - key: colors
+        min: 4
+        max: 4
+      - key: locked
+        min: 10
+        max: 12
+      - key: bridges
+        min: 1
+        max: 1
+      - key: needBridge
+        min: 1
+        max: 1
+    - id: c14-9
+      firstLevel: 126
+      lastLevel: 126
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 24
+        max: 26
+      - key: path
+        min: 25
+        max: 37
+      - key: tees
+        min: 0
+        max: 2
+      - key: crosses
+        min: 0
+        max: 1
+      - key: sinks
+        min: 4
+        max: 4
+      - key: colors
+        min: 4
+        max: 4
+      - key: locked
+        min: 10
+        max: 12
+      - key: bridges
+        min: 1
+        max: 2
+      - key: needBridge
+        min: 1
+        max: 1
+    - id: c15-1
+      firstLevel: 127
+      lastLevel: 127
+      values:
+      - key: cols
+        min: 6
+        max: 6
+      - key: rows
+        min: 8
+        max: 8
+      - key: minMoves
+        min: 13
+        max: 15
+      - key: path
+        min: 13
+        max: 24
+      - key: tees
+        min: 0
+        max: 1
+      - key: crosses
+        min: 0
+        max: 0
+      - key: sinks
+        min: 3
+        max: 3
+      - key: colors
+        min: 3
+        max: 3
+      - key: locked
+        min: 0
+        max: 0
+      - key: bridges
+        min: 2
+        max: 2
+      - key: needBridge
+        min: 1
+        max: 1
+    - id: c15-2
+      firstLevel: 128
+      lastLevel: 128
+      values:
+      - key: cols
+        min: 6
+        max: 6
+      - key: rows
+        min: 8
+        max: 8
+      - key: minMoves
+        min: 14
+        max: 16
+      - key: path
+        min: 14
+        max: 25
+      - key: tees
+        min: 0
+        max: 1
+      - key: crosses
+        min: 0
+        max: 0
+      - key: sinks
+        min: 3
+        max: 3
+      - key: colors
+        min: 3
+        max: 3
+      - key: locked
+        min: 0
+        max: 0
+      - key: bridges
+        min: 2
+        max: 2
+      - key: needBridge
+        min: 1
+        max: 1
+    - id: c15-3
+      firstLevel: 129
+      lastLevel: 129
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 16
+        max: 18
+      - key: path
+        min: 16
+        max: 28
+      - key: tees
+        min: 0
+        max: 1
+      - key: crosses
+        min: 0
+        max: 0
+      - key: sinks
+        min: 3
+        max: 3
+      - key: colors
+        min: 3
+        max: 3
+      - key: locked
+        min: 0
+        max: 1
+      - key: bridges
+        min: 2
+        max: 2
+      - key: needBridge
+        min: 1
+        max: 1
+    - id: c15-4
+      firstLevel: 130
+      lastLevel: 130
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 18
+        max: 20
+      - key: path
+        min: 18
+        max: 30
+      - key: tees
+        min: 0
+        max: 1
+      - key: crosses
+        min: 0
+        max: 1
+      - key: sinks
+        min: 3
+        max: 3
+      - key: colors
+        min: 3
+        max: 3
+      - key: locked
+        min: 0
+        max: 2
+      - key: bridges
+        min: 2
+        max: 3
+      - key: needBridge
+        min: 1
+        max: 1
+    - id: c15-5
+      firstLevel: 131
+      lastLevel: 131
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 19
+        max: 21
+      - key: path
+        min: 19
+        max: 31
+      - key: tees
+        min: 0
+        max: 1
+      - key: crosses
+        min: 0
+        max: 1
+      - key: sinks
+        min: 4
+        max: 4
+      - key: colors
+        min: 4
+        max: 4
+      - key: locked
+        min: 0
+        max: 2
+      - key: bridges
+        min: 2
+        max: 3
+      - key: needBridge
+        min: 1
+        max: 1
+    - id: c15-6
+      firstLevel: 132
+      lastLevel: 132
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 21
+        max: 23
+      - key: path
+        min: 21
+        max: 33
+      - key: tees
+        min: 0
+        max: 2
+      - key: crosses
+        min: 0
+        max: 1
+      - key: sinks
+        min: 4
+        max: 4
+      - key: colors
+        min: 4
+        max: 4
+      - key: locked
+        min: 1
+        max: 2
+      - key: bridges
+        min: 2
+        max: 3
+      - key: needBridge
+        min: 1
+        max: 1
+    - id: c15-7
+      firstLevel: 133
+      lastLevel: 133
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 23
+        max: 25
+      - key: path
+        min: 23
+        max: 35
+      - key: tees
+        min: 0
+        max: 2
+      - key: crosses
+        min: 0
+        max: 1
+      - key: sinks
+        min: 4
+        max: 4
+      - key: colors
+        min: 4
+        max: 4
+      - key: locked
+        min: 1
+        max: 3
+      - key: bridges
+        min: 3
+        max: 3
+      - key: needBridge
+        min: 1
+        max: 1
+    - id: c15-8
+      firstLevel: 134
+      lastLevel: 134
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 25
+        max: 27
+      - key: path
+        min: 25
+        max: 37
+      - key: tees
+        min: 0
+        max: 2
+      - key: crosses
+        min: 0
+        max: 1
+      - key: sinks
+        min: 4
+        max: 4
+      - key: colors
+        min: 4
+        max: 4
+      - key: locked
+        min: 2
+        max: 3
+      - key: bridges
+        min: 3
+        max: 3
+      - key: needBridge
+        min: 1
+        max: 1
+    - id: c15-9
+      firstLevel: 135
+      lastLevel: 135
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 27
+        max: 29
+      - key: path
+        min: 27
+        max: 39
+      - key: tees
+        min: 0
+        max: 2
+      - key: crosses
+        min: 0
+        max: 1
+      - key: sinks
+        min: 4
+        max: 4
+      - key: colors
+        min: 4
+        max: 4
+      - key: locked
+        min: 2
+        max: 3
+      - key: bridges
+        min: 3
+        max: 4
+      - key: needBridge
+        min: 1
+        max: 1
+    - id: c16-1
+      firstLevel: 136
+      lastLevel: 136
+      values:
+      - key: cols
+        min: 6
+        max: 6
+      - key: rows
+        min: 8
+        max: 8
+      - key: minMoves
+        min: 14
+        max: 16
+      - key: path
+        min: 18
+        max: 30
+      - key: sinks
+        min: 5
+        max: 5
+      - key: colors
+        min: 1
+        max: 1
+      - key: sinksPerColor
+        min: 5
+        max: 5
+      - key: crossSplits
+        min: 1
+        max: 1
+      - key: decoys
+        min: 1
+        max: 1
+      - key: locked
+        min: 0
+        max: 0
+      - key: bridges
+        min: 0
+        max: 0
+      - key: needBridge
+        min: 0
+        max: 0
+    - id: c16-2
+      firstLevel: 137
+      lastLevel: 137
+      values:
+      - key: cols
+        min: 6
+        max: 6
+      - key: rows
+        min: 8
+        max: 8
+      - key: minMoves
+        min: 15
+        max: 17
+      - key: path
+        min: 19
+        max: 31
+      - key: sinks
+        min: 5
+        max: 5
+      - key: colors
+        min: 1
+        max: 1
+      - key: sinksPerColor
+        min: 5
+        max: 5
+      - key: crossSplits
+        min: 1
+        max: 1
+      - key: decoys
+        min: 1
+        max: 1
+      - key: locked
+        min: 0
+        max: 0
+      - key: bridges
+        min: 0
+        max: 0
+      - key: needBridge
+        min: 0
+        max: 0
+    - id: c16-3
+      firstLevel: 138
+      lastLevel: 138
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 17
+        max: 19
+      - key: path
+        min: 20
+        max: 33
+      - key: sinks
+        min: 5
+        max: 5
+      - key: colors
+        min: 1
+        max: 1
+      - key: sinksPerColor
+        min: 5
+        max: 5
+      - key: crossSplits
+        min: 1
+        max: 2
+      - key: decoys
+        min: 1
+        max: 1
+      - key: locked
+        min: 0
+        max: 0
+      - key: bridges
+        min: 0
+        max: 0
+      - key: needBridge
+        min: 0
+        max: 0
+    - id: c16-4
+      firstLevel: 139
+      lastLevel: 139
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 19
+        max: 21
+      - key: path
+        min: 21
+        max: 35
+      - key: sinks
+        min: 5
+        max: 6
+      - key: colors
+        min: 1
+        max: 1
+      - key: sinksPerColor
+        min: 5
+        max: 6
+      - key: crossSplits
+        min: 1
+        max: 2
+      - key: decoys
+        min: 1
+        max: 1
+      - key: locked
+        min: 0
+        max: 0
+      - key: bridges
+        min: 0
+        max: 0
+      - key: needBridge
+        min: 0
+        max: 0
+    - id: c16-5
+      firstLevel: 140
+      lastLevel: 140
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 21
+        max: 23
+      - key: path
+        min: 22
+        max: 37
+      - key: sinks
+        min: 6
+        max: 6
+      - key: colors
+        min: 1
+        max: 1
+      - key: sinksPerColor
+        min: 6
+        max: 6
+      - key: crossSplits
+        min: 1
+        max: 2
+      - key: decoys
+        min: 1
+        max: 1
+      - key: locked
+        min: 0
+        max: 1
+      - key: bridges
+        min: 0
+        max: 0
+      - key: needBridge
+        min: 0
+        max: 0
+    - id: c16-6
+      firstLevel: 141
+      lastLevel: 141
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 23
+        max: 25
+      - key: path
+        min: 23
+        max: 38
+      - key: sinks
+        min: 6
+        max: 6
+      - key: colors
+        min: 1
+        max: 1
+      - key: sinksPerColor
+        min: 6
+        max: 6
+      - key: crossSplits
+        min: 1
+        max: 2
+      - key: decoys
+        min: 1
+        max: 2
+      - key: locked
+        min: 0
+        max: 1
+      - key: bridges
+        min: 0
+        max: 0
+      - key: needBridge
+        min: 0
+        max: 0
+    - id: c16-7
+      firstLevel: 142
+      lastLevel: 142
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 25
+        max: 27
+      - key: path
+        min: 24
+        max: 39
+      - key: sinks
+        min: 6
+        max: 6
+      - key: colors
+        min: 1
+        max: 1
+      - key: sinksPerColor
+        min: 6
+        max: 6
+      - key: crossSplits
+        min: 2
+        max: 2
+      - key: decoys
+        min: 1
+        max: 2
+      - key: locked
+        min: 1
+        max: 2
+      - key: bridges
+        min: 0
+        max: 0
+      - key: needBridge
+        min: 0
+        max: 0
+    - id: c16-8
+      firstLevel: 143
+      lastLevel: 143
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 27
+        max: 29
+      - key: path
+        min: 25
+        max: 40
+      - key: sinks
+        min: 6
+        max: 6
+      - key: colors
+        min: 1
+        max: 1
+      - key: sinksPerColor
+        min: 6
+        max: 6
+      - key: crossSplits
+        min: 2
+        max: 3
+      - key: decoys
+        min: 1
+        max: 2
+      - key: locked
+        min: 1
+        max: 2
+      - key: bridges
+        min: 0
+        max: 0
+      - key: needBridge
+        min: 0
+        max: 0
+    - id: c16-9
+      firstLevel: 144
+      lastLevel: 144
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 29
+        max: 31
+      - key: path
+        min: 26
+        max: 42
+      - key: sinks
+        min: 6
+        max: 6
+      - key: colors
+        min: 1
+        max: 1
+      - key: sinksPerColor
+        min: 6
+        max: 6
+      - key: crossSplits
+        min: 2
+        max: 3
+      - key: decoys
+        min: 1
+        max: 2
+      - key: locked
+        min: 2
+        max: 3
+      - key: bridges
+        min: 0
+        max: 0
+      - key: needBridge
+        min: 0
+        max: 0
+    - id: c17-1
+      firstLevel: 145
+      lastLevel: 145
+      values:
+      - key: cols
+        min: 6
+        max: 6
+      - key: rows
+        min: 8
+        max: 8
+      - key: minMoves
+        min: 16
+        max: 18
+      - key: path
+        min: 16
+        max: 28
+      - key: sinks
+        min: 4
+        max: 4
+      - key: colors
+        min: 2
+        max: 2
+      - key: sinksPerColor
+        min: 2
+        max: 2
+      - key: crossSplits
+        min: 0
+        max: 1
+      - key: decoys
+        min: 4
+        max: 5
+      - key: locked
+        min: 0
+        max: 0
+      - key: bridges
+        min: 0
+        max: 1
+      - key: needBridge
+        min: 0
+        max: 0
+    - id: c17-2
+      firstLevel: 146
+      lastLevel: 146
+      values:
+      - key: cols
+        min: 6
+        max: 6
+      - key: rows
+        min: 8
+        max: 8
+      - key: minMoves
+        min: 17
+        max: 19
+      - key: path
+        min: 17
+        max: 29
+      - key: sinks
+        min: 4
+        max: 5
+      - key: colors
+        min: 2
+        max: 2
+      - key: sinksPerColor
+        min: 2
+        max: 3
+      - key: crossSplits
+        min: 0
+        max: 1
+      - key: decoys
+        min: 4
+        max: 5
+      - key: locked
+        min: 0
+        max: 0
+      - key: bridges
+        min: 0
+        max: 1
+      - key: needBridge
+        min: 0
+        max: 0
+    - id: c17-3
+      firstLevel: 147
+      lastLevel: 147
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 19
+        max: 21
+      - key: path
+        min: 18
+        max: 31
+      - key: sinks
+        min: 4
+        max: 5
+      - key: colors
+        min: 2
+        max: 2
+      - key: sinksPerColor
+        min: 2
+        max: 3
+      - key: crossSplits
+        min: 0
+        max: 1
+      - key: decoys
+        min: 4
+        max: 6
+      - key: locked
+        min: 0
+        max: 1
+      - key: bridges
+        min: 0
+        max: 1
+      - key: needBridge
+        min: 0
+        max: 0
+    - id: c17-4
+      firstLevel: 148
+      lastLevel: 148
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 21
+        max: 23
+      - key: path
+        min: 19
+        max: 33
+      - key: sinks
+        min: 5
+        max: 5
+      - key: colors
+        min: 2
+        max: 2
+      - key: sinksPerColor
+        min: 2
+        max: 3
+      - key: crossSplits
+        min: 0
+        max: 1
+      - key: decoys
+        min: 5
+        max: 6
+      - key: locked
+        min: 0
+        max: 1
+      - key: bridges
+        min: 0
+        max: 1
+      - key: needBridge
+        min: 0
+        max: 0
+    - id: c17-5
+      firstLevel: 149
+      lastLevel: 149
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 23
+        max: 25
+      - key: path
+        min: 20
+        max: 35
+      - key: sinks
+        min: 5
+        max: 6
+      - key: colors
+        min: 2
+        max: 2
+      - key: sinksPerColor
+        min: 2
+        max: 3
+      - key: crossSplits
+        min: 0
+        max: 1
+      - key: decoys
+        min: 5
+        max: 6
+      - key: locked
+        min: 1
+        max: 2
+      - key: bridges
+        min: 0
+        max: 1
+      - key: needBridge
+        min: 0
+        max: 0
+    - id: c17-6
+      firstLevel: 150
+      lastLevel: 150
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 25
+        max: 27
+      - key: path
+        min: 21
+        max: 36
+      - key: sinks
+        min: 5
+        max: 6
+      - key: colors
+        min: 2
+        max: 2
+      - key: sinksPerColor
+        min: 2
+        max: 3
+      - key: crossSplits
+        min: 0
+        max: 1
+      - key: decoys
+        min: 5
+        max: 7
+      - key: locked
+        min: 1
+        max: 2
+      - key: bridges
+        min: 0
+        max: 1
+      - key: needBridge
+        min: 0
+        max: 0
+    - id: c17-7
+      firstLevel: 151
+      lastLevel: 151
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 27
+        max: 29
+      - key: path
+        min: 22
+        max: 38
+      - key: sinks
+        min: 6
+        max: 6
+      - key: colors
+        min: 3
+        max: 3
+      - key: sinksPerColor
+        min: 2
+        max: 2
+      - key: crossSplits
+        min: 0
+        max: 1
+      - key: decoys
+        min: 5
+        max: 7
+      - key: locked
+        min: 1
+        max: 2
+      - key: bridges
+        min: 0
+        max: 1
+      - key: needBridge
+        min: 0
+        max: 0
+    - id: c17-8
+      firstLevel: 152
+      lastLevel: 152
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 29
+        max: 31
+      - key: path
+        min: 23
+        max: 39
+      - key: sinks
+        min: 6
+        max: 6
+      - key: colors
+        min: 3
+        max: 3
+      - key: sinksPerColor
+        min: 2
+        max: 2
+      - key: crossSplits
+        min: 0
+        max: 1
+      - key: decoys
+        min: 6
+        max: 7
+      - key: locked
+        min: 2
+        max: 3
+      - key: bridges
+        min: 0
+        max: 1
+      - key: needBridge
+        min: 0
+        max: 0
+    - id: c17-9
+      firstLevel: 153
+      lastLevel: 153
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 31
+        max: 33
+      - key: path
+        min: 24
+        max: 41
+      - key: sinks
+        min: 6
+        max: 6
+      - key: colors
+        min: 3
+        max: 3
+      - key: sinksPerColor
+        min: 2
+        max: 2
+      - key: crossSplits
+        min: 0
+        max: 1
+      - key: decoys
+        min: 6
+        max: 7
+      - key: locked
+        min: 2
+        max: 3
+      - key: bridges
+        min: 0
+        max: 1
+      - key: needBridge
+        min: 0
+        max: 0
+    - id: c18-1
+      firstLevel: 154
+      lastLevel: 154
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 22
+        max: 24
+      - key: path
+        min: 22
+        max: 36
+      - key: sinks
+        min: 8
+        max: 8
+      - key: colors
+        min: 4
+        max: 4
+      - key: sinksPerColor
+        min: 2
+        max: 2
+      - key: crossSplits
+        min: 0
+        max: 0
+      - key: decoys
+        min: 1
+        max: 2
+      - key: locked
+        min: 0
+        max: 1
+      - key: bridges
+        min: 0
+        max: 1
+      - key: needBridge
+        min: 0
+        max: 0
+    - id: c18-2
+      firstLevel: 155
+      lastLevel: 155
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 24
+        max: 26
+      - key: path
+        min: 23
+        max: 37
+      - key: sinks
+        min: 8
+        max: 8
+      - key: colors
+        min: 4
+        max: 4
+      - key: sinksPerColor
+        min: 2
+        max: 2
+      - key: crossSplits
+        min: 0
+        max: 0
+      - key: decoys
+        min: 1
+        max: 2
+      - key: locked
+        min: 1
+        max: 2
+      - key: bridges
+        min: 0
+        max: 1
+      - key: needBridge
+        min: 0
+        max: 0
+    - id: c18-3
+      firstLevel: 156
+      lastLevel: 156
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 26
+        max: 28
+      - key: path
+        min: 24
+        max: 38
+      - key: sinks
+        min: 8
+        max: 8
+      - key: colors
+        min: 4
+        max: 4
+      - key: sinksPerColor
+        min: 2
+        max: 2
+      - key: crossSplits
+        min: 0
+        max: 1
+      - key: decoys
+        min: 1
+        max: 2
+      - key: locked
+        min: 1
+        max: 2
+      - key: bridges
+        min: 1
+        max: 1
+      - key: needBridge
+        min: 0
+        max: 0
+    - id: c18-4
+      firstLevel: 157
+      lastLevel: 157
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 27
+        max: 29
+      - key: path
+        min: 25
+        max: 39
+      - key: sinks
+        min: 8
+        max: 8
+      - key: colors
+        min: 4
+        max: 4
+      - key: sinksPerColor
+        min: 2
+        max: 2
+      - key: crossSplits
+        min: 0
+        max: 1
+      - key: decoys
+        min: 2
+        max: 3
+      - key: locked
+        min: 2
+        max: 3
+      - key: bridges
+        min: 1
+        max: 1
+      - key: needBridge
+        min: 0
+        max: 0
+    - id: c18-5
+      firstLevel: 158
+      lastLevel: 158
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 29
+        max: 30
+      - key: path
+        min: 26
+        max: 40
+      - key: sinks
+        min: 8
+        max: 8
+      - key: colors
+        min: 4
+        max: 4
+      - key: sinksPerColor
+        min: 2
+        max: 2
+      - key: crossSplits
+        min: 0
+        max: 1
+      - key: decoys
+        min: 2
+        max: 3
+      - key: locked
+        min: 2
+        max: 3
+      - key: bridges
+        min: 1
+        max: 2
+      - key: needBridge
+        min: 0
+        max: 0
+    - id: c18-6
+      firstLevel: 159
+      lastLevel: 159
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 31
+        max: 32
+      - key: path
+        min: 27
+        max: 41
+      - key: sinks
+        min: 8
+        max: 8
+      - key: colors
+        min: 4
+        max: 4
+      - key: sinksPerColor
+        min: 2
+        max: 2
+      - key: crossSplits
+        min: 0
+        max: 1
+      - key: decoys
+        min: 2
+        max: 3
+      - key: locked
+        min: 3
+        max: 4
+      - key: bridges
+        min: 1
+        max: 2
+      - key: needBridge
+        min: 0
+        max: 0
+    - id: c18-7
+      firstLevel: 160
+      lastLevel: 160
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 32
+        max: 34
+      - key: path
+        min: 28
+        max: 42
+      - key: sinks
+        min: 8
+        max: 8
+      - key: colors
+        min: 4
+        max: 4
+      - key: sinksPerColor
+        min: 2
+        max: 2
+      - key: crossSplits
+        min: 0
+        max: 1
+      - key: decoys
+        min: 2
+        max: 3
+      - key: locked
+        min: 3
+        max: 4
+      - key: bridges
+        min: 1
+        max: 2
+      - key: needBridge
+        min: 0
+        max: 0
+    - id: c18-8
+      firstLevel: 161
+      lastLevel: 161
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 34
+        max: 36
+      - key: path
+        min: 29
+        max: 42
+      - key: sinks
+        min: 8
+        max: 8
+      - key: colors
+        min: 4
+        max: 4
+      - key: sinksPerColor
+        min: 2
+        max: 2
+      - key: crossSplits
+        min: 0
+        max: 1
+      - key: decoys
+        min: 2
+        max: 3
+      - key: locked
+        min: 3
+        max: 4
+      - key: bridges
+        min: 1
+        max: 2
+      - key: needBridge
+        min: 0
+        max: 0
+    - id: c18-9
+      firstLevel: 162
+      lastLevel: 162
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 36
+        max: 38
+      - key: path
+        min: 30
+        max: 42
+      - key: sinks
+        min: 8
+        max: 8
+      - key: colors
+        min: 4
+        max: 4
+      - key: sinksPerColor
+        min: 2
+        max: 2
+      - key: crossSplits
+        min: 0
+        max: 1
+      - key: decoys
+        min: 3
+        max: 4
+      - key: locked
+        min: 4
+        max: 5
       - key: bridges
         min: 1
         max: 2

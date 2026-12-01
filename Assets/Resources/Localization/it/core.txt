@@ -108,6 +108,11 @@ theme.spa.name = Terme
 theme.station.name = Stazione
 theme.mine.name = Miniera
 theme.palace.name = Reggia
+theme.maze.name = Labirinto
+theme.aqueduct.name = Acquedotto
+theme.watergarden.name = Giardino d'acqua
+theme.bazaar.name = Bazar
+theme.goldencity.name = Città d'oro
 
 # PG-001: "Sei bloccato" (nessuna soluzione da qui) e temi di Pino
 game.stuck = Sei bloccato

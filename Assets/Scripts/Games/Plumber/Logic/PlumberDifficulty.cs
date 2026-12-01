@@ -69,6 +69,8 @@ namespace ResolverMaster.Games.Plumber
         /// Chapter 7 (55-63, mountain): mix of 2-3 colors, bridges, locked pieces, decoy crosses; 7x9 in the last 2.
         /// Chapter 8 (64-72, laboratory): 4 colors; 64-65 short separate routes, then bridges; 6x8 then 7x9.
         /// Chapter 9 (73-81, castle): final mix, 3-4 colors, everything, 7x9. Level 81: minimum 21-23, within the chapter 8 maximum (18) + 30%.
+        /// ErNa-009, chapters 10-13: branching routes. ErNa-017, chapters 14-18 (levels 118-162): many locked pieces, more bridges with
+        /// more colors, one source to 5-6 fountains, many decoys, four colors with two fountains each.
         /// </summary>
         public static DifficultyTable Story() => new DifficultyTable
         {
@@ -207,6 +209,62 @@ namespace ResolverMaster.Games.Plumber
                 B("c13-7", 115, 7, 4, 6, 7, 1, 3, 29, 31, 25, 35, 0, 1, 2, 4, 5, 1, 2, false),
                 B("c13-8", 116, 7, 4, 6, 7, 1, 3, 30, 33, 26, 36, 0, 1, 2, 4, 5, 1, 2, false),
                 B("c13-9", 117, 7, 4, 7, 7, 1, 3, 32, 35, 27, 38, 0, 1, 2, 4, 6, 1, 2, false),
+
+                // ErNa-017, chapters 14-18: one novelty each, made of the existing pieces (saw-tooth: each starts easier than the end of
+                // the one before). 14: many locked pieces that force the routes; 15: more bridges with more colors (needed);
+                //  id      lvl cols col  min      path    tee cross  locked  bridges need
+                N("c14-1", 118, 6, 2, 12, 14, 13, 24, 1, 0, 0,  7,  8, 0, 0, false),
+                N("c14-2", 119, 6, 2, 13, 15, 14, 25, 1, 0, 0,  7,  9, 0, 0, false),
+                N("c14-3", 120, 6, 3, 15, 17, 16, 27, 1, 0, 0,  8,  9, 0, 0, false),
+                N("c14-4", 121, 7, 2, 16, 18, 17, 29, 1, 0, 0,  8, 10, 0, 1, false),
+                N("c14-5", 122, 7, 3, 17, 19, 18, 30, 1, 0, 1,  9, 10, 0, 1, false),
+                N("c14-6", 123, 7, 3, 19, 21, 20, 32, 2, 0, 1,  9, 11, 0, 1, false),
+                N("c14-7", 124, 7, 3, 20, 22, 21, 33, 2, 0, 1, 10, 11, 1, 1, true),
+                N("c14-8", 125, 7, 4, 22, 24, 23, 35, 2, 0, 1, 10, 12, 1, 1, true),
+                N("c14-9", 126, 7, 4, 24, 26, 25, 37, 2, 0, 1, 10, 12, 1, 2, true),
+
+                N("c15-1", 127, 6, 3, 13, 15, 13, 24, 1, 0, 0, 0, 0, 2, 2, true),
+                N("c15-2", 128, 6, 3, 14, 16, 14, 25, 1, 0, 0, 0, 0, 2, 2, true),
+                N("c15-3", 129, 7, 3, 16, 18, 16, 28, 1, 0, 0, 0, 1, 2, 2, true),
+                N("c15-4", 130, 7, 3, 18, 20, 18, 30, 1, 0, 1, 0, 2, 2, 3, true),
+                N("c15-5", 131, 7, 4, 19, 21, 19, 31, 1, 0, 1, 0, 2, 2, 3, true),
+                N("c15-6", 132, 7, 4, 21, 23, 21, 33, 2, 0, 1, 1, 2, 2, 3, true),
+                N("c15-7", 133, 7, 4, 23, 25, 23, 35, 2, 0, 1, 1, 3, 3, 3, true),
+                N("c15-8", 134, 7, 4, 25, 27, 25, 37, 2, 0, 1, 2, 3, 3, 3, true),
+                N("c15-9", 135, 7, 4, 27, 29, 27, 39, 2, 0, 1, 2, 3, 3, 4, true),
+
+                // 16: one source feeding 5-6 fountains (crosses as dividers); 17: many decoy T and crosses off the routes;
+                // 18: four colors with two fountains each, with everything (locked, bridges, decoys)
+                //  id      lvl cols col sinks  per    min      path   split  decoys  locked  bridges need
+                D("c16-1", 136, 6, 1, 5, 5, 5, 5, 14, 16, 18, 30, 1, 1, 1, 1, 0, 0, 0, 0, false),
+                D("c16-2", 137, 6, 1, 5, 5, 5, 5, 15, 17, 19, 31, 1, 1, 1, 1, 0, 0, 0, 0, false),
+                D("c16-3", 138, 7, 1, 5, 5, 5, 5, 17, 19, 20, 33, 1, 2, 1, 1, 0, 0, 0, 0, false),
+                D("c16-4", 139, 7, 1, 5, 6, 5, 6, 19, 21, 21, 35, 1, 2, 1, 1, 0, 0, 0, 0, false),
+                D("c16-5", 140, 7, 1, 6, 6, 6, 6, 21, 23, 22, 37, 1, 2, 1, 1, 0, 1, 0, 0, false),
+                D("c16-6", 141, 7, 1, 6, 6, 6, 6, 23, 25, 23, 38, 1, 2, 1, 2, 0, 1, 0, 0, false),
+                D("c16-7", 142, 7, 1, 6, 6, 6, 6, 25, 27, 24, 39, 2, 2, 1, 2, 1, 2, 0, 0, false),
+                D("c16-8", 143, 7, 1, 6, 6, 6, 6, 27, 29, 25, 40, 2, 3, 1, 2, 1, 2, 0, 0, false),
+                D("c16-9", 144, 7, 1, 6, 6, 6, 6, 29, 31, 26, 42, 2, 3, 1, 2, 2, 3, 0, 0, false),
+
+                D("c17-1", 145, 6, 2, 4, 4, 2, 2, 16, 18, 16, 28, 0, 1, 4, 5, 0, 0, 0, 1, false),
+                D("c17-2", 146, 6, 2, 4, 5, 2, 3, 17, 19, 17, 29, 0, 1, 4, 5, 0, 0, 0, 1, false),
+                D("c17-3", 147, 7, 2, 4, 5, 2, 3, 19, 21, 18, 31, 0, 1, 4, 6, 0, 1, 0, 1, false),
+                D("c17-4", 148, 7, 2, 5, 5, 2, 3, 21, 23, 19, 33, 0, 1, 5, 6, 0, 1, 0, 1, false),
+                D("c17-5", 149, 7, 2, 5, 6, 2, 3, 23, 25, 20, 35, 0, 1, 5, 6, 1, 2, 0, 1, false),
+                D("c17-6", 150, 7, 2, 5, 6, 2, 3, 25, 27, 21, 36, 0, 1, 5, 7, 1, 2, 0, 1, false),
+                D("c17-7", 151, 7, 3, 6, 6, 2, 2, 27, 29, 22, 38, 0, 1, 5, 7, 1, 2, 0, 1, false),
+                D("c17-8", 152, 7, 3, 6, 6, 2, 2, 29, 31, 23, 39, 0, 1, 6, 7, 2, 3, 0, 1, false),
+                D("c17-9", 153, 7, 3, 6, 6, 2, 2, 31, 33, 24, 41, 0, 1, 6, 7, 2, 3, 0, 1, false),
+
+                D("c18-1", 154, 7, 4, 8, 8, 2, 2, 22, 24, 22, 36, 0, 0, 1, 2, 0, 1, 0, 1, false),
+                D("c18-2", 155, 7, 4, 8, 8, 2, 2, 24, 26, 23, 37, 0, 0, 1, 2, 1, 2, 0, 1, false),
+                D("c18-3", 156, 7, 4, 8, 8, 2, 2, 26, 28, 24, 38, 0, 1, 1, 2, 1, 2, 1, 1, false),
+                D("c18-4", 157, 7, 4, 8, 8, 2, 2, 27, 29, 25, 39, 0, 1, 2, 3, 2, 3, 1, 1, false),
+                D("c18-5", 158, 7, 4, 8, 8, 2, 2, 29, 30, 26, 40, 0, 1, 2, 3, 2, 3, 1, 2, false),
+                D("c18-6", 159, 7, 4, 8, 8, 2, 2, 31, 32, 27, 41, 0, 1, 2, 3, 3, 4, 1, 2, false),
+                D("c18-7", 160, 7, 4, 8, 8, 2, 2, 32, 34, 28, 42, 0, 1, 2, 3, 3, 4, 1, 2, false),
+                D("c18-8", 161, 7, 4, 8, 8, 2, 2, 34, 36, 29, 42, 0, 1, 2, 3, 3, 4, 1, 2, false),
+                D("c18-9", 162, 7, 4, 8, 8, 2, 2, 36, 38, 30, 42, 0, 1, 3, 4, 4, 5, 1, 2, false),
             },
         };
 
@@ -219,6 +277,13 @@ namespace ResolverMaster.Games.Plumber
             int pathLo, int pathHi, int splitLo, int splitHi, int decoys, int lockLo, int lockHi, int bridgeLo, int bridgeHi, bool needBridge) =>
             DifficultyTable.Tier(id, level, level, R(Cols, cols, cols), R(Rows, RowsFor(cols), RowsFor(cols)), R(MinMoves, minLo, minHi), R(Path, pathLo, pathHi),
                 R(Sinks, sinkLo, sinkHi), R(Colors, colors, colors), R(SinksPerColor, perLo, perHi), R(CrossSplits, splitLo, splitHi), R(Decoys, 0, decoys),
+                R(Locked, lockLo, lockHi), R(Bridges, bridgeLo, bridgeHi), R(NeedBridge, needBridge ? 1 : 0, needBridge ? 1 : 0));
+
+        /// <summary>ErNa-017: a branching tier like <see cref="B"/> with a minimum number of decoys off the routes too.</summary>
+        static DifficultyTier D(string id, int level, int cols, int colors, int sinkLo, int sinkHi, int perLo, int perHi, int minLo, int minHi,
+            int pathLo, int pathHi, int splitLo, int splitHi, int decoyLo, int decoyHi, int lockLo, int lockHi, int bridgeLo, int bridgeHi, bool needBridge) =>
+            DifficultyTable.Tier(id, level, level, R(Cols, cols, cols), R(Rows, RowsFor(cols), RowsFor(cols)), R(MinMoves, minLo, minHi), R(Path, pathLo, pathHi),
+                R(Sinks, sinkLo, sinkHi), R(Colors, colors, colors), R(SinksPerColor, perLo, perHi), R(CrossSplits, splitLo, splitHi), R(Decoys, decoyLo, decoyHi),
                 R(Locked, lockLo, lockHi), R(Bridges, bridgeLo, bridgeHi), R(NeedBridge, needBridge ? 1 : 0, needBridge ? 1 : 0));
 
         /// <summary>A Challenge step (ErNa-007): levels <paramref name="first"/>..<paramref name="last"/> of a run.</summary>

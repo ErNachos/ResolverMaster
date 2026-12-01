@@ -108,6 +108,11 @@ theme.spa.name = Spa
 theme.station.name = Station
 theme.mine.name = Mine
 theme.palace.name = Palace
+theme.maze.name = Maze
+theme.aqueduct.name = Aqueduct
+theme.watergarden.name = Water garden
+theme.bazaar.name = Bazaar
+theme.goldencity.name = Golden city
 
 # PG-001: "You are stuck" (no solution from here) and the Pino themes
 game.stuck = You are stuck

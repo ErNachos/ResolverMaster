@@ -21,3 +21,9 @@ plumber.chapter10.name = Mille fontane
 plumber.chapter11.name = Binari incrociati
 plumber.chapter12.name = Gallerie profonde
 plumber.chapter13.name = La grande reggia
+# ErNa-017: chapters 14-18
+plumber.chapter14.name = Il labirinto
+plumber.chapter15.name = L'acquedotto
+plumber.chapter16.name = Il giardino d'acqua
+plumber.chapter17.name = Il bazar
+plumber.chapter18.name = La città d'oro

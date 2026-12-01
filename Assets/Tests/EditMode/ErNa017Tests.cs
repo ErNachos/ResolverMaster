@@ -103,4 +103,36 @@ namespace ResolverMaster.Tests
             Assert.AreEqual(1, rewards, "a late entitlement is paid once");
         }
     }
+
+    /// <summary>ErNa-017: the Plumber Story grows to 18 chapters without changing the levels already played.</summary>
+    public sealed class ErNa017PlumberTests
+    {
+        [Test]
+        public void Story_162Levels_First117Unchanged_Level117Unlocks118()
+        {
+            var text = UnityEngine.Resources.Load<UnityEngine.TextAsset>(ResolverMaster.Games.Plumber.PlumberModule.StoryResourcesPath);
+            Assert.IsNotNull(text);
+            var set = UnityEngine.JsonUtility.FromJson<ResolverMaster.Games.Plumber.PlumberLevelSet>(text.text);
+            Assert.AreEqual(162, set.levels.Count);
+            Assert.AreEqual(ResolverMaster.Games.Plumber.PlumberLevelSet.FrozenFingerprint,
+                ResolverMaster.Games.Plumber.PlumberLevelSet.Fingerprint(set.levels, ResolverMaster.Games.Plumber.PlumberLevelSet.FrozenLevels),
+                "levels 1-117: same grids, order and minimum moves");
+            for (int i = 0; i < set.levels.Count; i++)
+            {
+                Assert.AreEqual(i + 1, set.levels[i].number);
+                Assert.AreEqual(i / 9 + 1, set.levels[i].chapter);
+                Assert.LessOrEqual(set.levels[i].width, 7);
+                Assert.LessOrEqual(set.levels[i].height, 9);
+            }
+
+            var cfg = UnityEngine.ScriptableObject.CreateInstance<ResolverMaster.Games.Plumber.PlumberConfig>();
+            var book = ResolverMaster.Games.Plumber.PlumberModule.BuildBook(set.levels, cfg.chapters);
+            Assert.AreEqual(18, book.Chapters.Count);
+            var progress = new ResolverMaster.Core.Save.ProgressBlock();
+            for (int i = 0; i < 117; i++) progress.SetBest(ResolverMaster.Core.Puzzle.StoryProgress.Mode, book.IdOf(i), 1 + i % 3);
+            Assert.IsTrue(ResolverMaster.Core.Puzzle.StoryProgress.IsLevelUnlocked(progress, book, 117), "a player who finished level 117 finds 118 open");
+            Assert.IsFalse(ResolverMaster.Core.Puzzle.StoryProgress.IsLevelUnlocked(progress, book, 118));
+            UnityEngine.Object.DestroyImmediate(cfg);
+        }
+    }
 }

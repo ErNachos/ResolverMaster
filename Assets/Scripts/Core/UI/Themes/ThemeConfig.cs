@@ -22,6 +22,8 @@ namespace ResolverMaster.Core.UI.Themes
         public const string Parking = "parking", Market = "market", Airport = "airport", Crossroads = "crossroads", RushHour = "rushhour";
         /// <summary>ErNa-009 (Plumber chapters 10-13).</summary>
         public const string Spa = "spa", Station = "station", Mine = "mine", Palace = "palace";
+        /// <summary>ErNa-017 (Plumber chapters 14-18).</summary>
+        public const string Maze = "maze", Aqueduct = "aqueduct", WaterGarden = "watergarden", Bazaar = "bazaar", GoldenCity = "goldencity";
         /// <summary>PG-001 (Pino chapters): frozen lake, pack ice, blizzard, thaw, glacier, pole, northern lights.</summary>
         public const string Lake = "lake", PackIce = "packice", Blizzard = "blizzard", Thaw = "thaw", Glacier = "glacier", Pole = "pole",
             NorthernLights = "aurora";
@@ -195,6 +197,52 @@ namespace ResolverMaster.Core.UI.Themes
                 slab = C(0xE8E0D0), slabDetail = C(0xD2C7B2), slabEdge = C(0xAE9F86),
                 backdrop = BackdropPattern.Castle,
                 skyTop = C(0xE5DDE2), skyBottom = C(0xF6F2F2), landA = C(0xC4B49C), landB = C(0x5F7F4E), landDetail = C(0x8E7F6B),
+            },
+            // ErNa-017: Plumber chapters 14-18, never close to the water colors nor to the Traffic jam target cars (checked by the validators)
+            new VisualTheme
+            {
+                id = Maze, nameKey = "theme.maze.name", accent = C(0x7E9C6E), seed = 2101,
+                terrain = TerrainPattern.Grass,
+                ground = C(0x4F7A3E), groundDetail = C(0x3E6630),
+                slab = C(0xE3E0D2), slabDetail = C(0xC8C4B2), slabEdge = C(0xA7A28D),
+                backdrop = BackdropPattern.Meadow,
+                skyTop = C(0xDCE8DA), skyBottom = C(0xF3F7EF), landA = C(0x6F955A), landB = C(0x4F7A3E), landDetail = C(0xE8EED8),
+            },
+            new VisualTheme
+            {
+                id = Aqueduct, nameKey = "theme.aqueduct.name", accent = C(0xA69A86), seed = 2202,
+                terrain = TerrainPattern.Pavement,
+                ground = C(0x8E8474), groundDetail = C(0x7A7062),
+                slab = C(0xE2DCCF), slabDetail = C(0xC9C1B0), slabEdge = C(0xA59C89),
+                backdrop = BackdropPattern.Mountains,
+                skyTop = C(0xE0DDD5), skyBottom = C(0xF5F3EE), landA = C(0xB2A58F), landB = C(0x8E8474), landDetail = C(0xEDE6D6),
+            },
+            new VisualTheme
+            {
+                id = WaterGarden, nameKey = "theme.watergarden.name", accent = C(0x86B096), seed = 2303,
+                terrain = TerrainPattern.Grass,
+                ground = C(0x6E9E6A), groundDetail = C(0x578653),
+                slab = C(0xE8E6DA), slabDetail = C(0xCECBBB), slabEdge = C(0xAEAA96),
+                backdrop = BackdropPattern.Meadow,
+                skyTop = C(0xDDEAE2), skyBottom = C(0xF4F8F2), landA = C(0x96C08C), landB = C(0x6E9E6A), landDetail = C(0xF6EEF0),
+            },
+            new VisualTheme
+            {
+                id = Bazaar, nameKey = "theme.bazaar.name", accent = C(0xB59A7A), seed = 2404,
+                terrain = TerrainPattern.Dirt,
+                ground = C(0x9C8466), groundDetail = C(0xB39B7C),
+                slab = C(0xE6D9C2), slabDetail = C(0xD0C0A4), slabEdge = C(0xAD9A7B),
+                backdrop = BackdropPattern.Skyline,
+                skyTop = C(0xEDE3D3), skyBottom = C(0xF8F3EA), landA = C(0xB8A487), landB = C(0x957F63), landDetail = C(0xEFE2C6),
+            },
+            new VisualTheme
+            {
+                id = GoldenCity, nameKey = "theme.goldencity.name", accent = C(0xC2B086), seed = 2505,
+                terrain = TerrainPattern.Pavement,
+                ground = C(0x8A7F68), groundDetail = C(0x766B55),
+                slab = C(0xEDE5D0), slabDetail = C(0xD6CBAE), slabEdge = C(0xB2A585),
+                backdrop = BackdropPattern.Castle,
+                skyTop = C(0xEAE3D6), skyBottom = C(0xF8F5EE), landA = C(0xC9BA94), landB = C(0x8A7F68), landDetail = C(0xA89A78),
             },
             // PG-001, Pino: pale ice and snow, never close to the water colors nor to the Traffic jam target cars (checked by the validators)
             Ice(Lake, 2001, Icy(0xF2F5F7, 0xD9E4EA, 0xE8F1F3, 0xBFD3DA, 0xA9C6CF), BackdropPattern.Icefield, 0xCFE3EC, 0xF2F7F8, 0xE9F0F2, 0xBFD3DA, 0x8FA9B3, 0xA9C9D2),

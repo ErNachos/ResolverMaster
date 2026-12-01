@@ -424,13 +424,13 @@ namespace ResolverMaster.Tests
 
         // ErNa-006
         [Test]
-        public void Story_117LevelsInThirteenChapters_NumberedInOrder_SavedMinimumIsExact()
+        public void Story_162LevelsInEighteenChapters_NumberedInOrder_SavedMinimumIsExact()
         {
             var module = new PlumberModule();
             var levels = module.StoryLevels;
-            Assert.AreEqual(117, levels.Count);
+            Assert.AreEqual(162, levels.Count);   // ErNa-017: chapters 14-18
             var book = module.Story;
-            Assert.AreEqual(13, book.Chapters.Count);
+            Assert.AreEqual(18, book.Chapters.Count);
             Assert.IsTrue(book.Chapters.All(c => c.LevelCount == StoryBook.LevelsPerChapter));
             int maxColors = 0;
             for (int i = 0; i < levels.Count; i++)
@@ -447,7 +447,7 @@ namespace ResolverMaster.Tests
             }
             Assert.AreEqual(4, maxColors, "the last chapters use 4 colors");
             // saw-tooth: every chapter starts easier than the previous one ends
-            for (int c = 1; c < 13; c++)
+            for (int c = 1; c < 18; c++)
                 Assert.Less(levels[c * 9].minMoves, levels[c * 9 - 1].minMoves, $"chapter {c + 1} starts easier");
         }
 
@@ -465,6 +465,8 @@ namespace ResolverMaster.Tests
             for (int i = 81; i < levels.Count; i++)
             {
                 var grid = levels[i].CreateGrid();
+                Assert.LessOrEqual(grid.Width * grid.Height, 63, "never beyond 7x9");
+                if (levels[i].chapter > 13 && levels[i].chapter < 16) continue;   // ErNa-017: chapters 14-15 have separate routes
                 int most = Enumerable.Range(0, grid.ColorCount()).Max(grid.CountSinks);
                 Assert.GreaterOrEqual(most, 2, $"level {i + 1}: a source feeds 2 or more fountains");
                 Assert.AreEqual(grid.ColorCount(), grid.Count(PieceKind.Source), $"level {i + 1}: one source per color");

@@ -35,5 +35,27 @@ namespace ResolverMaster.Games.Plumber
     public sealed class PlumberLevelSet
     {
         public List<PlumberLevel> levels = new List<PlumberLevel>();
+
+        /// <summary>ErNa-017: the levels already played (chapters 1-13) never change: their number, place, grid and minimum.</summary>
+        public const int FrozenLevels = 117;
+
+        /// <summary>ErNa-017: SHA-256 of the first <see cref="FrozenLevels"/> levels as saved before chapters 14-18 were added.</summary>
+        public const string FrozenFingerprint = "63a577875caa5badf605a7eab48f872d84439e16d767f6068ccf44bac82c9cb9";
+
+        /// <summary>SHA-256 (hex) of number, chapter, index, cells and minimum of the first <paramref name="count"/> levels.</summary>
+        public static string Fingerprint(IReadOnlyList<PlumberLevel> levels, int count)
+        {
+            var sb = new System.Text.StringBuilder();
+            for (int i = 0; i < Math.Min(count, levels.Count); i++)
+            {
+                var l = levels[i];
+                sb.Append(l.number).Append(':').Append(l.chapter).Append(':').Append(l.index).Append(':').Append(l.cells).Append(':').Append(l.minMoves).Append(';');
+            }
+            using var sha = System.Security.Cryptography.SHA256.Create();
+            var hash = sha.ComputeHash(System.Text.Encoding.UTF8.GetBytes(sb.ToString()));
+            var hex = new System.Text.StringBuilder(64);
+            foreach (byte b in hash) hex.Append(b.ToString("x2"));
+            return hex.ToString();
+        }
     }
 }

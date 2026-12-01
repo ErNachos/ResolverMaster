@@ -120,6 +120,13 @@ namespace ResolverMaster.Editor
             LevelsShot(4), LevelsShot(5), LevelsShot(6), LevelsShot(7), LevelsShot(8), LevelsShot(9),
             // ErNa-009: chapters 10-13 (one page each of the swipeable level screen)
             LevelsShot(10), LevelsShot(11), LevelsShot(12), LevelsShot(13),
+            // ErNa-017: chapters 14-18 (level pages and one level of each at the start)
+            LevelsShot(14), LevelsShot(15), LevelsShot(16), LevelsShot(17), LevelsShot(18),
+            GameShot("game_c14", 120, BoardPreview.Start, win: false),
+            GameShot("game_c15", 130, BoardPreview.Start, win: false),
+            GameShot("game_c16", 140, BoardPreview.Start, win: false),
+            GameShot("game_c17", 150, BoardPreview.Start, win: false),
+            GameShot("game_c18", 161, BoardPreview.Start, win: false),
             // before the opening, one level per chapter (theme): 3x4 (level 1), 5x7 (level 14), 6x8 (level 27)
             GameShot("game_c1", 0, BoardPreview.Start, win: false),
             GameShot("game_c2", 13, BoardPreview.Start, win: false),

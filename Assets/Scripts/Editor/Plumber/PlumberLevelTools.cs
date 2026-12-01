@@ -19,7 +19,7 @@ namespace ResolverMaster.Editor.Plumber
     /// (Resources/Games/Plumber/plumber_story.json) and writes the table in docs/idraulico-livelli.md, with the average generation time
     /// of a level of the last tier. ErNa-009: levels are generated in parallel (each one deterministic); a seed that gives no level within
     /// the attempts moves on to the next fixed seed (+1000, the level saves the seed used); the run stops without saving if a level that
-    /// was already saved before the newest chapters (1-81) would change; the solver is timed on every level from chapter 10.
+    /// was already saved before the newest chapters (1-117) would change; the solver is timed on every level from chapter 10.
     /// Batch: -executeMethod ResolverMaster.Editor.Plumber.PlumberLevelTools.GenerateStoryLevelsBatch
     /// </summary>
     public static class PlumberLevelTools
@@ -29,8 +29,8 @@ namespace ResolverMaster.Editor.Plumber
         public const int TimingSeedBase = 900000;
         /// <summary>ErNa-009: fixed seeds tried for one level (seed, seed + 1000, ...) before giving up.</summary>
         public const int SeedRetries = 6, SeedStep = 1000;
-        /// <summary>ErNa-009: these levels are already played and must never change.</summary>
-        public const int FrozenLevels = 81;
+        /// <summary>ErNa-009: these levels are already played and must never change (ErNa-017: all 117 levels of chapters 1-13).</summary>
+        public const int FrozenLevels = PlumberLevelSet.FrozenLevels;
 
         [MenuItem("Resolver Master/Idraulico/Genera livelli Storia")]
         public static void GenerateStoryLevels() => Run();

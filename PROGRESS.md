@@ -629,3 +629,34 @@ Autorizzazione del proprietario: limite MaxAdContentRating.T prima di MobileAds.
 
 
 Audit funzionale 05: casi su progressione completa, replay/sblocchi e dati limite; RM anche 27 sfide da nuovi seed con minimo verificato dal solver e navigazione in pausa. Nessun bug di gameplay accertato che richiedesse modifiche in TM/RM. Manifest e regole backup inclusi nelle nuove build; prove di ripristino su Android ancora necessarie. SDK/prefs esclusi dalla selezione, bozza policy non pubblicata.
+
+
+## Update ErNa-017 — Premi degli annunci, Challenge in risalto, Idraulico a 18 capitoli (2026-12-01)
+
+**Fatto**
+- **Nota**: Unity aperto su un altro progetto (14-PhoenixRun): batchmode direttamente su Resolver Master. Branch dedicato `resolvermaster-update-erna-017-2026-12-01`, creato dal branch corrente senza cambiare i file di lavoro. Punto di partenza reale: consolidamento 06 (102 test), non `a29abbe` (75).
+- **Parte 0 — Linee guida**: in `x-Comuni` non esiste una cartella `12-*`; letti `AGENTS.md`, `x-Core/LineeGuida-NuovaApp.md`, `x-Core/Catalogo-Core.md`, `x-Core/Linee guida ADV.md`, `Guide/06_Rewarded_Android.md`, `Guide/Consolidamento-e-Contratti.md`, report 06. La copia più aggiornata degli annunci con premio è già quella di RM (revisione 06): niente da copiare. Nessuna correzione piccola necessaria.
+- **Parte 1 — Annunci**: causa più probabile dei build ErNa-013…016: il watchdog contava il primo fotogramma dopo il ritorno dall'annuncio (delta di decine di secondi) e chiudeva l'annuncio come "senza premio" prima che arrivasse "earned" (già corretto nel consolidamento 06 con ricevuta per annuncio). Aggiunti: messaggio "Annuncio chiuso prima della fine: nessun premio", rete di sicurezza `adMaxSeconds` (120 s di fotogrammi in primo piano: mai attese infinite, un premio tardivo si paga lo stesso una volta), `MainThreadQueue` (C# puro) per le callback dell'SDK, annuncio chiuso senza "earned" distrutto 5 s dopo, log `[RMAds]` (richiesta, caricamento, apertura, earned, chiusura, consegna, contesto perso, errori). Usi: Lampadina, Continua (anche salvavita della sfida del giorno), Cambia livello. ID e scelta per tipo di build invariati. Stripping escluso (link.xml del plugin, minify spento).
+- **Parte 2 — Challenge**: scheda grande rosa (`UiKitStyle.challenge` #FF4FA3) con trofeo, titolo, "Quanto lontano arrivi?", record o invito, riga verde "Riprendi: livello n · stelle"; pulsazione discreta (`Pulse`); "Nuova run" sotto. Home: pulsante Challenge rosa con pulsazione, "Challenge" / "Riprendi Challenge". Sfida del giorno invariata (pillola crema con calendario).
+- **Parte 3 — Idraulico**: 5 capitoli nuovi (118–162), livelli 1–117 identici (impronta SHA-256 nel test e nel validatore):
+
+| Cap. | Nome (IT / EN) | Novità | Griglie | Mosse minime |
+|---|---|---|---|---|
+| 14 | Il labirinto / The maze | molti tubi bloccati (7–12) che obbligano il percorso, 2–4 colori | 6x8, 7x9 | 14 → 24 |
+| 15 | L'acquedotto / The aqueduct | 2–3 ponti necessari con 3–4 colori | 6x8, 7x9 | 15 → 28 |
+| 16 | Il giardino d'acqua / The water garden | una fonte verso 5–6 fontane, croci divisori | 6x8, 7x9 | 15 → 29 |
+| 17 | Il bazar / The bazaar | molte esche (4–7 T e croci fuori percorso), 2–3 colori ad albero | 6x8, 7x9 | 18 → 31 |
+| 18 | La città d'oro / The golden city | 4 colori con 2 fontane ciascuno, bloccati, ponti, esche | 7x9 | 24 → 37 |
+
+- Temi nuovi (Core): Labirinto, Acquedotto, Giardino d'acqua, Bazar, Città d'oro; icone segnaposto esistenti riusate (terrain, waves, auto_awesome, storefront, location_city). `ConfigAssets.AddMissingPlumberStory` aggiunge capitoli e gradini nuovi all'asset.
+- **Test**: 3 nuovi (annuncio finto in 6 casi: premio prima/dopo la chiusura, nessun premio, errore di apertura, doppio premio, callback da un altro thread; rete di sicurezza; Idraulico 162 livelli, 1–117 invariati, 117 sblocca 118) + 3 adattati (13 → 18 capitoli, 117 → 162 livelli).
+
+**Risultati**
+- Compilazione: 0 errori, 0 warning. Test: 110/110 verdi. Validatore: OK (20 controlli, 0 errori, 0 warning). Anteprime controllate a vista: scelta modalità dei tre giochi (IT/EN, 9:16 e 9:21), Home con la Challenge, pagine e un livello dei capitoli 14–18; nessun problema misurato.
+
+**Da provare a mano sul telefono (APK di test)**
+- Lampadina, Continua, Cambia livello, salvavita della sfida del giorno: annuncio visto fino in fondo = premio una volta; chiuso prima = messaggio e nessun premio; senza rete = "Annuncio non disponibile". Logcat filtrato su `[RMAds]`: `request show` → `opened` → `earned` → `closed` → `reward-dispatched` → `reward-applied`.
+
+**Problemi aperti**
+- `x-Comuni` non aggiornato (vietato dall'update): il catalogo e la guida 06 citano ancora il filtro logcat `Rewarded06` (ora `[RMAds]`).
+
