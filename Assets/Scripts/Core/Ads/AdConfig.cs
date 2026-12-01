@@ -18,6 +18,11 @@ namespace ResolverMaster.Core.Ads
         /// <summary>AdMob (ErNa-013, ids in AdMobIds): an ad whose close never arrives ends after the app has had the focus again for this many seconds.</summary>
         [Header("AdMob (ErNa-013): ids in AdMobIds")]
         public float adWatchdogSeconds = 8f;
+        /// <summary>
+        /// ErNa-017: safety net. An ad still "on screen" after this many seconds of frames with the app in front ends anyway (input
+        /// and sound back): the game is never left waiting forever. A reward the network reports later is still delivered.
+        /// </summary>
+        public float adMaxSeconds = 120f;
         /// <summary>Seconds before a failed load is tried again.</summary>
         public float loadRetrySeconds = 30f;
         /// <summary>Seconds the "Ad not available" message stays before fading.</summary>

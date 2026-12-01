@@ -1,6 +1,5 @@
 #if RESOLVERMASTER_ADMOB
 using System;
-using System.Collections.Concurrent;
 using System.Collections.Generic;
 using GoogleMobileAds.Api;
 using GoogleMobileAds.Ump.Api;
@@ -16,7 +15,7 @@ namespace ResolverMaster.Core.Ads
     /// </summary>
     public sealed class AdMobRuntime : MonoBehaviour, IConsentService
     {
-        readonly ConcurrentQueue<Action> _mainThread = new ConcurrentQueue<Action>();
+        readonly MainThreadQueue _mainThread = new MainThreadQueue();
         RewardedAdController _controller;
         AdMobRewardedProvider _provider;
         bool _initialized;
@@ -38,16 +37,13 @@ namespace ResolverMaster.Core.Ads
             rt._config = config;
             var provider = new AdMobRewardedProvider(AdMobIds.RewardedUnitId(kind), rt.Post);
             rt._provider = provider;
-            rt._controller = new RewardedAdController(provider, host, config.adWatchdogSeconds, config.loadRetrySeconds);
-            rt._controller.Diagnostic = message => Debug.Log("Rewarded06 " + message);
+            rt._controller = new RewardedAdController(provider, host, config.adWatchdogSeconds, config.loadRetrySeconds, config.adMaxSeconds);
+            rt._controller.Diagnostic = message => Debug.Log(RewardedAdController.LogPrefix + " " + message);
             return rt;
         }
 
         /// <summary>Runs <paramref name="action"/> on the main thread (next Update).</summary>
-        void Post(Action action)
-        {
-            if (action != null) _mainThread.Enqueue(action);
-        }
+        void Post(Action action) => _mainThread.Post(action);
 
         void Start()
         {
@@ -71,13 +67,13 @@ namespace ResolverMaster.Core.Ads
         {
             if (error != null)
             {
-                Debug.LogWarning($"Rewarded06 consent-update-error code={error.ErrorCode}");
+                Debug.LogWarning($"{RewardedAdController.LogPrefix} consent-update-error code={error.ErrorCode}");
                 ApplyConsent(discardLoaded: true);
                 return;
             }
             ConsentForm.LoadAndShowConsentFormIfRequired(formError => Post(() =>
             {
-                if (formError != null) Debug.LogWarning($"Rewarded06 consent-form-error code={formError.ErrorCode}");
+                if (formError != null) Debug.LogWarning($"{RewardedAdController.LogPrefix} consent-form-error code={formError.ErrorCode}");
                 ApplyConsent(discardLoaded: true);
             }));
         }
@@ -103,7 +99,7 @@ namespace ResolverMaster.Core.Ads
             if (!ConsentInformation.CanRequestAds()) _controller.Stop();
             else if (_initialized) _controller.Start();
             else InitializeAds();
-            Debug.Log($"Rewarded06 consent canRequest={ConsentInformation.CanRequestAds()} initialized={_initialized}");
+            Debug.Log($"{RewardedAdController.LogPrefix} consent canRequest={ConsentInformation.CanRequestAds()} initialized={_initialized}");
             Changed?.Invoke();
         }
 
@@ -114,7 +110,7 @@ namespace ResolverMaster.Core.Ads
         {
             ConsentForm.ShowPrivacyOptionsForm(error => Post(() =>
             {
-                if (error != null) Debug.LogWarning($"Rewarded06 privacy-form-error code={error.ErrorCode}");
+                if (error != null) Debug.LogWarning($"{RewardedAdController.LogPrefix} privacy-form-error code={error.ErrorCode}");
                 ApplyConsent(discardLoaded: true);
                 done?.Invoke();
             }));
@@ -124,24 +120,26 @@ namespace ResolverMaster.Core.Ads
         {
             _hasFocus = focus;
             _controller?.ObserveAppPresence(focus && !_paused);
-            Debug.Log($"Rewarded06 focus={focus}");
+            Debug.Log($"{RewardedAdController.LogPrefix} focus={focus}");
         }
 
         void OnApplicationPause(bool paused)
         {
             _paused = paused;
             _controller?.ObserveAppPresence(_hasFocus && !paused);
-            Debug.Log($"Rewarded06 paused={paused}");
+            Debug.Log($"{RewardedAdController.LogPrefix} paused={paused}");
         }
 
         void Update()
         {
-            while (_mainThread.TryDequeue(out var action))
+            _mainThread.Drain(e =>
             {
-                try { action(); }
-                catch (Exception e) { Debug.LogException(e); }
-            }
-            _controller.Tick(Time.unscaledDeltaTime, _hasFocus && !_paused);
+                Debug.LogError($"{RewardedAdController.LogPrefix} error callback-exception {e.GetType().Name}");
+                Debug.LogException(e);
+            });
+            float dt = Time.unscaledDeltaTime;
+            _controller.Tick(dt, _hasFocus && !_paused);
+            _provider?.Tick(dt);
         }
     }
 
@@ -153,6 +151,17 @@ namespace ResolverMaster.Core.Ads
         RewardedAd _ad;
         long _loadVersion;
 
+        /// <summary>Seconds a closed ad without "earned" stays alive for a late entitlement.</summary>
+        const float LateEarnedGraceSeconds = 5f;
+
+        sealed class ShownAd
+        {
+            public RewardedAd Ad;
+            public bool Closed, Earned, Destroyed;
+            public float Grace = LateEarnedGraceSeconds;
+        }
+        readonly List<ShownAd> _shown = new List<ShownAd>();
+
         public AdMobRewardedProvider(string unitId, Action<Action> post)
         {
             _unitId = unitId;
@@ -162,6 +171,24 @@ namespace ResolverMaster.Core.Ads
         public bool IsReady => ConsentInformation.CanRequestAds() && _ad != null && _ad.CanShowAd();
 
         public bool IsLoading { get; private set; }
+
+        /// <summary>Main thread, every frame: destroys the closed ads whose grace for a late "earned" is over.</summary>
+        public void Tick(float dt)
+        {
+            for (int i = _shown.Count - 1; i >= 0; i--)
+            {
+                var shown = _shown[i];
+                if (shown.Closed && !shown.Destroyed && (shown.Grace -= dt) <= 0f) Destroy(shown);
+                if (shown.Destroyed) _shown.RemoveAt(i);
+            }
+        }
+
+        void Destroy(ShownAd shown)
+        {
+            if (shown.Destroyed) return;
+            shown.Destroyed = true;   // once, even with duplicate callbacks
+            shown.Ad.Destroy();
+        }
 
         public void Discard()
         {
@@ -174,6 +201,7 @@ namespace ResolverMaster.Core.Ads
         public void Load(Action<bool> done)
         {
             if (!ConsentInformation.CanRequestAds()) { done?.Invoke(false); return; }
+            Debug.Log($"{RewardedAdController.LogPrefix} request load");
             long version = ++_loadVersion;
             IsLoading = true;
             RewardedAd.Load(_unitId, new AdRequest(), (ad, error) => _post(() =>
@@ -184,13 +212,13 @@ namespace ResolverMaster.Core.Ads
                 if (error != null || ad == null)
                 {
                     ad?.Destroy();
-                    Debug.LogWarning($"Rewarded06 load-failed code={error?.GetCode()}");
+                    Debug.LogWarning($"{RewardedAdController.LogPrefix} error load-failed code={error?.GetCode()}");
                     done?.Invoke(false);
                     return;
                 }
                 _ad?.Destroy();
                 _ad = ad;
-                Debug.Log($"Rewarded06 loaded generation={version}");
+                Debug.Log($"{RewardedAdController.LogPrefix} loaded generation={version}");
                 done?.Invoke(true);
             }));
         }
@@ -205,24 +233,42 @@ namespace ResolverMaster.Core.Ads
                 failed?.Invoke();
                 return;
             }
-            bool destroyed = false;
-            Action destroy = () => { if (destroyed) return; destroyed = true; ad.Destroy(); };
-            ad.OnAdFullScreenContentOpened += () => _post(() => Debug.Log("Rewarded06 native-opened"));
+            // ErNa-017: an ad closed before its "earned" stays alive a few seconds (a late entitlement must not be cut off by
+            // Destroy); it is destroyed once, at the earned, at a failure or when the grace is over (Tick).
+            var shown = new ShownAd { Ad = ad };
+            _shown.Add(shown);
+            ad.OnAdFullScreenContentOpened += () => _post(() => Debug.Log($"{RewardedAdController.LogPrefix} opened"));
             ad.OnAdFullScreenContentClosed += () => _post(() =>
             {
                 try { closed?.Invoke(); }
-                finally { destroy(); }
+                finally
+                {
+                    shown.Closed = true;
+                    if (shown.Earned) Destroy(shown);
+                }
             });
             ad.OnAdFullScreenContentFailed += error => _post(() =>
             {
-                Debug.LogWarning($"Rewarded06 show-failed code={error?.GetCode()}");
+                Debug.LogWarning($"{RewardedAdController.LogPrefix} error show-failed code={error?.GetCode()}");
                 try { failed?.Invoke(); }
-                finally { destroy(); }
+                finally { Destroy(shown); }
             });
-            try { ad.Show(_ => _post(earned)); }
+            Action destroy = () => Destroy(shown);
+            try
+            {
+                ad.Show(_ => _post(() =>
+                {
+                    try { earned?.Invoke(); }
+                    finally
+                    {
+                        shown.Earned = true;
+                        if (shown.Closed) Destroy(shown);
+                    }
+                }));
+            }
             catch (Exception)
             {
-                Debug.LogWarning("Rewarded06 show-exception");
+                Debug.LogWarning($"{RewardedAdController.LogPrefix} error show-exception");
                 try { failed?.Invoke(); }
                 finally { destroy(); }
             }

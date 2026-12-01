@@ -81,10 +81,15 @@ namespace ResolverMaster.Core.UI
             _pausedAudio = false;
         }
 
-        public void ShowNotAvailable()
+        public void ShowNotAvailable() => ShowNotice(LocKeys.AdNotAvailable);
+
+        /// <summary>ErNa-017: the ad was closed before the end: no reward.</summary>
+        public void ShowNotCompleted() => ShowNotice(LocKeys.AdNotCompleted);
+
+        void ShowNotice(string key)
         {
             transform.SetAsLastSibling();
-            _noticeText.text = _ctx.Loc.Get(LocKeys.AdNotAvailable);
+            _noticeText.text = _ctx.Loc.Get(key);
             _notice.gameObject.SetActive(true);
             _notice.alpha = 1f;
             _noticeTime = 0f;

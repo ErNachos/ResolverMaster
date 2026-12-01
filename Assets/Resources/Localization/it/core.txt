@@ -57,6 +57,7 @@ ad.test.wait = Attendi {0} s…
 ad.test.ready = Fine dell'annuncio
 ad.test.closed = Chiudi
 ad.not_available = Annuncio non disponibile. Riprova tra poco.
+ad.not_completed = Annuncio chiuso prima della fine: nessun premio.
 
 # Challenge (ErNa-007)
 challenge.level = Challenge · Livello {0}

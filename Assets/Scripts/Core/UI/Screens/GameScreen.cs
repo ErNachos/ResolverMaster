@@ -639,7 +639,12 @@ namespace ResolverMaster.Core.UI.Screens
             var run = _run;
             _ctx.Ads.Show(() =>
             {
-                if (run != _run || Board.IsBusy || Board.Session.MovesMade != 0 || !run.ChangeLevel()) return;
+                if (run != _run || Board.IsBusy || Board.Session.MovesMade != 0 || !run.ChangeLevel())
+                {
+                    RewardDropped("change-level");
+                    return;
+                }
+                RewardDelivered("change-level");
                 _ctx.Save();
                 LoadChallengeLevel(resume: false);
             }, Refresh);
@@ -652,7 +657,12 @@ namespace ResolverMaster.Core.UI.Screens
             var run = _run;
             _ctx.Ads.Show(() =>
             {
-                if (run != _run || !run.Continue()) return;
+                if (run != _run || !run.Continue())
+                {
+                    RewardDropped("continue");
+                    return;
+                }
+                RewardDelivered("continue");
                 GameAudio.Play(AudioEvents.Continue);
                 _ctx.Save();
                 _end.Hide();
@@ -735,12 +745,20 @@ namespace ResolverMaster.Core.UI.Screens
             {
                 if (board == Board && !board.IsBusy && !board.Session.IsSolved)
                 {
+                    RewardDelivered("hint");
                     GameAudio.Play(AudioEvents.Hint);
                     board.ApplyHint();
                 }
+                else RewardDropped("hint");
                 Refresh();
             }, Refresh);
         }
+
+        /// <summary>ErNa-017: the reward reached its use (logcat filter <see cref="RewardedAdController.LogPrefix"/>).</summary>
+        static void RewardDelivered(string use) => Debug.Log($"{RewardedAdController.LogPrefix} reward-applied use={use}");
+
+        /// <summary>ErNa-017: the reward arrived but its context is gone (another level, run or board): nothing is applied.</summary>
+        static void RewardDropped(string use) => Debug.LogWarning($"{RewardedAdController.LogPrefix} reward-context-gone use={use}");
 
         public override void OnShow() => Refresh();
 

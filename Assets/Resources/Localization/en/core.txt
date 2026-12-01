@@ -57,6 +57,7 @@ ad.test.wait = Wait {0} s…
 ad.test.ready = End of the ad
 ad.test.closed = Close
 ad.not_available = Ad not available. Try again shortly.
+ad.not_completed = Ad closed before the end: no reward.
 
 # Challenge (ErNa-007)
 challenge.level = Challenge · Level {0}

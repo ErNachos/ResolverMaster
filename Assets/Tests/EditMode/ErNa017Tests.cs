@@ -1,0 +1,106 @@
+using System;
+using System.Threading;
+using NUnit.Framework;
+using ResolverMaster.Core.Ads;
+
+namespace ResolverMaster.Tests
+{
+    /// <summary>ErNa-017: the reward of a rewarded ad, with a fake network, in every order of its events.</summary>
+    public sealed class ErNa017AdTests
+    {
+        sealed class FakeAd : IRewardedAdProvider
+        {
+            public bool IsReady { get; set; } = true;
+            public bool IsLoading => false;
+            public Action Earned, Closed, Failed;
+            public void Load(Action<bool> done) { IsReady = true; done(true); }
+            public void Show(Action earned, Action closed, Action failed)
+            {
+                IsReady = false;
+                Earned = earned; Closed = closed; Failed = failed;
+            }
+        }
+
+        sealed class Host : IAdHost
+        {
+            public int Starts, Ends, NotAvailable, NotCompleted;
+            public void AdStarted() => Starts++;
+            public void AdEnded() => Ends++;
+            public void ShowNotAvailable() => NotAvailable++;
+            public void ShowNotCompleted() => NotCompleted++;
+        }
+
+        static void Frames(RewardedAdController ads, int n = 3)
+        {
+            for (int i = 0; i < n; i++) ads.Tick(0.02f, true);
+        }
+
+        [TestCase("earned-then-closed", 1)]
+        [TestCase("closed-then-earned", 1)]
+        [TestCase("closed-no-reward", 0)]
+        [TestCase("open-error", 0)]
+        [TestCase("double-earned", 1)]
+        [TestCase("other-thread", 1)]
+        public void Reward_OnceAndOnlyIfEarned_InAnyOrder_ButtonsUsableAgain(string scenario, int expected)
+        {
+            var net = new FakeAd();
+            var host = new Host();
+            var ads = new RewardedAdController(net, host);
+            ads.Start();
+            int rewards = 0, refused = 0, mainThread = Thread.CurrentThread.ManagedThreadId, rewardThread = -1;
+            ads.Show(() => { rewards++; rewardThread = Thread.CurrentThread.ManagedThreadId; }, () => refused++);
+            Assert.IsTrue(ads.IsShowing);
+            Assert.IsFalse(ads.IsAvailable, "no second ad while one is on screen");
+
+            switch (scenario)
+            {
+                case "earned-then-closed": net.Earned(); net.Closed(); Frames(ads); break;
+                case "closed-then-earned": net.Closed(); Frames(ads); net.Earned(); break;
+                case "closed-no-reward": net.Closed(); Frames(ads); break;
+                case "open-error": net.Failed(); Frames(ads); net.Earned(); break;
+                case "double-earned": net.Earned(); net.Closed(); net.Earned(); Frames(ads); net.Earned(); net.Closed(); Frames(ads); break;
+                case "other-thread":
+                    var queue = new MainThreadQueue();
+                    var worker = new Thread(() => { queue.Post(net.Earned); queue.Post(net.Closed); });
+                    worker.Start();
+                    Assert.IsTrue(worker.Join(2000));
+                    Assert.AreEqual(0, rewards, "nothing runs on the SDK thread");
+                    Assert.AreEqual(2, queue.Drain());
+                    Frames(ads);
+                    Assert.AreEqual(mainThread, rewardThread, "the reward runs on the main thread");
+                    break;
+            }
+
+            Assert.AreEqual(expected, rewards, scenario);
+            Assert.IsFalse(ads.IsShowing, "the game is never left waiting");
+            Assert.IsTrue(ads.IsAvailable, "the buttons work again");
+            Assert.AreEqual(1, host.Starts);
+            Assert.AreEqual(1, host.Ends, "input and sound back exactly once");
+            if (scenario == "open-error") Assert.AreEqual(1, host.NotAvailable, "an ad that does not open says so");
+            if (scenario == "closed-no-reward") Assert.AreEqual(1, host.NotCompleted, "an early close says: no reward");
+            if (expected == 0) Assert.AreEqual(1, refused, "no reward: the screen is refreshed once");
+            if (scenario == "earned-then-closed" || scenario == "double-earned") Assert.AreEqual(0, refused);
+        }
+
+        [Test]
+        public void SafetyNet_AnAdThatNeverCloses_EndsAfterMaxSeconds_LateEarnedStillPaysOnce()
+        {
+            var net = new FakeAd();
+            var host = new Host();
+            var ads = new RewardedAdController(net, host, watchdogSeconds: 8f, retrySeconds: 30f, maxShowSeconds: 60f);
+            ads.Start();
+            int rewards = 0;
+            ads.Show(() => rewards++, null);
+            ads.Tick(500f, true);   // one huge frame (e.g. a resume) counts at most 0.25 s
+            Assert.IsTrue(ads.IsShowing);
+            for (int i = 0; i < 590; i++) ads.Tick(0.1f, true);
+            Assert.IsTrue(ads.IsShowing, "under the limit the ad may still be on screen");
+            for (int i = 0; i < 20; i++) ads.Tick(0.1f, true);
+            Assert.IsFalse(ads.IsShowing, "never waits forever");
+            Assert.AreEqual(1, host.Ends);
+            Assert.AreEqual(1, host.NotCompleted);
+            net.Earned(); net.Earned(); net.Closed(); Frames(ads);
+            Assert.AreEqual(1, rewards, "a late entitlement is paid once");
+        }
+    }
+}

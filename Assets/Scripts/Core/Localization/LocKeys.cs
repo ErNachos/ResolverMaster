@@ -56,6 +56,8 @@ namespace ResolverMaster.Core.Localization
         public const string AdTestClosed = "ad.test.closed";
         /// <summary>ErNa-013: a real ad is not ready or could not be shown.</summary>
         public const string AdNotAvailable = "ad.not_available";
+        /// <summary>ErNa-017: the ad was closed before the end: no reward.</summary>
+        public const string AdNotCompleted = "ad.not_completed";
 
         // ErNa-007: Challenge
         /// <summary>"Challenge · Level {0}".</summary>

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Concurrent;
 
 namespace ResolverMaster.Core.Ads
 {
@@ -30,6 +31,38 @@ namespace ResolverMaster.Core.Ads
         void AdEnded();
         /// <summary>"Ad not available. Try again shortly." in the current language.</summary>
         void ShowNotAvailable();
+        /// <summary>ErNa-017: "Ad closed before the end: no reward." in the current language.</summary>
+        void ShowNotCompleted() { }
+    }
+
+    /// <summary>
+    /// ErNa-017: the single hand-over from the ad SDK's threads to Unity's main thread. Any thread may <see cref="Post"/>; only the
+    /// main thread runs the actions (<see cref="Drain"/>, once per frame), in the order they were posted.
+    /// </summary>
+    public sealed class MainThreadQueue
+    {
+        readonly ConcurrentQueue<Action> _queue = new ConcurrentQueue<Action>();
+
+        public int Count => _queue.Count;
+
+        /// <summary>Thread-safe: queues <paramref name="action"/> for the next <see cref="Drain"/>.</summary>
+        public void Post(Action action)
+        {
+            if (action != null) _queue.Enqueue(action);
+        }
+
+        /// <summary>Main thread: runs every queued action; an exception is reported and never stops the others.</summary>
+        public int Drain(Action<Exception> onError = null)
+        {
+            int ran = 0;
+            while (_queue.TryDequeue(out var action))
+            {
+                ran++;
+                try { action(); }
+                catch (Exception e) { onError?.Invoke(e); }
+            }
+            return ran;
+        }
     }
 
     /// <summary>
@@ -37,16 +70,21 @@ namespace ResolverMaster.Core.Ads
     /// - the first ad is loaded once the SDK can request ads (<see cref="Start"/>: consent given and SDK initialised), the next one
     ///   right after every ad (closed or failed); a failed load is retried after a while;
     /// - the reward is given ONLY when the network says it was earned, never for a mere close; closed early, failed or not ready =
-    ///   no reward ("not ready" and "failed" also show the "not available" message and start a new load);
+    ///   no reward ("not ready" and "failed" show the "not available" message, ErNa-017: an early close "no reward");
     /// - UI is released after close; native entitlement is retained per show, even if delivered after UI completion.
-    ///   A watchdog only recovers a missing close after an observed absence and return, counting active frames.
+    ///   A watchdog only recovers a missing close after an observed absence and return, counting active frames;
+    /// - ErNa-017: a last safety net ends an ad still open after <c>maxShowSeconds</c> of frames with the app in front, so the
+    ///   game never waits forever (a later entitlement is still paid once).
     /// The buttons stay enabled while no ad is on screen: a tap without a ready ad shows the message (the player always gets an answer).
     /// </summary>
     public sealed class RewardedAdController : IRewardedAdService
     {
+        /// <summary>ErNa-017: the unique prefix of every ad log line (logcat filter).</summary>
+        public const string LogPrefix = "[RMAds]";
+
         readonly IRewardedAdProvider _provider;
         readonly IAdHost _host;
-        readonly float _watchdogSeconds, _retrySeconds;
+        readonly float _watchdogSeconds, _retrySeconds, _maxShowSeconds;
 
         bool _started, _showing, _ended, _failed, _sawAway, _wasFocused;
         // Captured by this native show's callbacks; a new show never overwrites its entitlement.
@@ -57,19 +95,22 @@ namespace ResolverMaster.Core.Ads
             public Action Reward;
         }
         Receipt _receipt;
+        /// <summary>Log sink (the phone: Debug.Log with <see cref="LogPrefix"/>). Never ids, payloads or device data.</summary>
         public Action<string> Diagnostic;
         void Trace(string message) => Diagnostic?.Invoke($"session={_showAttempt} {message}");
         long _showAttempt;
         int _endTicks;
-        float _focusTime, _retryIn = -1f;
+        float _focusTime, _activeTime, _retryIn = -1f;
         Action _onFailedOrClosed;
 
-        public RewardedAdController(IRewardedAdProvider provider, IAdHost host, float watchdogSeconds = 8f, float retrySeconds = 30f)
+        public RewardedAdController(IRewardedAdProvider provider, IAdHost host, float watchdogSeconds = 8f, float retrySeconds = 30f,
+            float maxShowSeconds = 120f)
         {
             _provider = provider;
             _host = host;
             _watchdogSeconds = Math.Max(1f, watchdogSeconds);
             _retrySeconds = Math.Max(1f, retrySeconds);
+            _maxShowSeconds = Math.Max(_watchdogSeconds, maxShowSeconds);
         }
 
         /// <summary>The SDK can request ads (consent and initialisation done): ads are loaded from now on.</summary>
@@ -79,7 +120,6 @@ namespace ResolverMaster.Core.Ads
 
         public bool IsShowing => _showing;
 
-        /// <summary>Called once the SDK is initialised and the consent allows ads: preloads the first ad.</summary>
         /// <summary>Blocks new shows and retries after consent withdrawal; an already running ad keeps its completion.</summary>
         public void Stop()
         {
@@ -87,6 +127,7 @@ namespace ResolverMaster.Core.Ads
             _retryIn = -1f;
         }
 
+        /// <summary>Called once the SDK is initialised and the consent allows ads: preloads the first ad.</summary>
         public void Start()
         {
             _started = true;
@@ -97,11 +138,13 @@ namespace ResolverMaster.Core.Ads
         {
             if (_showing)
             {
+                Trace("request-ignored already-showing");
                 onFailedOrClosed?.Invoke();
                 return;
             }
             if (!_started || !_provider.IsReady)
             {
+                Trace($"request-not-ready started={_started} loading={_provider.IsLoading}");
                 _host?.ShowNotAvailable();
                 LoadIfNeeded();
                 onFailedOrClosed?.Invoke();
@@ -111,7 +154,7 @@ namespace ResolverMaster.Core.Ads
             _ended = _failed = _sawAway = false;
             _wasFocused = true;
             _endTicks = 0;
-            _focusTime = 0f;
+            _focusTime = _activeTime = 0f;
             var receipt = _receipt = new Receipt { Reward = onRewarded };
             _onFailedOrClosed = onFailedOrClosed;
             _host?.AdStarted();
@@ -119,17 +162,22 @@ namespace ResolverMaster.Core.Ads
             // a previous ad's callbacks after the next ad has already started.
             long attempt = ++_showAttempt;
             receipt.Id = attempt;
-            Trace("show");
+            Trace("request show");
             _provider.Show(
                 () =>
                 {
-                    Diagnostic?.Invoke($"session={attempt} earned late={receipt.Finished}");
+                    Diagnostic?.Invoke($"session={attempt} earned late={receipt.Finished} duplicate={receipt.Earned}");
                     receipt.Earned = true;
                     if (receipt.Finished) Pay(receipt);
                 },
-                () => { if (attempt == _showAttempt) OnClosed(); },
                 () =>
                 {
+                    if (attempt == _showAttempt) OnClosed();
+                    else Diagnostic?.Invoke($"session={attempt} closed-stale");
+                },
+                () =>
+                {
+                    Diagnostic?.Invoke($"session={attempt} error show-failed");
                     receipt.Failed = true;
                     receipt.Reward = null;
                     if (attempt == _showAttempt) OnFailed();
@@ -148,7 +196,7 @@ namespace ResolverMaster.Core.Ads
 
         void OnClosed()
         {
-            if (_showing) { _ended = true; Trace("closed"); }
+            if (_showing && !_ended) { _ended = true; Trace("closed"); }
         }
 
         void OnFailed()
@@ -185,9 +233,13 @@ namespace ResolverMaster.Core.Ads
                 return;
             }
             if (!hasFocus) { ObserveAppPresence(false); return; }
+            // frames with the app in front: the resume frame after an absence is skipped, each frame counts at most 0.25 s
+            float step = _wasFocused ? Math.Max(0f, Math.Min(dt, 0.25f)) : 0f;
+            _activeTime += step;
+            if (_activeTime >= _maxShowSeconds) { Trace("error timeout"); Finish(); return; }   // never wait forever
             if (!_sawAway) return; // Android can retain focus throughout a native ad.
             if (!_wasFocused) { _wasFocused = true; _focusTime = 0f; return; }
-            _focusTime += Math.Max(0f, Math.Min(dt, 0.25f));
+            _focusTime += step;
             if (_focusTime >= _watchdogSeconds) { Trace("watchdog-return"); Finish(); }   // recover a missing close after an observed return
         }
 
@@ -199,10 +251,12 @@ namespace ResolverMaster.Core.Ads
             _onFailedOrClosed = null;
             _showing = false;
             _host?.AdEnded();
+            bool rewarded = receipt.Earned && !receipt.Failed;
             if (_failed) _host?.ShowNotAvailable();
+            else if (!rewarded) _host?.ShowNotCompleted();
             LoadIfNeeded();   // the next ad, right away
             Trace($"finish earned={receipt.Earned} failed={receipt.Failed}");
-            if (receipt.Earned && !receipt.Failed) Pay(receipt);
+            if (rewarded) Pay(receipt);
             else onFailedOrClosed?.Invoke();
         }
 
@@ -210,8 +264,10 @@ namespace ResolverMaster.Core.Ads
         {
             if (!_started || _showing || _provider.IsReady || _provider.IsLoading) return;
             _retryIn = -1f;
+            Trace("load");
             _provider.Load(ok =>
             {
+                Trace(ok ? "loaded" : "error load-failed");
                 if (!ok) _retryIn = _retrySeconds;
             });
         }
