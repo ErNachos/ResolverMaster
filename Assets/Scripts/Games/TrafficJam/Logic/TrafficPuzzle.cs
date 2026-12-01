@@ -19,6 +19,8 @@ namespace ResolverMaster.Games.TrafficJam
         public TrafficLayout Layout { get; private set; }
         /// <summary>The current position (packed, <see cref="TrafficLayout"/>).</summary>
         public ulong State { get; private set; }
+        /// <summary>TJ-003: the start position of the level (the vehicles' paints are chosen there).</summary>
+        public ulong StartState => _start;
         public override int MinMoves => Level?.minMoves ?? 0;
         /// <summary>Cap of the hint's distance table.</summary>
         public int MaxStates { get; set; } = TrafficSpace.DefaultMaxStates;

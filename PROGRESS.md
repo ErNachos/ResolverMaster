@@ -660,3 +660,22 @@ Audit funzionale 05: casi su progressione completa, replay/sblocchi e dati limit
 **Problemi aperti**
 - `x-Comuni` non aggiornato (vietato dall'update): il catalogo e la guida 06 citano ancora il filtro logcat `Rewarded06` (ora `[RMAds]`).
 
+
+## Update TJ-003 — Traffic jam: più colori e griglia più leggibile (2026-12-01)
+
+**Fatto**
+- **Nota**: durante il lavoro un'altra sessione (Phoenix Run) ha cambiato il branch del monorepo condiviso. Per non toccare il suo HEAD le modifiche sono state salvate in una patch, tolte dal working tree condiviso e verificate in `Logs/BatchCopy/` (ErNa-017 + TJ-003); il commit è stato scritto sul branch `resolvermaster-update-tj-003-2026-12-01` con un indice temporaneo, senza checkout.
+- **Parte 1 — Colori**: 7 tinte per auto e camion: giallo #F6C52E, verde #4FAE52, viola #7B52AB, rosa #EFA9D2, arancione #F5922F, turchese #26A69A (al posto del bianco #F4F4F0, che sulle caselle chiare di ogni tema aveva ΔE 6–8; il marrone era scartato perché in protanopia diventa quasi uguale al rosso, ΔE 7), grigio scuro #59626B. Beige tolto. ΔE dalle auto obiettivo: arancione/rosso 45, viola/blu 35 (minimo del validatore 20). Sprite da `Tools/Art/make_trafficjam_art.py` (originali in `ArtSource/TJ/` solo letti): ricolorata solo la carrozzeria dei disegni giallo, lilla e beige (contorni, finestrini, fari, ruote, occhi ed espressioni invariati, ombre e luci conservate); i disegni grigi non si usano più (vernice troppo vicina ai finestrini). Cassoni dei camion con tre giunture leggere. Tolti gli sprite `Car_Beige/Grey/Lilac`, `Truck_Grey/Lilac`.
+- **Parte 2 — Assegnazione**: `ColorAssignment` (Core, riusabile): veicoli che si toccano mai dello stesso colore, tinte simili (ΔE < 50, anche verso l'auto obiettivo vicina) separate quando possibile, tinte equilibrate, ordine dal seed del livello; calcolata sulla posizione iniziale (`TrafficPuzzle.StartState`): stessa per Storia, Challenge e sfida del giorno, invariata dopo Annulla, Ricomincia e ripresa.
+- **Parte 3 — Griglia**: caselle calme `ThemeArt.CalmSlab` (tinta quasi piatta, bordo morbido, nessuna trama né riga scura) in tutti i temi; layout, pulsanti e dimensioni invariati.
+- **Test**: 2 nuovi (`ColorAssignment`; su tutti i 63 livelli della Storia: colori deterministici, mai rosso o blu, vicini diversi, nessuna tinta dominante) + 3 adattati (nuova firma di `TrafficLook.For`, numero dei disegni).
+
+**Risultati**
+- Compilazione: 0 errori, 0 warning. Test: 112/112 verdi. Validatore: OK (20 controlli, 0 errori, 0 warning). Anteprime: 578 file, nessun problema misurato; controllate a vista Storia livello 16, livello 40 (auto rossa e blu), livello 58 (7x9, 26 veicoli), un livello per tema e le versioni per deuteranopia e protanopia (auto obiettivo riconoscibili dalle strisce bianche e dalle uscite colorate).
+
+**Da provare a mano sul telefono**
+- Leggibilità delle 7 tinte alla luce del giorno, in particolare viola accanto all'auto blu; camion con le giunture.
+
+**Problemi aperti**
+- In deuteranopia/protanopia viola e blu, verde e rosso si avvicinano: le auto obiettivo restano riconoscibili solo grazie a strisce e uscite.
+

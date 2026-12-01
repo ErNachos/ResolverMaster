@@ -320,6 +320,8 @@ namespace ResolverMaster.Editor
             TjGameShot("game_tj_c5_37", 36), TjGameShot("game_tj_c5_45", 44),
             TjGameShot("game_tj_c6_46", 45), TjGameShot("game_tj_c6_54", 53),
             TjGameShot("game_tj_c7_55", 54), TjGameShot("game_tj_c7_63", 62),
+            // TJ-003: Story level 16, a level with the red and the blue target car, a full 7x9 (26 vehicles)
+            TjGameShot("game_tj_level16", 15), TjGameShot("game_tj_redblue", 39), TjGameShot("game_tj_full7x9", 57),
             TjGameShot("game_tj_partial", 40, BoardPreview.Partial),
             TjGameShot("game_tj_hint", 20, after: b => ((ResolverMaster.Games.TrafficJam.View.TrafficBoardView)b).PreviewHintArrow()),
             TjGameShot("game_tj_drag", 12, after: b => ((ResolverMaster.Games.TrafficJam.View.TrafficBoardView)b).PreviewDrag()),

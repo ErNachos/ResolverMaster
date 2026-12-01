@@ -214,7 +214,7 @@ namespace ResolverMaster.Tests
             var lib = UnityEditor.AssetDatabase.LoadAssetAtPath<ResolverMaster.Core.UI.IconLibrary>(ResolverMaster.Editor.UiKitAssets.TrafficJamArtPath);
             Assert.IsNotNull(lib, "TrafficJamArt library");
             var names = TrafficLook.AllNames().ToList();
-            Assert.AreEqual(4 + 4 + 3 + 4, names.Count, "4 target drawings, 4 cars, 3 trucks, 4 obstacles");
+            Assert.AreEqual(4 + 7 + 7 + 4, names.Count, "4 target drawings, 7 cars, 7 trucks, 4 obstacles (TJ-003)");
             foreach (var name in names)
             {
                 var sprite = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Sprite>($"{ResolverMaster.Games.TrafficJam.View.TrafficJamArt.AssetDir}/{name}.png");
@@ -237,10 +237,10 @@ namespace ResolverMaster.Tests
             // red exits on top, blue on the right; then a red car exiting at the bottom and a blue one on the left
             foreach (var cells in new[] { Small, "4x6 R1.0vD B0.5hL C2.2h T0.2v #3.0" })
             {
-                var layout = TrafficLayout.Parse(cells, out _);
+                var layout = TrafficLayout.Parse(cells, out var start);
                 for (int seed = 0; seed < 20; seed++)
                 {
-                    var look = TrafficLook.For(layout, seed, TrafficLook.ObstacleNames);
+                    var look = TrafficLook.For(layout, start, seed, TrafficLook.ObstacleNames);
                     for (int i = 0; i < layout.VehicleCount; i++)
                     {
                         var v = layout.Vehicles[i];
@@ -260,18 +260,18 @@ namespace ResolverMaster.Tests
         public void Look_SameSeedSameColorsExpressionsFrontsAndObstacles()
         {
             var level = TrafficJamModuleLevels()[40];
-            var layout = level.CreateLayout(out _);
+            var layout = level.CreateLayout(out var start);
             string Describe(TrafficLook l) => string.Join(",", l.Vehicles) + "|" + string.Join(",", l.Front) + "|" + string.Join(",", l.Obstacles);
-            var a = TrafficLook.For(layout, level.seed, TrafficLook.ObstacleNames);
-            Assert.AreEqual(Describe(a), Describe(TrafficLook.For(layout, level.seed, TrafficLook.ObstacleNames)));
+            var a = TrafficLook.For(layout, start, level.seed, TrafficLook.ObstacleNames);
+            Assert.AreEqual(Describe(a), Describe(TrafficLook.For(layout, start, level.seed, TrafficLook.ObstacleNames)));
             Assert.AreEqual(layout.ObstacleCount, a.Obstacles.Length);
             for (int i = 0; i < layout.VehicleCount; i++)
                 if (!layout.Vehicles[i].IsTarget)
                     CollectionAssert.Contains(layout.Vehicles[i].Kind == VehicleKind.Truck ? TrafficLook.TruckNames : TrafficLook.CarNames, a.Vehicles[i]);
             // other seeds: the choice changes somewhere (not always the same drawing)
-            Assert.IsTrue(Enumerable.Range(1, 10).Any(k => Describe(TrafficLook.For(layout, level.seed + k, TrafficLook.ObstacleNames)) != Describe(a)));
+            Assert.IsTrue(Enumerable.Range(1, 10).Any(k => Describe(TrafficLook.For(layout, start, level.seed + k, TrafficLook.ObstacleNames)) != Describe(a)));
             // a theme with one obstacle only: every obstacle uses it
-            var market = TrafficLook.For(layout, level.seed, new[] { "Obstacle_Trash" });
+            var market = TrafficLook.For(layout, start, level.seed, new[] { "Obstacle_Trash" });
             Assert.IsTrue(market.Obstacles.All(o => o == "Obstacle_Trash"));
         }
 

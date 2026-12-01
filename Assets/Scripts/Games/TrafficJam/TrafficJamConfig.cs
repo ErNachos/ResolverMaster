@@ -24,15 +24,17 @@ namespace ResolverMaster.Games.TrafficJam
         /// </summary>
         public List<Color> targetColors = new List<Color> { new Color32(0xED, 0x33, 0x31, 0xFF), new Color32(0x35, 0x7D, 0xC5, 0xFF) };   // TJ-002: the paint of the drawings
         /// <summary>
-        /// TJ-002: the paint of the other vehicles' drawings, in the order of <see cref="TrafficLook.CarNames"/> (yellow, lilac, grey, beige)
-        /// then <see cref="TrafficLook.TruckNames"/> (dark grey, yellow, lilac): checked against the target colors by the validator, and
-        /// used by the provisional art if a drawing is missing.
+        /// TJ-003: the 7 paints of the other vehicles, cars and trucks alike, in the order of <see cref="TrafficLook.PaintNames"/>
+        /// (yellow, green, purple, pink, orange, teal, dark grey; Tools/Art/make_trafficjam_art.py PAINTS): checked against the target
+        /// colors by the validator, used to keep similar paints apart and by the provisional art if a drawing is missing.
         /// </summary>
         public List<Color> vehicleColors = new List<Color>
         {
-            new Color32(0xFD, 0xD3, 0x3F, 0xFF), new Color32(0xD9, 0xAE, 0xD5, 0xFF), new Color32(0x8B, 0x94, 0x9C, 0xFF), new Color32(0xD5, 0xC6, 0xAD, 0xFF),
-            new Color32(0x59, 0x61, 0x69, 0xFF), new Color32(0xE2, 0xBB, 0x46, 0xFF), new Color32(0xC5, 0x9D, 0xC1, 0xFF),
+            new Color32(0xF6, 0xC5, 0x2E, 0xFF), new Color32(0x4F, 0xAE, 0x52, 0xFF), new Color32(0x7B, 0x52, 0xAB, 0xFF), new Color32(0xEF, 0xA9, 0xD2, 0xFF),
+            new Color32(0xF5, 0x92, 0x2F, 0xFF), new Color32(0x26, 0xA6, 0x9A, 0xFF), new Color32(0x59, 0x62, 0x6B, 0xFF),
         };
+        /// <summary>TJ-003: two paints (or a paint and a target car) closer than this (CIE76 delta E) are kept apart when possible.</summary>
+        public float similarPaintDeltaE = 50f;
         /// <summary>Validator: smallest color difference (CIE76 delta E) between a target color and any other color of the game, UI, themes, chapters.</summary>
         public float minTargetDeltaE = 20f;
         /// <summary>Barrier stripes (road works): amber and charcoal.</summary>
@@ -153,7 +155,14 @@ namespace ResolverMaster.Games.TrafficJam
         public IReadOnlyList<string> ObstaclesFor(string themeId) => ThemeVariants.Allowed(obstaclesByTheme, themeId, TrafficLook.ObstacleNames);
 
         /// <summary>Paint of a car (<paramref name="truck"/> false) or truck drawing, for the provisional art.</summary>
-        public Color PaintOf(bool truck, int variant) => VehicleColor(truck ? TrafficLook.CarNames.Length + variant : variant);
+        public Color PaintOf(bool truck, int variant) => VehicleColor(variant);
+
+        /// <summary>TJ-003: the color of an index of <see cref="TrafficLook"/>'s paint choice (paints, then the target cars).</summary>
+        public Color ColorOfIndex(int index) =>
+            index < TrafficLook.PaintNames.Length ? VehicleColor(index) : TargetColor(index - TrafficLook.PaintNames.Length);
+
+        /// <summary>TJ-003: two color indices too alike to sit side by side.</summary>
+        public bool AreSimilar(int a, int b) => ResolverMaster.Core.UI.ColorVision.DeltaE(ColorOfIndex(a), ColorOfIndex(b)) < similarPaintDeltaE;
 
         public static TrafficJamConfig LoadOrDefault()
         {

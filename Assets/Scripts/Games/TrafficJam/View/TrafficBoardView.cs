@@ -232,10 +232,13 @@ namespace ResolverMaster.Games.TrafficJam.View
                 var tile = _tiles.Get();
                 int x = c % w, y = c / w;
                 SetCellAnchors(tile.rectTransform, x, y, w, h);
-                tile.sprite = theme != null ? ThemeArt.Slab(theme, ArtVariants.Pick(seed, 3, c, ThemeArt.SlabVariants)) : _sprites.Tile;
+                // TJ-003: calm, uniform cells (no texture, soft rim) so the vehicles stand out in every theme
+                tile.sprite = theme != null ? ThemeArt.CalmSlab(theme) : _sprites.Tile;
                 tile.name = $"Cell_{x}_{y}";
             }
-            _look = TrafficLook.For(layout, seed, _challenge ? TrafficLook.ObstacleNames : _cfg.ObstaclesFor(theme != null ? theme.id : null));
+            // TJ-003: paints chosen on the start position (undo, restart and a resumed game keep them)
+            _look = TrafficLook.For(layout, _puzzle.StartState, seed, _challenge ? TrafficLook.ObstacleNames : _cfg.ObstaclesFor(theme != null ? theme.id : null),
+                _cfg.AreSimilar);
             _barriers.ReleaseAll();
             _barrierCells.Clear();
             _obstacleImages.Clear();

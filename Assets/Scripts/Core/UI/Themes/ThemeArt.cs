@@ -29,6 +29,12 @@ namespace ResolverMaster.Core.UI.Themes
             return Cached(t, "slab" + variant, () => MakeSlab(t, variant));
         }
 
+        /// <summary>
+        /// TJ-003: a calm cell for boards whose pieces must stand out (e.g. Traffic jam vehicles): the slab color almost flat (a very
+        /// faint texture), a soft slightly darker rim, no hard border line and no details. One drawing per theme.
+        /// </summary>
+        public static Sprite CalmSlab(VisualTheme t) => t.slabImage != null ? t.slabImage : Cached(t, "calmslab", () => MakeCalmSlab(t));
+
         public static Sprite Ground(VisualTheme t) => t.groundImage != null ? t.groundImage : Cached(t, "ground", () => MakeGround(t));
 
         public static Sprite Backdrop(VisualTheme t) => t.backdropImage != null ? t.backdropImage : Cached(t, "backdrop", () => MakeBackdrop(t));
@@ -44,6 +50,30 @@ namespace ResolverMaster.Core.UI.Themes
         }
 
         // ------------------------------------------------------------------ cell slab
+
+        static Sprite MakeCalmSlab(VisualTheme t)
+        {
+            int n = SlabSize;
+            var c = new Raster(n, n, wrap: false);
+            float margin = n * 0.035f, radius = n * 0.13f, rim = n * 0.09f;
+            int nseed = t.seed * 13 + 97;
+            var edge = Color.Lerp(t.slab, t.slabEdge, CalmRim);
+            for (int y = 0; y < n; y++)
+            for (int x = 0; x < n; x++)
+            {
+                float d = RoundBox(x + 0.5f, y + 0.5f, margin, margin, n - margin, n - margin, radius);
+                float a = Mathf.Clamp01(0.5f - d);
+                if (a <= 0f) continue;
+                float tex = 1f - CalmTexture * 0.5f + CalmTexture * Noise.Fbm(x / 60f, y / 60f, nseed);
+                var col = Color.Lerp(edge, t.slab * tex, Smooth(0f, rim, -d));
+                col.a = a;
+                c.Set(x, y, col);
+            }
+            return c.ToSprite($"theme_{t.id}_calmslab", TextureWrapMode.Clamp, mipmaps: true);
+        }
+
+        /// <summary>TJ-003: how far the rim of a calm cell goes towards the theme's slab edge color, and the strength of its texture.</summary>
+        const float CalmRim = 0.45f, CalmTexture = 0.03f;
 
         static Sprite MakeSlab(VisualTheme t, int variant)
         {
