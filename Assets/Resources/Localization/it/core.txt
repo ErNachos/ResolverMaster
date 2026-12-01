@@ -8,6 +8,10 @@ mode.story = Storia
 mode.story.desc = Livelli in capitoli, fino a 3 stelle
 mode.challenge = Challenge
 mode.challenge.desc = Livelli sempre più difficili, mosse contate
+# ErNa-017: the Challenge card
+mode.challenge.tagline = Quanto lontano arrivi?
+mode.challenge.first = Nessun record: prova la tua prima run!
+mode.challenge.resume = Riprendi: livello {0} · {1} stelle
 mode.placeholder = Questa modalità arriverà in un prossimo aggiornamento.
 
 settings.title = Impostazioni
@@ -77,7 +81,7 @@ common.yes = Sì
 common.no = No
 mode.challenge.run = In corso: livello {0} · {1} stelle
 home.challenge = Challenge
-home.challenge.resume = Riprendi
+home.challenge.resume = Riprendi Challenge
 
 # ErNa-008: lifeline
 challenge.continue = Continua

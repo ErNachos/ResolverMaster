@@ -43,6 +43,20 @@ namespace ResolverMaster.Core.UI
         /// <summary>Small X drawn by code on a switched-off toggle (vibration), moves near the Challenge maximum, streak flame. TJ-002: darker, never close to the red target car.</summary>
         public Color offMark = Hex(0xB8324A);
 
+        [Header("Challenge (ErNa-017): the bright card of the mode choice and the Home button")]
+        /// <summary>Bright and unlike every other element (never close to the water colors nor the Traffic jam target cars: validator).</summary>
+        public Color challenge = Hex(0xFF4FA3);
+        /// <summary>Height of the Challenge card of the mode choice (with a run to resume it grows by <see cref="challengeResumeHeight"/>).</summary>
+        public float challengeCardHeight = 420;
+        public float challengeResumeHeight = 110;
+        /// <summary>Size of the round window of the trophy on the card.</summary>
+        public float challengeIconSize = 190;
+        /// <summary>Gentle pulse of the Challenge card and button: extra scale at the peak and seconds per beat.</summary>
+        [Range(0f, 0.1f)] public float challengePulseScale = 0.025f;
+        public float challengePulsePeriod = 1.8f;
+        /// <summary>Height of the game illustration on top of the mode choice.</summary>
+        public float modeArtHeight = 300;
+
         [Header("Pressed button")]
         /// <summary>A pressed button goes down by this (units)...</summary>
         public float pressDrop = 8f;

@@ -9,15 +9,15 @@ using UnityEngine.UI;
 namespace ResolverMaster.Core.UI.Screens
 {
     /// <summary>
-    /// Story / Challenge choice for the selected minigame: the illustration of the game on top, then one cream Gemini window per mode
-    /// (round icon, name, description). Story opens the chapter list (if the game has Story levels); Challenge (ErNa-007) resumes the
-    /// run in progress or starts one (placeholder for games without a Challenge); under it the run or the record, and "New run".
+    /// Story / Challenge choice for the selected minigame: the illustration of the game on top, then the Story as a cream Gemini window
+    /// (round icon, name, description) and, ErNa-017, the Challenge as a big bright card that gently pulses: trophy, big title, what it
+    /// is, the record (or an invitation when there is none) and the run to resume. Story opens the chapter list (if the game has Story
+    /// levels); Challenge (ErNa-007) resumes the run in progress or starts one (placeholder for games without a Challenge); "New run"
+    /// under it while a run is in progress. Everything fits without scrolling on 9:16 to 9:21.
     /// </summary>
     public sealed class ModeSelectScreen : UiScreen
     {
         public override string Id => ScreenIds.ModeSelect;
-
-        const float ArtHeight = 380;
 
         AppServices _ctx;
         LocalizedText _title;
@@ -25,8 +25,11 @@ namespace ResolverMaster.Core.UI.Screens
         CanvasGroup _message;
         Coroutine _messageFade;
         // ErNa-007: the run in progress or the record, "New run" (with a confirmation)
-        GameObject _challengeInfoRow;
-        TMPro.TextMeshProUGUI _challengeInfo;
+        // ErNa-017: the Challenge card (record or invitation; the run to resume)
+        Button _challengeCard;
+        LayoutElement _challengeSize;
+        TMPro.TextMeshProUGUI _challengeRecord, _challengeResume;
+        GameObject _challengeResumeRow;
         Button _newRun;
         DialogPanel _confirm;
 
@@ -45,7 +48,7 @@ namespace ResolverMaster.Core.UI.Screens
 
             // the game illustration (Home card image), or its icon when the image is missing
             var artRow = ui.Rect("GameArt", layout.Body);
-            UiFactory.Layout(artRow, preferredHeight: ArtHeight);
+            UiFactory.Layout(artRow, preferredHeight: s.modeArtHeight);
             screen._gameArt = ui.Image("Illustration", artRow, null, Color.white);
             screen._gameArt.preserveAspect = true;
             UiFactory.Stretch(screen._gameArt.rectTransform);
@@ -56,19 +59,17 @@ namespace ResolverMaster.Core.UI.Screens
             UiFactory.Layout(chooseBadge, preferredHeight: 84);
 
             CreateModeCard(ctx, layout.Body, "story", true, LocKeys.ModeStory, LocKeys.ModeStoryDesc).onClick.AddListener(screen.OpenStory);
-            CreateModeCard(ctx, layout.Body, "icon_bolt", false, LocKeys.ModeChallenge, LocKeys.ModeChallengeDesc).onClick.AddListener(screen.OpenChallenge);
-
-            screen._challengeInfo = ScreenLayout.Badge(ctx, layout.Body, "ChallengeInfo", null, s.smallSize, out var infoPill);
-            UiFactory.Layout(infoPill, preferredHeight: 84);
-            screen._challengeInfoRow = infoPill.gameObject;
+            screen.CreateChallengeCard(layout.Body);
             screen._newRun = ui.SecondaryButton("NewRun", layout.Body, LocKeys.ChallengeNewRun, out _);
             UiFactory.Layout(screen._newRun, preferredHeight: s.buttonHeight);
             screen._newRun.onClick.AddListener(screen.AskNewRun);
             screen._confirm = new DialogPanel(ctx, layout.Root, "ConfirmNewRun", LocKeys.ChallengeNewRun, 1, LocKeys.CommonNo, LocKeys.CommonYes);
 
-            // placeholder message, hidden until a mode is tapped
+            // placeholder message, hidden until a mode is tapped: over the bottom of the screen, outside the column (ErNa-017)
             var msg = ui.Panel("Message", layout.Body);
-            UiFactory.Layout(msg, preferredHeight: 200);
+            msg.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            UiFactory.Place(msg.rectTransform, 0.5f, 0, new Vector2(s.referenceResolution.x - 2 * s.screenPadding, 200), new Vector2(0, s.screenPadding));
+            msg.gameObject.AddComponent<Decoration>();   // lies over the column on purpose (only for a game without the mode)
             var text = ui.Label("Text", msg.transform, LocKeys.ModePlaceholder, s.bodySize, s.badgeText, TextAnchor.MiddleCenter);
             UiFactory.Stretch(text.rectTransform, 48, 30, 48, 24);
             screen._message = msg.gameObject.AddComponent<CanvasGroup>();
@@ -105,6 +106,70 @@ namespace ResolverMaster.Core.UI.Screens
             return card;
         }
 
+        /// <summary>
+        /// ErNa-017: the Challenge card, bright and unlike every other element: the trophy in a round window, the big title, what it is
+        /// ("How far can you go?"), the record or an invitation, and (with a run in progress) the green "Resume: level n" row.
+        /// </summary>
+        void CreateChallengeCard(Transform parent)
+        {
+            var ui = _ctx.Ui;
+            var s = _ctx.Style;
+            var card = ui.CardButton("Mode_challenge", parent, s.challenge);
+            _challengeCard = card;
+            _challengeSize = UiFactory.Layout(card, preferredHeight: s.challengeCardHeight);
+            card.onClick.AddListener(OpenChallenge);
+            var pulse = card.gameObject.AddComponent<Pulse>();
+            pulse.Amount = s.challengePulseScale;
+            pulse.Period = s.challengePulsePeriod;
+
+            const float pad = 40, top = 36;
+            float face = s.cardDepth;   // the darker band at the bottom of the generated card
+            var round = ui.Image("IconBg", card.transform, s.roundCream, Color.white);
+            round.preserveAspect = true;
+            UiFactory.Place(round.rectTransform, 0, 1, new Vector2(s.challengeIconSize, s.challengeIconSize), new Vector2(pad, -top));
+            var trophy = ui.Icon("Trophy", round.transform, "icon_trophy", s.challengeIconSize * 0.66f);
+            UiFactory.Place(trophy.rectTransform, 0.5f, 0.5f, trophy.rectTransform.sizeDelta, new Vector2(0, s.challengeIconSize * 0.03f));
+
+            float left = pad + s.challengeIconSize + 32;
+            var title = ui.Title("Title", card.transform, LocKeys.ModeChallenge, s.titleSize, TextAnchor.MiddleLeft);
+            title.rectTransform.anchorMin = title.rectTransform.anchorMax = new Vector2(0, 1);
+            title.rectTransform.pivot = new Vector2(0, 1);
+            title.rectTransform.anchorMax = new Vector2(1, 1);
+            title.rectTransform.offsetMin = new Vector2(left, -top - 116);
+            title.rectTransform.offsetMax = new Vector2(-pad, -top);
+            UiFactory.AutoSize(title, s.headerSize);
+            var tagline = ui.Title("Tagline", card.transform, LocKeys.ModeChallengeTagline, s.bodySize, TextAnchor.UpperLeft);
+            tagline.rectTransform.anchorMin = new Vector2(0, 1);
+            tagline.rectTransform.anchorMax = new Vector2(1, 1);
+            tagline.rectTransform.pivot = new Vector2(0, 1);
+            tagline.rectTransform.offsetMin = new Vector2(left, -top - s.challengeIconSize);
+            tagline.rectTransform.offsetMax = new Vector2(-pad, -top - 120);
+            UiFactory.AutoSize(tagline, s.smallSize);
+
+            // bottom rows: the record (cream pill) and, above it, the run to resume (green pill)
+            var record = ui.Image("Record", card.transform, s.circleSprite, s.surface);
+            UiFactory.Place(record.rectTransform, 0.5f, 0, new Vector2(0, 104), new Vector2(0, face + pad));
+            record.rectTransform.anchorMin = new Vector2(0, 0);
+            record.rectTransform.anchorMax = new Vector2(1, 0);
+            record.rectTransform.offsetMin = new Vector2(pad, face + pad);
+            record.rectTransform.offsetMax = new Vector2(-pad, face + pad + 104);
+            _challengeRecord = ui.Label("Text", record.transform, null, s.bodySize, s.text, TextAnchor.MiddleCenter, bold: true);
+            UiFactory.Stretch(_challengeRecord.rectTransform, 36, 6, 36, 6);
+            UiFactory.AutoSize(_challengeRecord, s.smallSize * 0.85f);
+
+            var resume = ui.Image("Resume", card.transform, s.buttonGreen, Color.white, pill: true);
+            resume.rectTransform.anchorMin = new Vector2(0, 0);
+            resume.rectTransform.anchorMax = new Vector2(1, 0);
+            resume.rectTransform.pivot = new Vector2(0.5f, 0);
+            resume.rectTransform.offsetMin = new Vector2(pad, face + pad + 104 + 20);
+            resume.rectTransform.offsetMax = new Vector2(-pad, face + pad + 104 + 20 + s.challengeResumeHeight);
+            _challengeResume = ui.Label("Text", resume.transform, null, s.bodySize, s.onPrimary, TextAnchor.MiddleCenter, bold: true);
+            ui.SetOutlined(_challengeResume, true);
+            UiFactory.Stretch(_challengeResume.rectTransform, 36, 14, 36, 4);
+            UiFactory.AutoSize(_challengeResume, s.smallSize * 0.85f);
+            _challengeResumeRow = resume.gameObject;
+        }
+
         public override string MusicGame => Game != null ? Game.Id : null;
 
         public void SetGame(GameInfo game)
@@ -127,18 +192,28 @@ namespace ResolverMaster.Core.UI.Screens
             RefreshChallenge();
         }
 
-        /// <summary>Under the Challenge card: the run in progress (and "New run") or the record; nothing for games without a Challenge.</summary>
+        /// <summary>
+        /// The Challenge card: the record of this game (or an invitation), the run to resume (and "New run" under the card); a game
+        /// without a Challenge keeps the card (it shows the placeholder message when tapped).
+        /// </summary>
         void RefreshChallenge()
         {
             var module = Game != null ? _ctx.Games.FindModule(Game.Id) : null;
             bool has = ChallengeLauncher.HasChallenge(module);
             var run = has ? ChallengeLauncher.ActiveRun(_ctx, module) : null;
             var record = has ? _ctx.Data.challenge.Record(module.Info.Id) : null;
-            if (run != null) _challengeInfo.text = string.Format(_ctx.Loc.Get(LocKeys.ModeChallengeRun), run.level, run.stars);
-            else if (record != null) _challengeInfo.text = string.Format(_ctx.Loc.Get(LocKeys.ChallengeRecord), record.stars, record.levels);
-            _challengeInfoRow.SetActive(run != null || record != null);
+            _challengeRecord.text = record != null && (record.stars > 0 || record.levels > 0)
+                ? string.Format(_ctx.Loc.Get(LocKeys.ChallengeRecord), record.stars, record.levels)
+                : _ctx.Loc.Get(LocKeys.ModeChallengeFirst);
+            if (run != null) _challengeResume.text = string.Format(_ctx.Loc.Get(LocKeys.ModeChallengeResume), run.level, run.stars);
+            _challengeResumeRow.SetActive(run != null);
+            var s = _ctx.Style;
+            _challengeSize.preferredHeight = _challengeSize.minHeight = s.challengeCardHeight + (run != null ? s.challengeResumeHeight + 20 : 0);
             _newRun.gameObject.SetActive(run != null);
         }
+
+        /// <summary>Previews and tests: the Challenge card.</summary>
+        public RectTransform ChallengeCardRect => (RectTransform)_challengeCard.transform;
 
         /// <summary>Challenge: resumes the run in progress, or starts one; the placeholder for games without a Challenge.</summary>
         void OpenChallenge()

@@ -16,6 +16,12 @@ namespace ResolverMaster.Core.Localization
         public const string ModeStoryDesc = "mode.story.desc";
         public const string ModeChallenge = "mode.challenge";
         public const string ModeChallengeDesc = "mode.challenge.desc";
+        /// <summary>ErNa-017: the Challenge card: one short line on what it is.</summary>
+        public const string ModeChallengeTagline = "mode.challenge.tagline";
+        /// <summary>ErNa-017: no record yet: an invitation.</summary>
+        public const string ModeChallengeFirst = "mode.challenge.first";
+        /// <summary>ErNa-017: "Resume: level {0} · {1} stars".</summary>
+        public const string ModeChallengeResume = "mode.challenge.resume";
         public const string ModePlaceholder = "mode.placeholder";
 
         public const string SettingsTitle = "settings.title";

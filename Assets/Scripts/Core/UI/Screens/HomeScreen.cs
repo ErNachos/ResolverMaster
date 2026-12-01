@@ -164,10 +164,16 @@ namespace ResolverMaster.Core.UI.Screens
                 c.Record = ui.Label("Stars", pill.transform, null, s.bodySize, s.text, TextAnchor.MiddleCenter, bold: true);
                 UiFactory.Stretch(c.Record.rectTransform, 22 + 76 + 6, 4, 18, 4);
                 UiFactory.AutoSize(c.Record, s.smallSize);
-                c.Challenge = ui.PrimaryButton("Challenge", art.transform, LocKeys.HomeChallenge, out var label);
+                // ErNa-017: the Challenge color (the same bright card of the mode choice) and a gentle pulse: easy to notice
+                c.Challenge = ui.CardButton("Challenge", art.transform, s.challenge);
                 UiFactory.Place((RectTransform)c.Challenge.transform, 0.5f, 0, new Vector2(320, s.buttonHeight), new Vector2(120, 52));
+                var pulse = c.Challenge.gameObject.AddComponent<Pulse>();
+                pulse.Amount = s.challengePulseScale;
+                pulse.Period = s.challengePulsePeriod;
+                var label = ui.Title("Label", c.Challenge.transform, LocKeys.HomeChallenge, s.buttonTextSize);
+                UiFactory.Stretch(label.rectTransform, 16, s.cardDepth + 6, 16, 6);
                 c.ChallengeLabel = label.GetComponent<LocalizedText>();
-                UiFactory.AutoSize(label, s.smallSize);
+                UiFactory.AutoSize(label, s.smallSize * 0.8f);
                 c.Challenge.onClick.AddListener(() => OpenChallenge(index));
                 CreateDaily(c, art.transform, index);
             }

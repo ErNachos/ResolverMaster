@@ -8,6 +8,10 @@ mode.story = Story
 mode.story.desc = Levels in chapters, up to 3 stars
 mode.challenge = Challenge
 mode.challenge.desc = Ever harder levels, limited moves
+# ErNa-017: the Challenge card
+mode.challenge.tagline = How far can you go?
+mode.challenge.first = No record yet: try your first run!
+mode.challenge.resume = Resume: level {0} · {1} stars
 mode.placeholder = This mode is coming in a future update.
 
 settings.title = Settings
@@ -77,7 +81,7 @@ common.yes = Yes
 common.no = No
 mode.challenge.run = In progress: level {0} · {1} stars
 home.challenge = Challenge
-home.challenge.resume = Resume
+home.challenge.resume = Resume Challenge
 
 # ErNa-008: lifeline
 challenge.continue = Continue
