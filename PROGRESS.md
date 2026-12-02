@@ -679,3 +679,36 @@ Audit funzionale 05: casi su progressione completa, replay/sblocchi e dati limit
 **Problemi aperti**
 - In deuteranopia/protanopia viola e blu, verde e rosso si avvicinano: le auto obiettivo restano riconoscibili solo grazie a strisce e uscite.
 
+
+
+## Update ErNa-018 — Idraulico: capitoli 14–18 più lunghi, fino a 79 mosse (2026-12-02)
+
+**Fatto**
+- **Nota**: lavoro in un worktree separato del monorepo (`Logs/wt`, checkout parziale di `12-ResolverMaster`), branch `resolvermaster-update-erna-018-2026-12-01` da `resolvermaster-update-tj-003-2026-12-01`; il working tree condiviso (Phoenix Run) non è stato toccato. Unity aperto su 14-PhoenixRun: batchmode sul worktree. `x-Comuni` letto, non modificato (nessun modulo da copiare per questo update).
+- **Livelli 118–162 rigenerati** (livelli 1–117 identici: impronta SHA-256; anche il generatore li riproduce dai loro seed). Niente più dente di sega: ogni capitolo parte almeno dove finisce il precedente; mosse minime mai in discesa.
+
+| Cap. | Griglia | Mosse minime | Novità (come ErNa-017, ora con percorsi ramificati ovunque) | Storti all'inizio | Da 2–3 tocchi | Scelte |
+|---|---|---|---|---|---|---|
+| 14 | 7x9 | 36 → 44 | 8–12 tubi bloccati, 3 colori, 4–6 fontane | 85–100% | 40–80% | 4–7 |
+| 15 | 7x10 | 46 → 54 | 2–3 ponti necessari, 3–4 colori | 83–100% | 37–72% | 6–10 |
+| 16 | 7x11 | 54 → 61 | una fonte verso 6–7 fontane, croci divisori | 84–94% | 41–68% | 6–10 |
+| 17 | 7x11 | 62 → 69 | 6–8 esche (T e croci) accanto ai percorsi, 3 colori ad albero | 85–100% | 40–61% | 7–9 |
+| 18 | 7x12 | 70 → 79 | 4 colori con 2 fontane ciascuno, bloccati, ponti, esche | 86–95% | 41–61% | 8–13 |
+
+- **Generatore** (solo nei gradini con le chiavi nuove `wrongPercent`, `multiTapPercent`, `choices`: Challenge e Storia 1–117 usano la sequenza casuale di sempre, impronta della Challenge nel test): i pezzi del percorso partono quasi sempre storti (dritti 9 su 10, curve e T soprattutto a 2–3 tocchi), le esche stanno accanto ai percorsi, e un livello si scarta se sulla soluzione ottima ha meno dell'80–85% di pezzi storti, meno del 35–40% da 2–3 tocchi o poche scelte. Le scelte le conta il risolutore esatto lungo la soluzione (`PlumberSolution.Choices`: decisioni con 2 o più orientamenti possibili, nessun cambio al minimo). Mosse minime sempre esatte (IDA*), limite in tentativi.
+- **Griglie e Core**: al massimo **7 colonne** (8 colonne darebbero ~127 unità = 42 dp su 360 dp); righe fino a 12. `BoardFrame.EnableScrolling` (Core, opzionale, solo l'Idraulico lo usa): caselle mai sotto 132 unità (44 dp, `PlumberConfig.minCellSize`), se le righe non stanno la griglia scorre in verticale (livello nuovo in cima). Misure: 9:16 7x9 145 px, 7x10 136 px, 7x11 e 7x12 132 px con scorrimento; 9:21 nessuno scorrimento. Traffic jam e Pino invariati. Limite del risolutore 64 → 128 caselle.
+- **Risolutore sul telefono**: lampadina sui livelli nuovi 0,7–9,5 ms per soluzione (Editor), quindi nessuna attesa.
+- `PlumberConfig.asset`: i gradini dopo il 117 sostituiti da quelli nuovi (`ConfigAssets.AddMissingPlumberStory`), `minCellSize` 132. Il salvataggio usa gli id stabili (capitolo, indice): stelle e sblocco dei livelli 118–162 già salvati restano validi.
+- **Validatore**: capitoli 14–18 senza dente di sega, livello 162 tra 76 e 80, durezza nel gradino, nessuna griglia duplicata.
+- **Test**: 4 nuovi (`ErNa018Tests`: mosse in salita e livello 162 76–80 con progressi salvati validi; ogni livello 118–162 risolvibile con il minimo dichiarato e non risolvibile "a colpo d'occhio"; livello 162 con stelle, lampadina, annulla, ricomincia e ripresa; Challenge identica a prima) + 3 adattati (griglie fino a 7x12, niente dente di sega dal capitolo 14).
+
+**Risultati**
+- Compilazione: 0 errori, 0 warning. Test: 116/116 verdi. Validatore: OK (20 controlli, 0 errori, 0 warning). Generazione dei 45 livelli: ~12 s in parallelo; risolutore medio 3,4 ms (max 9,5 ms).
+- Anteprime controllate a vista: livelli 118, 120, 130, 136, 140, 150, 162 (inizio, metà soluzione "Mosse 39 · min 79", griglia scorsa in fondo) su 9:16 e 9:21, italiano e inglese.
+
+**Da provare a mano sul telefono**
+- Capitoli 16–18 su un telefono 9:16: scorrimento della griglia col dito (un trascinamento scorre, un tocco gira il pezzo), acqua e fontane visibili anche scorrendo.
+- Durata percepita dei livelli 150–162 e uso della lampadina.
+
+**Problemi aperti**
+- Su 9:16 i capitoli 16–18 mostrano una o due righe sotto il bordo finché non si scorre: l'unico indizio è la riga tagliata in basso.

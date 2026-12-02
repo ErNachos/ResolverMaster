@@ -196,10 +196,25 @@ namespace ResolverMaster.Editor.Validation
                 if (final > maxBefore * cfg.finalLevelMaxRatio)
                     report.Error($"last level: minimum {final} above the chapter {lastChapter - 1} maximum {maxBefore} x {cfg.finalLevelMaxRatio:0.00}");
             }
-            // ErNa-009: saw-tooth between chapters: the first level of a chapter is easier than the last one of the chapter before
+            // ErNa-009: saw-tooth between chapters 10-13: the first level of a chapter is easier than the last one of the chapter before.
+            // ErNa-018: from chapter 14 on (levels after the frozen ones) no saw-tooth: a chapter starts at least where the one before ends.
             for (int i = StoryBook.LevelsPerChapter; i < set.levels.Count; i += StoryBook.LevelsPerChapter)
-                if (set.levels[i].chapter >= 10 && set.levels[i].minMoves >= set.levels[i - 1].minMoves)
+            {
+                if (set.levels[i].number > PlumberLevelSet.FrozenLevels)
+                {
+                    if (set.levels[i].minMoves < set.levels[i - 1].minMoves)
+                        report.Error($"level {i + 1}: first of chapter {set.levels[i].chapter} ({set.levels[i].minMoves} moves) easier than level {i} ({set.levels[i - 1].minMoves}), the end of the chapter before");
+                }
+                else if (set.levels[i].chapter >= 10 && set.levels[i].minMoves >= set.levels[i - 1].minMoves)
                     report.Error($"level {i + 1}: first of chapter {set.levels[i].chapter} ({set.levels[i].minMoves} moves) not easier than level {i} ({set.levels[i - 1].minMoves})");
+            }
+            // ErNa-018: the last level of the Story is long: between FinalMinMoves.min and .max
+            var finalLevel = set.levels[set.levels.Count - 1];
+            if (finalLevel.number > PlumberLevelSet.FrozenLevels && (finalLevel.minMoves < PlumberLevelSet.FinalMinMoves.min || finalLevel.minMoves > PlumberLevelSet.FinalMinMoves.max))
+                report.Error($"level {finalLevel.number}: minimum {finalLevel.minMoves}, the last level must need {PlumberLevelSet.FinalMinMoves.min}-{PlumberLevelSet.FinalMinMoves.max} moves");
+            // ErNa-018: no two Story levels with the same grid
+            foreach (var same in set.levels.GroupBy(l => l.cells).Where(g => g.Count() > 1))
+                report.Error($"levels {string.Join(", ", same.Select(l => l.number))} have the same grid");
             // ErNa-009: inside the new chapters the minimum never drops from one level to the next
             for (int i = 1; i < set.levels.Count; i++)
                 if (set.levels[i].chapter >= 10 && set.levels[i].chapter == set.levels[i - 1].chapter && set.levels[i].minMoves < set.levels[i - 1].minMoves)
@@ -288,10 +303,18 @@ namespace ResolverMaster.Editor.Validation
             // ErNa-009: a cross used as a divider where the tier asks for it
             if (tier.TryGet(PlumberDifficulty.CrossSplits, out var splits) && sol.CrossesOnPath < splits.min)
                 report.Error($"{id} (tier {tier.id}): {sol.CrossesOnPath} cross(es) on the solution, the tier asks for at least {splits.min} divider(s)");
+            // ErNa-018: not solved at a glance: wrong route pieces, pieces needing 2-3 taps, real choices
+            var settings = PlumberGenerator.Settings.FromTier(tier, cfg.maxAttempts);
+            if (settings.Hard)
+            {
+                var hard = PlumberGenerator.Measure(grid, sol);
+                if (!hard.Meets(settings))
+                    report.Error($"{id} (tier {tier.id}): {hard}; the tier asks for at least {settings.WrongPercent}% wrong, {settings.MultiTapPercent}% with 2-3 taps, {settings.MinChoices} choices");
+            }
 
             try
             {
-                var regen = PlumberGenerator.Generate(PlumberGenerator.Settings.FromTier(tier, cfg.maxAttempts), level.seed, tier.id, level.number);
+                var regen = PlumberGenerator.Generate(settings, level.seed, tier.id, level.number);
                 if (regen.Level.cells != level.cells)
                     report.Warning($"{id}: the generator now makes a different level from seed {level.seed} (generator or table changed; regenerate if intended)");
             }

@@ -446,9 +446,11 @@ namespace ResolverMaster.Tests
                 maxColors = System.Math.Max(maxColors, grid.ColorCount());
             }
             Assert.AreEqual(4, maxColors, "the last chapters use 4 colors");
-            // saw-tooth: every chapter starts easier than the previous one ends
+            // saw-tooth: every chapter starts easier than the previous one ends (chapters 2-13); ErNa-018: from chapter 14 on, at least
+            // where the previous one ends
             for (int c = 1; c < 18; c++)
-                Assert.Less(levels[c * 9].minMoves, levels[c * 9 - 1].minMoves, $"chapter {c + 1} starts easier");
+                if (c < 13) Assert.Less(levels[c * 9].minMoves, levels[c * 9 - 1].minMoves, $"chapter {c + 1} starts easier");
+                else Assert.GreaterOrEqual(levels[c * 9].minMoves, levels[c * 9 - 1].minMoves, $"chapter {c + 1} starts where chapter {c} ends");
         }
 
         // ------------------------------------------------------------------ ErNa-009
@@ -465,12 +467,11 @@ namespace ResolverMaster.Tests
             for (int i = 81; i < levels.Count; i++)
             {
                 var grid = levels[i].CreateGrid();
-                Assert.LessOrEqual(grid.Width * grid.Height, 63, "never beyond 7x9");
-                if (levels[i].chapter > 13 && levels[i].chapter < 16) continue;   // ErNa-017: chapters 14-15 have separate routes
+                // ErNa-018: chapters 14-18 grow to 7x12 (7 columns, taller grids that scroll on short screens)
+                Assert.LessOrEqual(grid.Width * grid.Height, levels[i].chapter > 13 ? 84 : 63, "never beyond 7x9 (7x12 from chapter 14)");
                 int most = Enumerable.Range(0, grid.ColorCount()).Max(grid.CountSinks);
                 Assert.GreaterOrEqual(most, 2, $"level {i + 1}: a source feeds 2 or more fountains");
                 Assert.AreEqual(grid.ColorCount(), grid.Count(PieceKind.Source), $"level {i + 1}: one source per color");
-                Assert.LessOrEqual(grid.Width * grid.Height, 63, "never beyond 7x9");
             }
             // inside the new chapters the minimum never drops
             for (int i = 82; i < levels.Count; i++)

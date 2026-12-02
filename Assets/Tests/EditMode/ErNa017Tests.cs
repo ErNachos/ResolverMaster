@@ -122,7 +122,7 @@ namespace ResolverMaster.Tests
                 Assert.AreEqual(i + 1, set.levels[i].number);
                 Assert.AreEqual(i / 9 + 1, set.levels[i].chapter);
                 Assert.LessOrEqual(set.levels[i].width, 7);
-                Assert.LessOrEqual(set.levels[i].height, 9);
+                Assert.LessOrEqual(set.levels[i].height, i < ResolverMaster.Games.Plumber.PlumberLevelSet.FrozenLevels ? 9 : 12, "ErNa-018: up to 7x12 from chapter 14");
             }
 
             var cfg = UnityEngine.ScriptableObject.CreateInstance<ResolverMaster.Games.Plumber.PlumberConfig>();
