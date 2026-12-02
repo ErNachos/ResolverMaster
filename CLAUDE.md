@@ -9,7 +9,8 @@ Leggi prima [WIP_Comuni](../x-Comuni/WIP_Comuni.md) e [WIP_ResolverMaster](WIP_R
 3. Nel repository di Resolver Master (sotto): `git branch --show-current` e `git status` (modifiche non tue: elencale e chiedi), poi `git fetch` e `git pull --ff-only`. Se il pull non è fast-forward (storie divergenti, conflitti): **fermati e chiedi**.
 
 ## Durante il lavoro
-- **Unity è chiuso** durante gli Update: test, validatore, anteprime e build si lanciano in batchmode (comandi sotto).
+- **Unity è chiuso** durante gli Update: test, validatore, anteprime e Apply All si lanciano in batchmode (comandi sotto).
+- **Build APK/AAB e Bump Version Code li lancia solo l'utente.** I relativi comandi batchmode restano documentati sotto solo come riferimento: non usarli senza una sua richiesta esplicita.
 - Un solo Update alla volta. I file in `Prompt/` sono dell'utente: non modificarli.
 - Rispondi in italiano; codice e commenti in inglese.
 - Bug visivi: **prima misurare, poi correggere** (Make Previews + report delle misure), mai correzioni "a occhio".
@@ -41,6 +42,7 @@ U="C:/Users/filip/UnityEditors/6000.0.85f1/Editor/Unity.exe"; P="<percorso del p
 "$U" -batchmode -projectPath "$P" -buildTarget Android -executeMethod ResolverMaster.Editor.Validation.Validator.RunBatch -logFile "$P/Logs/validate.log"   # exit 0 OK, 3 errori
 "$U" -batchmode -projectPath "$P" -buildTarget Android -executeMethod ResolverMaster.Editor.PreviewMaker.MakePreviewsBatch -logFile "$P/Logs/previews.log"
 "$U" -batchmode -projectPath "$P" -buildTarget Android -executeMethod ResolverMaster.Editor.ProjectSetup.ApplyAllBatch -logFile "$P/Logs/setup.log"
+# Solo riferimento: build e version code li lancia l'utente (non usarli senza sua richiesta esplicita)
 "$U" -batchmode -projectPath "$P" -buildTarget Android -executeMethod ResolverMaster.Editor.ReleaseBuild.BuildApkBatch -logFile "$P/Logs/build.log"   # o BuildAabBatch
 "$U" -batchmode -projectPath "$P" -buildTarget Android -executeMethod ResolverMaster.Editor.VersionTools.BumpVersionCodeBatch -logFile "$P/Logs/bump.log"
 ```
