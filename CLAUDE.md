@@ -1,11 +1,11 @@
 # Resolver Master — regole di lavoro
 
 Progetto: app Android in Unity 6 (`6000.0.85f1`, in `C:\Users\filip\UnityEditors\`), raccolta di minigiochi puzzle.
-Leggi anche [GUIDELINES.md](GUIDELINES.md) (regole tecniche), [PROGRESS.md](PROGRESS.md) (stato) e [docs/architettura.md](docs/architettura.md).
+Leggi prima [WIP_Comuni](../x-Comuni/WIP_Comuni.md) e [WIP_ResolverMaster](WIP_ResolverMaster.md). Consulta GUIDELINES, PROGRESS, architettura, prompt e report solo quando necessari al mandato.
 
 ## Inizio sessione
-1. Leggi GUIDELINES.md e PROGRESS.md.
-2. Leggi il prompt più recente in `Prompt/` (`Update-ErNa-NNN.md`, numero più alto) e verifica in PROGRESS.md cosa è già fatto.
+1. Leggi i due WIP indicati sopra e le [regole comuni](../x-Comuni/AGENTS.md).
+2. Consulta il prompt pertinente solo se necessario a ricostruire il mandato; il numero più alto non assegna un nuovo lavoro.
 3. `git fetch` e poi `git pull --ff-only`. Se il pull non è fast-forward (storie divergenti, conflitti): **fermati e chiedi**.
 
 ## Durante il lavoro
@@ -19,7 +19,7 @@ Leggi anche [GUIDELINES.md](GUIDELINES.md) (regole tecniche), [PROGRESS.md](PROG
 - Al massimo circa **5 nuovi test per Update**, solo sulla **logica** (EditMode). Nessun test su layout, grafica o fotogrammi dell'Editor: per quelli bastano le anteprime in `Previews/`.
 
 ## Fine lavoro
-- Aggiorna PROGRESS.md (UTF-8). Se cambia una regola o una decisione tecnica, aggiorna GUIDELINES.md.
+- Aggiorna i WIP interessati (UTF-8), eliminando informazioni obsolete e cronologia ridondante; conserva i report in `Prompt/Report/`, senza duplicarli in PROGRESS. Aggiorna GUIDELINES solo se cambia una regola o decisione tecnica.
 - Commit e push **solo con test e validatore verdi**. Messaggio: `Update ErNa-NNN: titolo breve`. Controlla che i `.meta` nuovi siano inclusi.
 - Update fallito o a metà: niente commit, riporta il problema.
 

@@ -1,5 +1,7 @@
 # Resolver Master — linee guida tecniche
 
+Ingresso corrente: [WIP_Comuni](../x-Comuni/WIP_Comuni.md) e [WIP_ResolverMaster](WIP_ResolverMaster.md). Consultare gli approfondimenti solo quando necessari; aggiornare i WIP interessati a fine lavoro, rimuovendo informazioni obsolete e cronologia ridondante. Report storici in `Prompt/Report/`; procedura completa in [AGENTS comune](../x-Comuni/AGENTS.md).
+
 ## 1. La regola del Core
 - Tutto ciò che può servire a più minigiochi sta nel **Core** (`Assets/Scripts/Core/`): griglia, livelli, mosse, stelle, Storia, Challenge, salvataggio, lingue, UI kit, icone, audio, pubblicità.
 - Ogni minigioco (`Assets/Scripts/Games/<Nome>/`) contiene **solo** le sue regole, i suoi pezzi, il suo generatore/risolutore e la sua grafica.
