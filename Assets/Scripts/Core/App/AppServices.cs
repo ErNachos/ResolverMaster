@@ -38,6 +38,11 @@ namespace ResolverMaster.Core.App
         public bool AdShowing => (Ads != null && Ads.IsShowing) || (TestAds != null && TestAds.Showing);
         /// <summary>ErNa-008: the phone's local date and time (the daily challenge); previews set a fixed date.</summary>
         public System.Func<System.DateTime> Clock = () => System.DateTime.Now;
+        /// <summary>
+        /// ErNa-019: the tutorials open by themselves (introduction at start-up, rules on the first entry in a game). Only the app sets
+        /// it; previews and tests build screens without it.
+        /// </summary>
+        public bool AutoGuides;
 
         /// <summary>Today as YYYYMMDD (local date).</summary>
         public int Today => ResolverMaster.Core.Challenge.DailyChallenge.DayKey(Clock());

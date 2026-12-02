@@ -7,6 +7,25 @@ namespace ResolverMaster.Core.Localization
     public static class LocKeys
     {
         public const string AppTitle = "app.title";
+
+        // ErNa-019: tutorials (introduction to the 3 modes, "How to play" of each game)
+        public const string TutorialSkip = "tutorial.skip";
+        public const string TutorialStart = "tutorial.start";
+        public const string TutorialHowToPlay = "tutorial.how_to_play";
+        public const string TutorialReview = "tutorial.review";
+        public const string TutorialWelcomeTitle = "tutorial.welcome.title";
+        public const string TutorialWelcomeText = "tutorial.welcome.text";
+        public const string TutorialStoryText = "tutorial.story.text";
+        public const string TutorialStoryHint = "tutorial.story.hint";
+        public const string TutorialChallengeText = "tutorial.challenge.text";
+        public const string TutorialChallengeLives = "tutorial.challenge.lives";
+        public const string TutorialChallengeScore = "tutorial.challenge.score";
+        public const string TutorialDailyText = "tutorial.daily.text";
+        public const string TutorialDailyScore = "tutorial.daily.score";
+        public const string TutorialReadyTitle = "tutorial.ready.title";
+        public const string TutorialReadyText = "tutorial.ready.text";
+        /// <summary>The title of the daily challenge page (the mode's name).</summary>
+        public const string TutorialDailyTitle = "tutorial.daily.title";
         /// <summary>The big Home button: "GIOCA!" / "PLAY!".</summary>
         public const string HomePlay = "home.play";
         public const string GameComingSoon = "game.status.coming_soon";

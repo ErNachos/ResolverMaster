@@ -128,3 +128,21 @@ theme.pole.name = Pole
 theme.aurora.name = Northern lights
 
 settings.privacy_policy = Privacy policy
+
+# ErNa-019: tutorials (introduction to the 3 modes)
+tutorial.skip = Skip
+tutorial.start = Start
+tutorial.how_to_play = How to play
+tutorial.review = Replay tutorial
+tutorial.welcome.title = Welcome!
+tutorial.welcome.text = Three games, three ways to play. Pick a game and discover its modes.
+tutorial.story.text = Levels in chapters, harder and harder. Solve each level in as few moves as you can: {0} stars if you match the minimum.
+tutorial.story.hint = Stuck? The light bulb helps you one step, but its moves count and with it you get at most {0} stars.
+tutorial.challenge.text = An endless run: the levels get harder and harder and have a move limit. Make a mistake or run out of moves and the run is over.
+tutorial.challenge.lives = You have {0} undos. With "Continue" and an ad you can save yourself once.
+tutorial.challenge.score = Your score is the sum of your stars: beat your record.
+tutorial.daily.title = Daily challenge
+tutorial.daily.text = Every day {0} levels, the same for everyone. One try per day; with "Continue" and an ad you can save yourself once.
+tutorial.daily.score = Score out of {0} and a streak of days in a row. Come back tomorrow to keep the streak going.
+tutorial.ready.title = Ready?
+tutorial.ready.text = You can read these instructions again any time from "How to play".

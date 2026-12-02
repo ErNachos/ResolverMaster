@@ -63,6 +63,11 @@ namespace ResolverMaster.Core.UI.Screens
                 () => ctx.Data.settings.vibration, v => ctx.Data.settings.vibration = v, "icon_vibration", "icon_vibration", true);
             screen._refreshToggles = () => { music(); sound(); vibration(); };
 
+            // ErNa-019: the introduction to the modes again (it never resets the games' data)
+            var review = ui.SecondaryButton("ReviewTutorial", layout.Body, LocKeys.TutorialReview, out _);
+            UiFactory.Layout((RectTransform)review.transform, preferredHeight: s.buttonHeight);
+            review.onClick.AddListener(() => TutorialScreen.OpenIntro(ctx));
+
             var policy = ui.SecondaryButton("PrivacyPolicy", layout.Body, PrivacyPolicy.Key, out _);
             UiFactory.Layout((RectTransform)policy.transform, preferredHeight: s.buttonHeight);
             policy.onClick.AddListener(() => Application.OpenURL(PrivacyPolicy.Url(ctx.Loc.Current)));

@@ -78,6 +78,15 @@ namespace ResolverMaster.Core.UI.Screens
             UiFactory.Place((RectTransform)settings.transform, 0, 0, new Vector2(s.homeSettingsSize, s.homeSettingsSize),
                 new Vector2(s.screenPadding, s.screenPadding + (s.playButtonSize.y - s.homeSettingsSize) / 2f));
             settings.onClick.AddListener(() => ctx.Screens.Push(ScreenIds.Settings));
+            // ErNa-019: "How to play" (introduction to the modes): small, round, cream (neutral), bottom right, on the line of Settings;
+            // it never draws the eye away from PLAY or the Challenge
+            float help = s.iconButtonSize;
+            var howTo = ui.IconButton("HowToPlay", layout.Body, "how_to_play", help, s.iconInButton);
+            UiFactory.Place((RectTransform)howTo.transform, 1, 0, new Vector2(help, help),
+                new Vector2(-s.screenPadding, s.screenPadding + (s.playButtonSize.y - help) / 2f));
+            var howIcon = howTo.transform.Find("Icon");
+            if (howIcon != null) howIcon.GetComponent<Image>().color = s.icon;
+            howTo.onClick.AddListener(() => TutorialScreen.OpenIntro(ctx));
 
             screen._play = ui.PrimaryButton("PlayButton", layout.Body, LocKeys.HomePlay, out var playLabel);
             playLabel.fontSize = playLabel.fontSizeMax = s.playTextSize;

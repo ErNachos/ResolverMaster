@@ -45,6 +45,8 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: 6795524b91bcb9347a16e0d20b549303, type: 3}
   - name: hot_tub
     sprite: {fileID: 21300000, guid: c2beb2c86bb0ab7449acdc61842e80ac, type: 3}
+  - name: how_to_play
+    sprite: {fileID: 21300000, guid: 3778442ebb3502e45b86b9bd82f2befe, type: 3}
   - name: ice_skating
     sprite: {fileID: 21300000, guid: 54e7b84cee9649cbaaccad1e92158201, type: 3}
   - name: icon_back

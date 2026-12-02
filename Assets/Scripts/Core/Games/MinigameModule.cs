@@ -26,5 +26,15 @@ namespace ResolverMaster.Core.Games
 
         /// <summary>Creates the game's board under <paramref name="parent"/> (stretched to it). Called once per app run.</summary>
         public virtual PuzzleBoard CreateBoard(AppServices ctx, RectTransform parent) => null;
+
+        /// <summary>
+        /// ErNa-019: the rules of the game, 2-3 pages shown by the Core tutorial screen ("How to play" in the mode choice, and by itself
+        /// the first time the player enters the game). Data only: texts are keys, drawings are names resolved by <see cref="GuideSprite"/>.
+        /// Null = no guide.
+        /// </summary>
+        public virtual ResolverMaster.Core.Guide.GuideBook Guide => null;
+
+        /// <summary>ErNa-019: a drawing of the game named in its <see cref="Guide"/> (already in the project: no new art), or null.</summary>
+        public virtual Sprite GuideSprite(string name) => null;
     }
 }

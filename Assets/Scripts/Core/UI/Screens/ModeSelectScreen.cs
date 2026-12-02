@@ -32,6 +32,8 @@ namespace ResolverMaster.Core.UI.Screens
         GameObject _challengeResumeRow;
         Button _newRun;
         DialogPanel _confirm;
+        Button _howTo;
+        Coroutine _autoGuide;
 
         public GameInfo Game { get; private set; }
 
@@ -45,6 +47,12 @@ namespace ResolverMaster.Core.UI.Screens
 
             ScreenLayout.TopBarButton(ctx, layout.TopBar, "icon_back", left: true).onClick.AddListener(() => ctx.Screens.Back());
             screen._title = ScreenLayout.TopBarTitle(ctx, layout.TopBar, null, s.headerSize).gameObject.AddComponent<LocalizedText>();
+            // ErNa-019: "How to play" of the game, round neutral button on the right of the top bar
+            screen._howTo = ScreenLayout.TopBarButton(ctx, layout.TopBar, "how_to_play", left: false);
+            screen._howTo.name = "HowToPlay";
+            var howIcon = screen._howTo.transform.Find("Icon");
+            if (howIcon != null) howIcon.GetComponent<Image>().color = s.icon;   // a Material mask, tinted like the other masks
+            screen._howTo.onClick.AddListener(() => TutorialScreen.OpenGame(ctx, ctx.Games.FindModule(screen.Game?.Id)));
 
             // the game illustration (Home card image), or its icon when the image is missing
             var artRow = ui.Rect("GameArt", layout.Body);
@@ -190,6 +198,20 @@ namespace ResolverMaster.Core.UI.Screens
             _message.alpha = 0f;
             _confirm.Hide();
             RefreshChallenge();
+            // ErNa-019: the rules of the game open by themselves the first time the player enters it (after the screen's fade)
+            var module = Game != null ? _ctx.Games.FindModule(Game.Id) : null;
+            _howTo.gameObject.SetActive(module?.Guide != null);
+            if (_autoGuide != null) StopCoroutine(_autoGuide);
+            _autoGuide = null;
+            if (_ctx.AutoGuides && module?.Guide != null && ResolverMaster.Core.Guide.TutorialRules.ShouldShowGame(_ctx.Data, Game.Id))
+                _autoGuide = StartCoroutine(OpenGuideSoon(module));
+        }
+
+        IEnumerator OpenGuideSoon(MinigameModule module)
+        {
+            for (float t = 0; t < _ctx.Style.screenFade + 0.1f; t += Time.unscaledDeltaTime) yield return null;
+            _autoGuide = null;
+            if (_ctx.Screens.Top == this) TutorialScreen.OpenGame(_ctx, module);
         }
 
         /// <summary>

@@ -128,3 +128,21 @@ theme.pole.name = Polo
 theme.aurora.name = Aurora
 
 settings.privacy_policy = Informativa sulla privacy
+
+# ErNa-019: tutorials (introduction to the 3 modes)
+tutorial.skip = Salta
+tutorial.start = Inizia
+tutorial.how_to_play = Come si gioca
+tutorial.review = Rivedi tutorial
+tutorial.welcome.title = Benvenuto!
+tutorial.welcome.text = Tre giochi, tre modi di giocare. Scegli un gioco e scopri le sue modalità.
+tutorial.story.text = Livelli a capitoli, sempre più difficili. Risolvi ogni livello con meno mosse che puoi: {0} stelle se arrivi alle mosse minime.
+tutorial.story.hint = Sei bloccato? La lampadina ti aiuta di un passo, ma le sue mosse contano e con lei arrivi al massimo a {0} stelle.
+tutorial.challenge.text = Una corsa senza fine: i livelli diventano via via più difficili e hanno un limite di mosse. Se sbagli o finisci le mosse, la corsa finisce.
+tutorial.challenge.lives = Hai {0} annullamenti. Con "Continua" e un annuncio puoi salvarti una volta.
+tutorial.challenge.score = Il punteggio è la somma delle stelle: batti il tuo record.
+tutorial.daily.title = Sfida del giorno
+tutorial.daily.text = Ogni giorno {0} livelli, uguali per tutti. Un solo tentativo al giorno; con "Continua" e un annuncio puoi salvarti una volta.
+tutorial.daily.score = Punteggio su {0} e serie di giorni di fila. Torna domani per continuare la serie.
+tutorial.ready.title = Pronto?
+tutorial.ready.text = Puoi rivedere queste istruzioni quando vuoi da "Come si gioca".

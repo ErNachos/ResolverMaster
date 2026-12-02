@@ -25,6 +25,8 @@ namespace ResolverMaster.Core.UI
             "icon_vibration", "icon_language", "icon_bolt", "story",
             // ErNa-008: placeholder masks (rewarded ad, change level, daily streak) and the Gemini calendar of the daily challenge
             "ad_video", "change_level", "streak", "icon_calendar", "icon_trophy",
+            // ErNa-019: "How to play" (placeholder mask, Material Symbols "help")
+            "how_to_play",
         };
 
         [Serializable]

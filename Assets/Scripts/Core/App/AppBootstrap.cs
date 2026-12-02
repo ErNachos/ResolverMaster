@@ -4,6 +4,7 @@ using ResolverMaster.Core.Localization;
 using ResolverMaster.Core.Puzzle;
 using ResolverMaster.Core.Save;
 using ResolverMaster.Core.UI;
+using ResolverMaster.Core.UI.Screens;
 using ResolverMaster.Core.UI.Themes;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -54,7 +55,10 @@ namespace ResolverMaster.Core.App
             AudioManager.Create(transform, data.settings, AudioConfig.LoadOrDefault());   // ErNa-010: music and effects
             var canvas = AppUi.CreateCanvas(style);
             canvas.transform.SetParent(transform, false);
+            Context.AutoGuides = true;   // ErNa-019: the tutorials open by themselves (never in previews and tests)
             AppUi.Build(Context, (RectTransform)canvas.transform);
+            // ErNa-019: the introduction to the modes, once, above the Home (also for players who update the app); "Skip" always in view
+            if (Guide.TutorialRules.ShouldShowIntro(Context.Data)) TutorialScreen.OpenIntro(Context, immediate: true);
         }
     }
 }

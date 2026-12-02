@@ -20,6 +20,8 @@ namespace ResolverMaster.Core.Save
         public HomeBlock home = new HomeBlock();
         /// <summary>Challenge runs in progress and records (ErNa-007). Missing in older files: none.</summary>
         public ResolverMaster.Core.Challenge.ChallengeBlock challenge = new ResolverMaster.Core.Challenge.ChallengeBlock();
+        /// <summary>ErNa-019: tutorials already seen (introduction to the modes, rules of each game). Missing in older files: none seen.</summary>
+        public ResolverMaster.Core.Guide.TutorialBlock tutorial = new ResolverMaster.Core.Guide.TutorialBlock();
     }
 
     /// <summary>Home: the id (<c>GameInfo.Id</c>) of the last card chosen, shown again at start-up. Empty = first card.</summary>

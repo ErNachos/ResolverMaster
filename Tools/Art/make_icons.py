@@ -67,6 +67,8 @@ ICONS = {
     "terrain": "terrain",
     "diversity_1": "diversity_1",
     "auto_awesome": "auto_awesome",
+    # ErNa-019: "How to play" (tutorials)
+    "how_to_play": "help",
 }
 
 

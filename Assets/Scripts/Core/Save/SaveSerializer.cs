@@ -32,6 +32,8 @@ namespace ResolverMaster.Core.Save
             data.progress.Sanitize();
             if (data.challenge == null) data.challenge = new ResolverMaster.Core.Challenge.ChallengeBlock();
             data.challenge.Sanitize();
+            if (data.tutorial == null) data.tutorial = new ResolverMaster.Core.Guide.TutorialBlock();
+            data.tutorial.Sanitize();
             Migrate(data);
             return data;
         }

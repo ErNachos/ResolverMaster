@@ -37,6 +37,7 @@ namespace ResolverMaster.Core.App
             manager.Register(ChapterSelectScreen.Create(ctx, root));
             manager.Register(LevelSelectScreen.Create(ctx, root));
             manager.Register(GameScreen.Create(ctx, root));
+            manager.Register(TutorialScreen.Create(ctx, root));   // ErNa-019
             // rewarded ads (ErNa-007): the test panel above every screen (Editor), AdMob on the phone (ErNa-013), chosen in one place
             var adConfig = AdConfig.LoadOrDefault();
             ctx.TestAds = TestAdPanel.Create(ctx, root, adConfig.testAdSeconds);
