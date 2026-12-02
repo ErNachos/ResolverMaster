@@ -127,6 +127,11 @@ namespace ResolverMaster.Editor
             GameShot("game_c16", 140, BoardPreview.Start, win: false),
             GameShot("game_c17", 150, BoardPreview.Start, win: false),
             GameShot("game_c18", 161, BoardPreview.Start, win: false),
+            // ErNa-018: first levels of the new chapters, two-digit counters on the longest level, the tall grid scrolled to its bottom
+            GameShot("game_c14_first", 117, BoardPreview.Start, win: false),
+            GameShot("game_c16_first", 135, BoardPreview.Start, win: false),
+            GameShot("game_c18_partial", 161, BoardPreview.Partial, win: false),
+            GameShot("game_c18_bottom", 161, BoardPreview.Start, win: false, scrollToBottom: true),
             // before the opening, one level per chapter (theme): 3x4 (level 1), 5x7 (level 14), 6x8 (level 27)
             GameShot("game_c1", 0, BoardPreview.Start, win: false),
             GameShot("game_c2", 13, BoardPreview.Start, win: false),
@@ -765,7 +770,7 @@ namespace ResolverMaster.Editor
             },
         };
 
-        static Shot GameShot(string name, int levelIndex, BoardPreview state, bool win) => new Shot
+        static Shot GameShot(string name, int levelIndex, BoardPreview state, bool win, bool scrollToBottom = false) => new Shot
         {
             Name = name,
             Setup = (ctx, m) =>
@@ -780,6 +785,13 @@ namespace ResolverMaster.Editor
                 game.Board.SnapVisuals();
                 game.Board.PreparePreview(state);   // leaves the board frozen in the requested state (no time passes in edit mode)
                 if (win) game.ShowWin(animate: false);
+                if (scrollToBottom)
+                {
+                    // ErNa-018: a grid taller than the area (short screens) scrolled to its last row
+                    var scroll = game.Board.GetComponentInChildren<UnityEngine.UI.ScrollRect>();
+                    if (scroll != null && scroll.enabled)
+                        scroll.content.anchoredPosition = new Vector2(0, Mathf.Max(0f, scroll.content.rect.height - scroll.viewport.rect.height));
+                }
             },
         };
 
@@ -1058,6 +1070,21 @@ namespace ResolverMaster.Editor
             public string Path;
         }
 
+        /// <summary>
+        /// ErNa-018: inside a scroll view (RectMask2D) only the part of an element shown in the view can overlap something; an element
+        /// scrolled out of view (null) overlaps nothing.
+        /// </summary>
+        static Item ClipToMask(Item it, Device device)
+        {
+            var mask = it.Graphic.GetComponentInParent<RectMask2D>();
+            if (mask == null) return it;
+            var view = PixelRect(mask.rectTransform, device);
+            float xMin = Mathf.Max(view.xMin, it.Rect.xMin), yMin = Mathf.Max(view.yMin, it.Rect.yMin);
+            float xMax = Mathf.Min(view.xMax, it.Rect.xMax), yMax = Mathf.Min(view.yMax, it.Rect.yMax);
+            if (xMax - xMin <= 1 || yMax - yMin <= 1) return null;
+            return new Item { Graphic = it.Graphic, Rect = Rect.MinMaxRect(xMin, yMin, xMax, yMax), Path = it.Path };
+        }
+
         /// <summary>The first enabled <see cref="Decoration"/> on the graphic or its parents (a disabled one does not count).</summary>
         static Decoration Deco(Component g) => g.GetComponentsInParent<Decoration>(false).FirstOrDefault(x => x.enabled);
 
@@ -1120,7 +1147,8 @@ namespace ResolverMaster.Editor
 
             // overlaps: leaves (texts, icons) and buttons, ignoring parent/child pairs
             var boxes = leaves.Where(l => Deco(l.Graphic) == null).Concat(visible.Where(g => g.GetComponent<Selectable>() != null && Deco(g) == null && !leaves.Any(l => l.Graphic == g))
-                .Select(g => new Item { Graphic = g, Rect = PixelRect(g.rectTransform, device), Path = PathOf(g.transform, root) })).ToList();
+                .Select(g => new Item { Graphic = g, Rect = PixelRect(g.rectTransform, device), Path = PathOf(g.transform, root) }))
+                .Select(it => ClipToMask(it, device)).Where(it => it != null).ToList();
             for (int i = 0; i < boxes.Count; i++)
             for (int j = i + 1; j < boxes.Count; j++)
             {

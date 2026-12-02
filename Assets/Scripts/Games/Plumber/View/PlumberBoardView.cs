@@ -95,6 +95,8 @@ namespace ResolverMaster.Games.Plumber.View
             _sprites = PipeSprites.For(_cfg);
             _art = PlumberArt.Load();
             _board = BoardFrame.Create(_ui, transform, _cfg.boardInset, _cfg.compactCellBelow, _cfg.compactFrameScale, _cfg.compactOverflow);
+            // ErNa-018: cells never below the touch size; the tall grids of chapters 15-18 scroll on short screens
+            if (_cfg.minCellSize > 0) _board.EnableScrolling(_ui, _cfg.minCellSize);
             _cells = _board.Cells;
             _effects = _board.Effects;
             for (int i = 0; i < _drops.Length; i++)
@@ -242,6 +244,7 @@ namespace ResolverMaster.Games.Plumber.View
             _phase = Phase.Playing;
             SnapVisuals();
             Refit();
+            _board.ScrollToTop();   // ErNa-018: a tall grid starts from its top row
             RaiseChanged();
         }
 

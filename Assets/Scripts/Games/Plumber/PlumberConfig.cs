@@ -105,6 +105,11 @@ namespace ResolverMaster.Games.Plumber
         public float compactCellBelow = 150;
         [Range(0.3f, 1f)] public float compactFrameScale = 0.5f;
         public float compactOverflow = 16;
+        /// <summary>
+        /// ErNa-018: least cell side (canvas units, 1080 wide = 360 dp, so 132 = 44 dp). A grid whose cells would be smaller scrolls
+        /// vertically instead (Core <see cref="ResolverMaster.Core.UI.BoardFrame.EnableScrolling"/>); 0 = always shrink to fit.
+        /// </summary>
+        public float minCellSize = 132;
 
         [Header("Water (continuous, ErNa-005)")]
         /// <summary>Speed of the water front along the pipes, in cells per second (the same everywhere).</summary>

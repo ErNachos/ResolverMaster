@@ -9,6 +9,8 @@ namespace ResolverMaster.Core.UI
     /// fitted into the puzzle area, as big as possible and centred, with the ground of the chapter theme under the cells, the cells rect
     /// and an effects rect on top. Square cells; columns and rows may differ. Big grids (cells below <see cref="compactCellBelow"/>)
     /// get a thinner window frame and may use a little of the screen margin (ErNa-006).
+    /// ErNa-018 (opt-in, <see cref="EnableScrolling"/>): cells never smaller than a minimum side (touch size); a grid taller than the area
+    /// then scrolls vertically inside it (no cell is ever cut out of reach). Boards that do not call it behave exactly as before.
     /// </summary>
     public sealed class BoardFrame
     {
@@ -29,6 +31,17 @@ namespace ResolverMaster.Core.UI
         public float compactCellBelow = 150;
         public float compactFrameScale = 0.5f;
         public float compactOverflow = 16;
+        /// <summary>ErNa-018: least cell side (canvas units) when scrolling is enabled; 0 = cells shrink to fit (no scrolling).</summary>
+        public float minCell;
+
+        ScrollRect _scroll;
+        RectTransform _viewport, _content;
+        int _scrollCols, _scrollRows;
+
+        /// <summary>ErNa-018: true when the last <see cref="Fit"/> made the grid taller than the area (it scrolls).</summary>
+        public bool Scrolls { get; private set; }
+        /// <summary>ErNa-018: the scroll view around the window (null until <see cref="EnableScrolling"/>).</summary>
+        public ScrollRect Scroll => _scroll;
 
         /// <summary>Builds Frame (window) / Ground / Cells / Effects under <paramref name="parent"/>.</summary>
         public static BoardFrame Create(UiFactory ui, Transform parent, float inset, float compactCellBelow, float compactFrameScale, float compactOverflow)
@@ -46,6 +59,47 @@ namespace ResolverMaster.Core.UI
             UiFactory.Stretch(b.Effects, inset, inset, inset, inset);
             b.Inset = b.Margin = inset;
             return b;
+        }
+
+        /// <summary>
+        /// ErNa-018: cells keep at least <paramref name="minCellSide"/> (canvas units); when the rows do not fit the area any more, the window
+        /// scrolls vertically (a clipped viewport as big as the area plus the compact overflow, the window at the top of its content).
+        /// Taps still reach the cells (a drag past the threshold scrolls instead of tapping).
+        /// </summary>
+        public void EnableScrolling(UiFactory ui, float minCellSide)
+        {
+            minCell = Mathf.Max(0f, minCellSide);
+            if (_scroll != null) return;
+            var parent = Frame.parent;
+            int index = Frame.GetSiblingIndex();
+            _viewport = ui.Rect("BoardViewport", parent);
+            _viewport.SetSiblingIndex(index);
+            float o = Mathf.Max(0f, compactOverflow);
+            UiFactory.Stretch(_viewport, -o, -o, -o, -o);
+            _viewport.gameObject.AddComponent<RectMask2D>();
+            var catcher = _viewport.gameObject.AddComponent<Image>();   // transparent: catches drags between the cells
+            catcher.color = new Color(1, 1, 1, 0);
+            _content = ui.Rect("BoardContent", _viewport);
+            _content.anchorMin = new Vector2(0, 1);
+            _content.anchorMax = new Vector2(1, 1);
+            _content.pivot = new Vector2(0.5f, 1);
+            _content.offsetMin = _content.offsetMax = Vector2.zero;
+            Frame.SetParent(_content, false);
+            _scroll = _viewport.gameObject.AddComponent<ScrollRect>();
+            _scroll.horizontal = false;
+            _scroll.vertical = true;
+            _scroll.viewport = _viewport;
+            _scroll.content = _content;
+            _scroll.movementType = ScrollRect.MovementType.Elastic;
+            _scroll.scrollSensitivity = 40f;
+        }
+
+        /// <summary>ErNa-018: scrolls the grid back to its top row (a new level).</summary>
+        public void ScrollToTop()
+        {
+            if (_content == null) return;
+            if (_scroll != null) _scroll.StopMovement();
+            _content.anchoredPosition = Vector2.zero;
         }
 
         /// <summary>The ground between the cells: the tiled terrain of the theme (hidden without a theme).</summary>
@@ -73,6 +127,17 @@ namespace ResolverMaster.Core.UI
                 overflow = Mathf.Max(0f, compactOverflow);
                 cell = Mathf.Floor(Mathf.Min((area.x + 2 * overflow - 2 * ins) / (cols + 2 * e), (area.y + 2 * overflow - 2 * ins) / (rows + 2 * e)));
             }
+            bool scrolls = false;
+            if (_scroll != null && minCell > 0 && cell < minCell)
+            {
+                // ErNa-018: never below the touch size: as wide as the columns allow (up to the minimum), taller than the area
+                frameScale = Mathf.Clamp(compactFrameScale, 0.3f, 1f);
+                ins = Mathf.Round(inset * frameScale);
+                overflow = Mathf.Max(0f, compactOverflow);
+                float byWidth = Mathf.Floor((area.x + 2 * overflow - 2 * ins) / (cols + 2 * e));
+                cell = Mathf.Floor(Mathf.Min(minCell, byWidth));
+                scrolls = true;
+            }
             if (cell <= 0) return false;
             FrameImage.pixelsPerUnitMultiplier = 1f / frameScale;   // the sliced frame drawn thinner, never bigger
             float ix = ins + Mathf.Round(e * cell), iy = ix;
@@ -80,6 +145,18 @@ namespace ResolverMaster.Core.UI
             UiFactory.Stretch(Cells, ix, iy, ix, iy);
             UiFactory.Stretch(Effects, ix, iy, ix, iy);
             Frame.sizeDelta = new Vector2(cell * cols + 2 * ix, cell * rows + 2 * iy);
+            if (_content != null)
+            {
+                // the content is as tall as the viewport, or as the window when it does not fit; the window sits in its middle
+                float view = area.y + 2 * Mathf.Max(0f, compactOverflow);
+                scrolls = scrolls && Frame.sizeDelta.y > view;
+                _content.sizeDelta = new Vector2(0, scrolls ? Frame.sizeDelta.y : view);
+                _scroll.enabled = scrolls;
+                if (!scrolls || cols != _scrollCols || rows != _scrollRows) ScrollToTop();
+                _scrollCols = cols;
+                _scrollRows = rows;
+            }
+            Scrolls = scrolls;
             Cell = cell;
             Inset = ins;
             Margin = ix;
