@@ -36,7 +36,7 @@ Core non dipende dai singoli giochi; riusare i contratti esistenti. Preservare c
 - **Proposte da valutare:** nuovi puzzle/contenuti, modifiche a difficoltà o architettura e pubblicazione dei testi privacy sul backup; nessuna approvazione implicita dai vecchi prompt.
 - [Architettura](docs/architettura.md) conserva la descrizione Idraulico a 81 livelli: i JSON effettivi e le [regole aggiornate](docs/idraulico-regole.md) ne contengono 117. Le descrizioni iniziali di Traffic jam come «Prossimamente» sono superate dai moduli e dai livelli presenti.
 - `PROGRESS` si apre con il consolidamento 02 e non riassume i fix 04–06: usare il Report 06 per lo stato rewarded attuale. Il watchdog non è un timeout assoluto della durata dell'annuncio; una semplice chiusura non dà diritto al premio.
-- Il `main` nei prompt appartiene al repository originario; il lavoro corrente è nel monorepo sul ramo indicato in WIP_Comuni, senza merge automatico sul ramo predefinito.
+- Dal 02/12/2026 il lavoro è sul `main` del repository proprio `ErNachos/ResolverMaster` (fast-forward dal vecchio `main` `a29abbe`), con ErNa-017/018/019, TJ-003 e version code 5; il monorepo Applicazioni è solo archivio.
 
 ## Approfondimenti
 
