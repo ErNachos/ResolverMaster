@@ -6,7 +6,7 @@ Leggi prima [WIP_Comuni](../x-Comuni/WIP_Comuni.md) e [WIP_ResolverMaster](WIP_R
 ## Inizio sessione
 1. Leggi i due WIP indicati sopra e le [regole comuni](../x-Comuni/AGENTS.md).
 2. Consulta il prompt pertinente solo se necessario a ricostruire il mandato; il numero più alto non assegna un nuovo lavoro.
-3. `git fetch` e poi `git pull --ff-only`. Se il pull non è fast-forward (storie divergenti, conflitti): **fermati e chiedi**.
+3. Nel repository di Resolver Master (sotto): `git branch --show-current` e `git status` (modifiche non tue: elencale e chiedi), poi `git fetch` e `git pull --ff-only`. Se il pull non è fast-forward (storie divergenti, conflitti): **fermati e chiedi**.
 
 ## Durante il lavoro
 - **Unity è chiuso** durante gli Update: test, validatore, anteprime e build si lanciano in batchmode (comandi sotto).
@@ -24,6 +24,7 @@ Leggi prima [WIP_Comuni](../x-Comuni/WIP_Comuni.md) e [WIP_ResolverMaster](WIP_R
 - Update fallito o a metà: niente commit, riporta il problema.
 
 ## Git
+- **Repository proprio** (dal 02/12/2026): https://github.com/ErNachos/ResolverMaster.git, ramo principale `main`, radice `C:\Users\filip\Desktop\Progetti\12-ResolverMaster`. Il vecchio repository unico `Applicazioni` è solo archivio. Regole di inizio e fine lavoro: [x-Comuni/AGENTS.md](../x-Comuni/AGENTS.md) («Repository e regole Git»), applicate a questo repository; le modifiche a `x-Comuni` si committano nel repository x-Comuni.
 - **Vietati**: `git push --force`, `git reset --hard`, `git clean`, cancellare lavoro locale o remoto.
 - Se `fetch`/`push` chiedono autenticazione: fermati, l'utente si autentica da sé. Mai token o password in file, chat o comandi.
 
