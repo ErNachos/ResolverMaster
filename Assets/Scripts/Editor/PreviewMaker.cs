@@ -92,6 +92,20 @@ namespace ResolverMaster.Editor
                 },
             },
             new Shot { Name = ScreenIds.Settings, Setup = (ctx, m) => m.PushImmediate(ScreenIds.Settings) },
+            // ErNa-019: every page of the tutorials (introduction to the modes, rules of each game)
+            TutorialShot("modes", 0), TutorialShot("modes", 1), TutorialShot("modes", 2), TutorialShot("modes", 3), TutorialShot("modes", 4),
+            TutorialShot(PlumberModule.Id, 0), TutorialShot(PlumberModule.Id, 1),
+            TutorialShot("trafficjam", 0), TutorialShot("trafficjam", 1),
+            TutorialShot("penguin", 0), TutorialShot("penguin", 1),
+            new Shot
+            {
+                Name = "mode_select_penguin",
+                Setup = (ctx, m) =>
+                {
+                    m.Get<ModeSelectScreen>(ScreenIds.ModeSelect).SetGame(ctx.Games.Find("penguin"));
+                    m.PushImmediate(ScreenIds.ModeSelect);
+                },
+            },
             new Shot
             {
                 // ErNa-013: "Privacy options" as on a phone in the EEA (in the Editor there is no consent: hidden)
@@ -768,6 +782,19 @@ namespace ResolverMaster.Editor
                 var home = m.Get<HomeScreen>(ScreenIds.Home);
                 home.ShowCard(Math.Max(0, ctx.Games.Games.ToList().FindIndex(g => g.Id == gameId)));
             },
+        };
+
+        /// <summary>ErNa-019: page <paramref name="page"/> of a tutorial ("modes" = the introduction, otherwise a game id), still.</summary>
+        static Shot TutorialShot(string book, int page) => new Shot
+        {
+            Name = $"tutorial_{book}_{page + 1}",
+            Setup = (ctx, m) =>
+            {
+                if (book == ResolverMaster.Core.Guide.ModeGuide.Id) TutorialScreen.OpenIntro(ctx, immediate: true);
+                else TutorialScreen.OpenGame(ctx, ctx.Games.FindModule(book), immediate: true);
+                m.Get<TutorialScreen>(ScreenIds.Tutorial).Show(page);
+            },
+            AfterLayout = (ctx, m) => m.Get<TutorialScreen>(ScreenIds.Tutorial).Animate(0f),
         };
 
         static Shot GameShot(string name, int levelIndex, BoardPreview state, bool win, bool scrollToBottom = false) => new Shot

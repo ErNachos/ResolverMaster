@@ -712,3 +712,28 @@ Audit funzionale 05: casi su progressione completa, replay/sblocchi e dati limit
 
 **Problemi aperti**
 - Su 9:16 i capitoli 16–18 mostrano una o due righe sotto il bordo finché non si scorre: l'unico indizio è la riga tagliata in basso.
+
+
+## Update ErNa-019 — Tutorial: le 3 modalità e le regole dei giochi (2026-12-02)
+
+**Fatto**
+- **Nota**: stesso worktree separato di ErNa-018, branch `resolvermaster-update-erna-019-2026-12-01` creato da `resolvermaster-update-erna-018-2026-12-01`. In RM non c'era un modulo di tutorial: adattati dal catalogo `x-Core` i dati della guida "Come si gioca" di Crazy Surf (A-014: pagine come dati, movimenti semplici, numeri risolti dal codice). `x-Comuni` non modificato.
+- **Core**: `TutorialScreen` (una schermata per tutti i tutorial: finestra crema, illustrazione, titolo, righe; swipe, frecce rotonde e pallini come tra i capitoli; "Salta" sempre in alto, "Inizia" all'ultima pagina; Indietro = Salta), `GuideBook`/`InfoPage`/`ArtPiece` (dati), `PieceMotions` (oscillazione, pulsazione, quarto di giro, scivolata; ferme nelle anteprime), `GuideNumbers` (i numeri dei testi presi dal codice: 3 stelle, 2 stelle con la lampadina, 3 annullamenti, 5 livelli, 15 stelle), `TutorialRules` + blocco `tutorial` del salvataggio (`modesSeen`, `gamesSeen`; mancante nei salvataggi vecchi = da vedere, i dati dei giochi non cambiano). `MinigameModule.Guide` / `GuideSprite`: ogni gioco dà solo dati e disegni.
+- **Parte 1 — Modalità** (5 pagine): Benvenuto (schede dei tre giochi), Storia (tre stelle e lampadina), Challenge (trofeo e stelle), Sfida del giorno (calendario e fiamma della serie), Pronto? ("Inizia"). Si apre da sola una volta all'avvio sopra la Home (anche per chi aggiorna l'app), poi da "Come si gioca" in Home (tondo crema, in basso a destra, sulla riga delle Impostazioni: non toglie risalto a GIOCA né alla Challenge) e da "Rivedi tutorial" nelle Impostazioni (non azzera nulla).
+- **Parte 2 — Regole dei giochi** (2 pagine ciascuno), "Come si gioca" in alto a destra nella scelta della modalità, e da sole la prima volta che si entra in un gioco (stato "visto" per gioco): Idraulico (fonte → curva che gira → fontana; i 6 pezzi con il nome: dritto, curva, T, croce, ponte, bloccato), Traffic jam (auto gialla che si sposta, auto rossa verso l'uscita rossa; auto rossa e blu con le uscite dei loro colori), Pino (Pino scivola sul ghiaccio fino al pesce e all'igloo, acqua accanto; ghiaccio, roccia, neve, acqua, blocco, secondo pinguino).
+- **Testi corretti rispetto al codice**: Storia: la lampadina non vale "una mossa" ma quante mosse fa (Idraulico 1–3 rotazioni) e con lei al massimo 2 stelle; Challenge: i livelli salgono a gradini (non sempre uno più difficile del precedente) e hanno un limite di mosse, la corsa finisce se sbagli **o finisci le mosse**; Sfida del giorno: esiste il salvataggio con "Continua" e un annuncio (una volta); Idraulico: "senza tubi che perdono" (una perdita fa fallire), croce/ponte/bloccati non ruotano e il tocco non conta; Pino: cadere in acqua fa ricominciare il livello. Nessun simbolo per i colori dell'acqua.
+- Icona "Come si gioca": maschera Material Symbols `help` (`Tools/Art/make_icons.py`, Apache 2.0 come le altre segnaposto), nessuna immagine nuova da Gemini.
+- **Validatore**: controllo `Tutorial` (pagine 4–5 / 2–3, chiavi in ogni lingua, numeri noti e uguali ai `{n}` dei testi, disegni trovati).
+- **Test**: 4 nuovi (`ErNa019Tests`: stato "visto" salvato e caricato, salvataggi vecchi; introduzione una volta sola e regole una volta per gioco; "Rivedi tutorial" non tocca i dati dei giochi; ogni testo in italiano e inglese con i numeri del codice).
+
+**Risultati**
+- Compilazione: 0 errori, 0 warning. Test: 120/120 verdi. Validatore: OK (21 controlli, 0 errori, 0 warning).
+- Anteprime controllate a vista: tutte le pagine dei tutorial (modalità 1–5, Idraulico, Traffic jam, Pino) in italiano e inglese, 9:16 e 9:21; Home con "Come si gioca", scelta modalità con il pulsante, Impostazioni con "Rivedi tutorial". Nessun testo tagliato o sovrapposto nelle misure.
+
+**Da provare a mano sul telefono**
+- Primo avvio (e dopo l'aggiornamento su un telefono con progressi): introduzione sopra la Home, "Salta" e Indietro la chiudono; non ricompare al riavvio.
+- Primo ingresso in ogni gioco: le regole compaiono dopo la dissolvenza della scelta modalità; scorrimento col dito tra le pagine; animazioni brevi in ciclo.
+- Consenso privacy (UMP) al primo avvio insieme all'introduzione.
+
+**Problemi aperti**
+- `x-Comuni/x-Core/Catalogo-Core.md` non aggiornato (vietato dall'update): andrebbe aggiunta la riga "Tutorial a pagine (RM, ErNa-019)".
