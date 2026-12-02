@@ -1410,11 +1410,11 @@
             "index": 0,
             "tier": "c14-1",
             "seed": 2611118,
-            "width": 6,
-            "height": 8,
-            "minMoves": 14,
-            "path": 14,
-            "cells": "C3 C3 C1 I3 C3 C0/I0# C0# S3 C1 I0 C0/C2 E3 C2 I3# I3 I2#/I1 I0 I3 I2 I0 I1/C0 E1@1 C3 C3 I0 C0/C1 C1# C2 I2 C3 I1/C3 I0# C2 S1@1 C0 C0/C0 C0# I3 I2 C3# C0"
+            "width": 7,
+            "height": 9,
+            "minMoves": 36,
+            "path": 22,
+            "cells": "C3 I1# C3 I0 S3@1 I1 C3/I0 I3 C2 C0 I3 E2 I3/C3 E2@1 C2 C0 C3 I3 C3#/C2 C0# C1 S1 C1 I0 I2/I3 C3 I0# C0 C3 C1 C3#/C3 C1 I2 C1 I2 X0 I2#/S0@2 T1 E3@2 I3 C0# I3# C1/I0# I0 C2 I1 I0 E3@2 C3#/C2 C1 C0 C1 I3 C0 I2"
         },
         {
             "number": 119,
@@ -1422,11 +1422,11 @@
             "index": 1,
             "tier": "c14-2",
             "seed": 2611119,
-            "width": 6,
-            "height": 8,
-            "minMoves": 15,
-            "path": 17,
-            "cells": "I0 C2 C1# I3 I2 S3/C1 I2 C3 C0 I2 I2/I1# E1 I1# C0 I3 I0/I0 C1 C0 C3 I2 I1#/C1# C0 I0 C0 C3 I1/I3 E1@1 C2# C1 S3@1 C3/I1# C0 I2 C3 I0 C3/C3 C0 C0 I2 I0 C2"
+            "width": 7,
+            "height": 9,
+            "minMoves": 37,
+            "path": 32,
+            "cells": "C3 C0 C1 I1# I1# C0 T0/I3 I3 I3 S1 C0 C0# E3/S0@2 I3 I3 C3 C1 E2 C3/C3 T3 C3 T2 I0 C1 C3/I3 E0@2 I3# I1 C1 X0 C0/I0# E2@2 C2 I2 C0 C3# C0/I3 I3 I0 C0# C2 C1 E3@1/C2 C2 I3 I0 C1 C2 C2/C2 C0# S1@1 I1# C0 C0 C1#"
         },
         {
             "number": 120,
@@ -1434,11 +1434,11 @@
             "index": 2,
             "tier": "c14-3",
             "seed": 2611120,
-            "width": 6,
-            "height": 8,
-            "minMoves": 15,
-            "path": 17,
-            "cells": "S1@2 C2# I1 I0# I1 I3/S2@1 C2 I2 C2# I2 C2/I0 I3 C0 C0 I3 C0/I3 C0 C1 E3@2 C2 C2/I0# I2 C0 E2 C1 C3/E0@1 I2 C3 C0# C1 C3/I3 C3 C2 I1 I0# I3#/S1 I2 I3 I1# C1 C3"
+            "width": 7,
+            "height": 9,
+            "minMoves": 39,
+            "path": 28,
+            "cells": "C3 I0 I1# C0 I1 C0 I1/C1 I1# S3 E0 C3 I1# C0/C2 I0 C3 C1 E2@1 C0 I0/C0 E3@1 C0# I0 T1 C3 I0/I0 I2# C1# I0 S3@1 I3 I0/I0 S2@2 C1 I0 C0 I3 I2/C0 C0 C3 I2 C1 C3 I3/I3 C0# C1# C3 C0 I1 C1/C0# I0 E3@2 T3 C2 C0 C3"
         },
         {
             "number": 121,
@@ -1448,9 +1448,9 @@
             "seed": 2611121,
             "width": 7,
             "height": 9,
-            "minMoves": 17,
-            "path": 18,
-            "cells": "C1# I3 C2# C1 I0 C3 C2/C1 C0 S0 C1# I0 C1 S2@1/C2 I2 C0 C3 I1# I1 C2/C3 C2 C2 C2 I3 C1 C3/I0 C1 I2 C3 C0 I0# C2#/E0 C1 C1 I0 I0 C1 E3@1/C0 I3 I1 I2 I3 I0 I3/I1 I0 C3# C2 I1 C3 C3/I1 I1 I0 I0 C3 I0 C1#"
+            "minMoves": 39,
+            "path": 29,
+            "cells": "C0 C1 C2 C3 I2 I0# C0#/I3 S0 C1 I2 E1@2 C3 T2/I0# C1# C3 E2 C0 C0# C3/C1 C1 C1 C3# S1@2 C0 I3/C3 E3@1 I0# C3 C2 I3 I3/I0 X0 I3 I0 I2 C3 C0/I3 I1 C2 I0 S3@1 C2 I0/T0 I0 C3# I2 I3 C3 C0/C3 I0 E3@1 C3# C2 C3 I1"
         },
         {
             "number": 122,
@@ -1460,9 +1460,9 @@
             "seed": 2611122,
             "width": 7,
             "height": 9,
-            "minMoves": 17,
-            "path": 18,
-            "cells": "I0 C1 C1 C1 C0 I1# C1/C2 C1 I1 C3# I0 I1 I0#/C0# I1 C2 I3 C2 S3 E0/C1 I3 C1 C3 C0 I2 I0/C1 I0# C2 C2 I2 C3 E3@2/X0 I2 I3# I3 C2 C0 C0/C2 C1 C3 I1# I0 S1@2 C2/I0 C0 E3@1 I1 C2 C1 C0/C1 I0 I1# I3 S3@1 C3# I1"
+            "minMoves": 41,
+            "path": 27,
+            "cells": "C1 I1 I0 C3# I0 C3 C1/C0 C2 C0 I3# S1@1 C0 I3/I0 I1# C0 C3 T1 C1# C2/C0 I0 I0# I2 E1@1 C0 I3/E2@2 S2@2 E1 I0 I0 C3 C1/I3 I3 C2 C3 C3 C1 C3#/I3 T1 C0 E0@2 I0# I3 I3/C0# C1 C3 C3 C2 I2 C1/S1 I0 I1# T3# E3 X0 C0"
         },
         {
             "number": 123,
@@ -1472,9 +1472,9 @@
             "seed": 2611123,
             "width": 7,
             "height": 9,
-            "minMoves": 19,
-            "path": 22,
-            "cells": "I0 I2# C1# S3@2 I1# C3 I1#/C0 I3 I0 C2 I0 E3@2 C3#/E2@1 C3 C0# C3 C2 I3 C1/C0 I3 C2# C1 C1 I0 I3/I2 T0 C0 C2 S0@1 C3 S3/I2# I3 I2 E1 C3 C1 C1/I3 I1 I0 I3 C0 C2# I1/I0 C0 C2 C1 I0 C0# C0/I1# C1 T0 C1 C1 I0 I2"
+            "minMoves": 42,
+            "path": 29,
+            "cells": "C0 I0 C2 E3@2 C0 E3 I2#/I1 C2 C3 C1# C1 I3 C3#/S2@2 I3 I2 C1 C3 I2# C1/C1 C1 I3 C3 C3 T0 C2/X0 I1# C3 C2 C0 C1 I3/E2@1 I2 C3# C3 S0 I0# I3/I3 I0 C1 I1 I3 S2@1 I3/C2 C1 E2@1 I3# I3 I3 I0#/I3 C0 T0 I0 I0 C0 E0"
         },
         {
             "number": 124,
@@ -1484,9 +1484,9 @@
             "seed": 2611124,
             "width": 7,
             "height": 9,
-            "minMoves": 20,
-            "path": 24,
-            "cells": "S2 C2 C2 I1 I1 C3 I1/I2 I1 C1 I1# S3@2 C0 E3@2/C0# I0 I3 C0 C0 C0 C2/C1 C1 I1 B0 I2 C3 C0#/I2 C0 C2 I0 S1@1 C0 I0/I1 C3 E0@1 I0# I2 I0 C3/C0 C0# I2 I0# I0 I0 I3/C0 I1 C2 I1 I2# C2# C2/C3 I0 I2 E0 C1 I0# I3#"
+            "minMoves": 43,
+            "path": 25,
+            "cells": "I3# S1@1 T2 C2# I3 I1 C3#/C2 C3 C1 C1 E3@1 C0 C0/E1@1 C0 C3 I1# C3 I2 I3/I2# I3 E1 C3 I2 C3# I2/I2# C1 C2 C1 C3 T3 C0/I0 I2 C2 I0 C1 I0 S0/C1# C0 C3 C2# E2@2 E0 I3#/E1@2 C0 I0# T2 C2 X0 I0/C1 C1 C3# C3 S3@2 I1 C1"
         },
         {
             "number": 125,
@@ -1496,9 +1496,9 @@
             "seed": 2611125,
             "width": 7,
             "height": 9,
-            "minMoves": 24,
-            "path": 26,
-            "cells": "I0 C0# C2 I0 E3@2 S2@1 I1/S2 C0# C0# C1 S2@2 I1 I0/I1 I2 C2# C0# C3# I0# C1/C2 C0 S1@3 I0 C3 I0# E2@1/E1@3 B0 I0 I0 C2 I2 I2/C3 C1 I2# I1 I0# C2 C3/I2 C0 C1 C2 I2 I3 I3#/C0 E3 C3 I2# I2 X0 C3/C0 C2 C3 I1 I3 I2 C1"
+            "minMoves": 43,
+            "path": 29,
+            "cells": "C0 C0 I0 I0 C1 C2 C3/C3 T0 E3@1 I0# C2 C1 I3/C2 S3@1 C0 C0 E1@1 I1# C2/C1 S1 I1 I0 T2 C0 C2#/I1 X0 I3 C1 I0# I0# C0#/I0 C1 E2@2 C0 E0 I0# C0/C2 C0# I3 C0# I1 E0 C3/I2 T3 C1 C0 C2 C1 C2#/C2 I0 C0 C1 C2 C0# S3@2"
         },
         {
             "number": 126,
@@ -1508,9 +1508,9 @@
             "seed": 2611126,
             "width": 7,
             "height": 9,
-            "minMoves": 24,
-            "path": 26,
-            "cells": "I1 I1 E1@1 I1# I2 C3 C0/C3 I2 I1 T3 C3 S0@1 S2/I1 C2 I3# C1# C3 I0 C1/I2 C0 I1# C1 B0 E3@3 I3#/C2 C2 I1# C1 I0 E2 C0/I3 C0# C2 S2@3 C0 C1 C0/I3 I3 C0# C0 S1@2 I3 C2/C2 C1 T3 I1 C1 C1 I3/I2# I1 C3 E1@2 C0 C0# C3#"
+            "minMoves": 44,
+            "path": 29,
+            "cells": "C0 C0 E1@2 C3 S1@2 C0 I0/I3 C2 I1# T0 I0 C1 T3#/C3 E3@2 I1# C0# C2 C0 C0/C3 I0 C1 T1 C3 I1 I3#/C0 X0 I3 E0@1 C0 C0 C1/C2 E2 C1 C3 I2# E0@1 C3/C2 C2 C2 C3 S3@1 I2 I3/I0# C2# I2# S2 C0 I3 C2#/C1 I0 I0 T0 I0 I1# E3"
         },
         {
             "number": 127,
@@ -1518,11 +1518,11 @@
             "index": 0,
             "tier": "c15-1",
             "seed": 2611127,
-            "width": 6,
-            "height": 8,
-            "minMoves": 15,
-            "path": 17,
-            "cells": "C3 I1 C1 C0 I1 E3/I3 C2 C2 B0 C2 C2/C1 S3@2 C3 I0 C0 E3@2/C2 C3 C2 B0 C2 I1/I3 I1 I3 S0 C3 S3@1/C3 I2 E0@1 C1 C1 C2/C1 I1 I1 I3 I2 I2/C0 C0 I1 I3 C2 I1"
+            "width": 7,
+            "height": 10,
+            "minMoves": 46,
+            "path": 27,
+            "cells": "E2@2 X0 T2 S2@2 I1 C1 C2/I3 I1 I2 I3 C2 I0 E3@2/C2 C0 C3 T2 C2 C2 I3/I1 C2 I0 C1 C1 C0 I1/C0 I1 S2 C2 E2 C2 I0/C1 E1@1 B0 C0 I3 C2 I2/I2 I3 C2 B0 C2 C0# I2/E2@1 I1 C3 C1 C3 C2 I3/C2 C0 T2 C3 S2@1 I3 I3/I2 C2 C0 C2 C1 I2 C1"
         },
         {
             "number": 128,
@@ -1530,11 +1530,11 @@
             "index": 1,
             "tier": "c15-2",
             "seed": 2611128,
-            "width": 6,
-            "height": 8,
-            "minMoves": 16,
-            "path": 18,
-            "cells": "I3 C0 C2 C0 E2@1 I1/E2 S2@1 I0 E2@2 C3 C1/I0 C3 I0 B0 I0 C3/C0 I3 C3 I1 C1 C2/I3 C0 B0 C0 C3 C2/C1 I2 S0 I0 I0 I3/C2 C2 C1 C0 C3 C1/C2 C3 S0@2 C0 C2 C1"
+            "width": 7,
+            "height": 10,
+            "minMoves": 47,
+            "path": 35,
+            "cells": "I0 E2@1 C2 I0 S3 T0 C1/C0 I3 C0# C0 C3 I0 C1/I1 I3 I3 I0# I3 C1 C0/C3 C1 C2 I3 E1@2 C2 I3/I1 I2 I3 E0 I3 C0 C0/C3 C2 C2 C3 C2 B0 E3@2/I3 S1@2 I0 B0 T0 C1 C2/C3 I0 C1 I3 C3 I0 C2/C0 C0 S0@1 I3 I3 I3 C0/E1@1 T2 I0 C1 C0 I1 I2"
         },
         {
             "number": 129,
@@ -1543,10 +1543,10 @@
             "tier": "c15-3",
             "seed": 2611129,
             "width": 7,
-            "height": 9,
-            "minMoves": 16,
-            "path": 20,
-            "cells": "C2 C2 C1 C0 C1 C2 C2/I3 C1 I0 C1 I2 C2 I2/C1 I2 C1 I2 I1 E1 C3/I1 I3 C3 B0 C1 I2 I2/C2 I2 E0@2 S0 C3 C0 I3/C1 C3 C1 I0 C3 C3 I2/C3 C2 I2 C3 B0 C2 C0/C2 I1 I3 I1 S0@2 S0@1 I1/I3 I0 E1@1 C3# C1 C0 C1"
+            "height": 10,
+            "minMoves": 47,
+            "path": 34,
+            "cells": "X0 C0 C0 C3 I1 I0 I1/S2@2 C3 I3 C1 E3@2 I2 C3/I3 C1 I3 I3 E2@2 C3 S2/I3 C1 C0 C0 B0 I0 C1/T2 C0 C2 B0 C1 C2 C0/I0 I0 I3 C3 I1 I1 C1/I3 I3 I3 C2 I1 E1 C1/C3 I0 C1 I3 I2 I1 C2#/E2@1 C0 C3 C2 I2 I0 I3/C3 C0 S0@1 C1 I3 C1 I3"
         },
         {
             "number": 130,
@@ -1555,10 +1555,10 @@
             "tier": "c15-4",
             "seed": 2611130,
             "width": 7,
-            "height": 9,
-            "minMoves": 20,
-            "path": 25,
-            "cells": "C1 I3 E3@2 C3 I2 C0 C1/C2 I2 C1 I3 C1 I1 S2@1/S1@2 I1 C1 C1 C1 I3 C3/C1 I0# C1 I3 C0 I3 I2/C1 I3 I2 I0 I0 I0 C1/I3 C3 B0 C0 E2 T0 C1/S1 C0 C0 B0 B0 E3@1 I1#/I2 I3 I3 I2 I1 C0 C0/I2 I3 I3 C1 C3 I2 C2"
+            "height": 10,
+            "minMoves": 49,
+            "path": 29,
+            "cells": "I2 I3 C0 C2 C3 I0 S3/I1 I1 C3 C1 T2 I0 C1/T0 E2 E2@1 C3 C0 I3 E0/I3 C0 B0 C1 I1 C2 I2/I2 C2 C0 C2 I0 E3@1 I2/C1 T2 C0 I3 E1@2 I0 C3/C2 C3 B0 C1 C0 C3 C1/C1 S1@1 C0 I3 I1 C2 C3/C2 I2 C2 I0 I0 I2 I3/C1 I1 C1 C3 C1 S1@2 C3#"
         },
         {
             "number": 131,
@@ -1567,10 +1567,10 @@
             "tier": "c15-5",
             "seed": 2611131,
             "width": 7,
-            "height": 9,
-            "minMoves": 21,
-            "path": 22,
-            "cells": "C1 I0 I3 C0 I3 I3 I3/I2 I0 C0 S3@1 I3 C2 I1/I2 C3 C0 S2@2 I3 C2 I2/C2 C3 E2@2 I3 S2 C2 I0/I2 C1 I1 I2 I0 I2 I1/C0 E3@1 C2 C1 I1 E2@3 I3/C1 C0 C0 I3 B0 C2 I0/C2 I1 C2 I3 B0 I0 S3@3/C0 X0 C0 I0 E0 C1 C1"
+            "height": 10,
+            "minMoves": 49,
+            "path": 32,
+            "cells": "I0 C1 I0 C3 C2 C0 C3/C2 C2 E1@3 B0 C1 I3 I2/S0@1 T2 C2 C1 I3 I3 E2@3/I1 E1@1 C3 E1@2 C0 C2 T1/C3 I3 C1 I0 C3 S1@3 C0/C0 I0 C0 C3 E2 C2 C0/C1 S3@2 C1 I1 I0 C3 C2/I1 I3 X0 I0 I3 C3 C0/C1 C2 S2 C3 B0 E3 C2/C0 I1 C2 T0 C1 C1 I2"
         },
         {
             "number": 132,
@@ -1579,10 +1579,10 @@
             "tier": "c15-6",
             "seed": 2611132,
             "width": 7,
-            "height": 9,
-            "minMoves": 21,
-            "path": 24,
-            "cells": "I1 C1 I2 I1 C3 I3 I3/C1 C3 C0 I3 I1 C3 C3/C0 E1@1 C2 S1@1 C3 I0 I0/T0 S2@3 C3 C1 C2 I2 I1/C2 C3 E1 B0 B0 C1 I1/I1 S1@2 I3 C3 E0@2 S0 C3/C1 I1 C0 I0 I2 I0 I0#/C0 I1 I0 C2 C0 C0 I1/C3 E1@3 C1 I2 C3 C2# T3"
+            "height": 10,
+            "minMoves": 50,
+            "path": 30,
+            "cells": "C2 S3@3 C2 S3@2 T3 X0 C1/C1 C3 C1 C0 C0 C1 I0/C1 C3 E3@3 C3 C2 C3 E3@2/I3 E1 C0 C2 S3@1 C3 I0/I2 C1 C2 B0 I0 C2 I3/I0# C2 I0 C1 C2 C0 C3/S1 B0 I0 T0 C2 I2 I3/I2 E0@1 C2 C2 C1 C2 C0/I0 C1 C0 C2 I3 I3 I2/I1 I2 I3 C1 E0 I0# I2"
         },
         {
             "number": 133,
@@ -1591,10 +1591,10 @@
             "tier": "c15-7",
             "seed": 2611133,
             "width": 7,
-            "height": 9,
-            "minMoves": 24,
-            "path": 31,
-            "cells": "S1 I2 C2 X0 I2# C1 E2@3/C2 I3 I2 I3 C1 S3@1 I0/I1 I2 C3 I1 B0 C2 I1/I0 C3 I1 C3 B0 C3 I1/S2@2 T3 E1 C3 I0 I3 I3/C1 C0 E2@1 S1@3 B0 I1 C2/C3 I3 I2 C0 C3 C3 T0/C2 C3 C0 C0 C3 I0# C0/C1 E3@2 C1# I0 I2 I0 C3"
+            "height": 10,
+            "minMoves": 52,
+            "path": 37,
+            "cells": "C3 C1 I0 E1@1 I0 C1 C0/C2 I1 I3 I1 I0 C3 C1/E1@3 I0 I0 C0 C1 C1 I3/C2 X0 C0 I3 C0 E2 I3/E2@2 C3 I2 I3 C0 C3 I3/C3 C0 C3 B0 C3 C3 T3/S1 B0 C0 C2 S3@3 I3 E0@1/X0 I3 S1@2 C0 C1 C1 C0/C2 C3 C3 I3 C1 C3 C2/I1 C1 C3 C0 I1 C2 S3@1"
         },
         {
             "number": 134,
@@ -1603,10 +1603,10 @@
             "tier": "c15-8",
             "seed": 2611134,
             "width": 7,
-            "height": 9,
-            "minMoves": 25,
-            "path": 29,
-            "cells": "C2 C2 I1 I3 I1# E2@1 I3/C2 I1# X0 I2 I0 C3 C3/C2 I3 I2 C0 C2 S2@1 I2/I2 I0 I2 E0@2 I0 C2 C0/I1 C0 I1 I2 B0 C2 C1/C0 C2 C0 I1 B0 C3 C0/E0@3 C1 C2 C0 S0@2 C3 C3/C3 B0 I0 I1 I2 C0 C0/S0 C3 S3@3 I0 I1 C2 E3"
+            "height": 10,
+            "minMoves": 53,
+            "path": 38,
+            "cells": "I3 I2 I0 C1 S2@2 C1 C0/I0 C0 E2@3 C3 C2 C0 I0/C0 C3 C1 I2 C2 C3 C1/C3 C3 I2 I1 I2 E0@2 I2/C3 I0 C0 E2 I0 T0 C3/C0 C2 I3 I3 C0 C0# I3/C2 I0 B0 C3 S1@3 C3 I3/S0 E1@3 T1 C1 E1@1 B0 C1/C3 I0 C0 C1 I0 C2 I3/C2 S3@1 C2 I0 I1 I0 C1"
         },
         {
             "number": 135,
@@ -1615,10 +1615,10 @@
             "tier": "c15-9",
             "seed": 2611135,
             "width": 7,
-            "height": 9,
-            "minMoves": 28,
-            "path": 30,
-            "cells": "C3 C3 X0 C3 C2 C0 I0/I1 E0@3 S1@2 C3 I0 C1 I1/I1 I2 I1 C2 B0 C2 C3/I1 I0 C0 B0 C0 C0 C2/I0 I3 E0@2 C0# E3@1 C1 C3/I2 S2 C2 S3@3 C0 S0@1 C2/C3 B0 C0 I0# C2 C3 I0/C0 C3 I3 T2 C1 I0 T1/C1 I3 E3 C1 C3 C3 I3"
+            "height": 10,
+            "minMoves": 54,
+            "path": 37,
+            "cells": "C2 C0 C2 I0 I0 C2 C3/I3 E0@3 C3 C0 C1 C2 E3@3/C3 I0 I0 T0 S3@3 C3 I1/C3 I0 I0 S3@2 S2@1 C1 I3/C1 I0 E3@2 C3 C1 C3 E2/C3 C0 C1 I3 C2 I0 C1/I3 T3 B0 B0 C0 T2 I3/S1 C1 I0 E0@1 C1 C3 I1/I1 I3 C2 I0 I0 I0 E3/C1 I3 C0 C1 C2 C1 I2"
         },
         {
             "number": 136,
@@ -1626,11 +1626,11 @@
             "index": 0,
             "tier": "c16-1",
             "seed": 2611136,
-            "width": 6,
-            "height": 8,
-            "minMoves": 15,
-            "path": 23,
-            "cells": "C3 E3 X0 I3 E1 C1/I2 I2 C1 C0 C1 C1/I2 C3 I3 C3 C2 C0/I3 C1 T2 C2 I0 I2/I0 I2 C0 E3 C3 C3/C3 T2 S2 C2 I1 C1/E1 X0 C3 I1 C0 C0/I0 C1 I3 E3 I1 C2"
+            "width": 7,
+            "height": 11,
+            "minMoves": 54,
+            "path": 39,
+            "cells": "C3 C0 I1 I2 C2 I3 I0/E2 I3 C0 I0 I2 C1 C3/I3 C3 C1 C2 C0 C0 E3/C2 T3 I0 C3 C2 C3# I2/C2 C0 C2 I0 I2 C3 I0/I3 E2 C3 I1 I2 C1 C3/I3 C0 C0 C3 C2# X0 C0/C2 T3 C0 I3 E0 C1 E2/I2 C3 I0 X0 C1 I0 I3/C2 C3 T2 C1 S0 C2 I3/E1 C0 C2 I0 I1 I0 C1"
         },
         {
             "number": 137,
@@ -1638,11 +1638,11 @@
             "index": 1,
             "tier": "c16-2",
             "seed": 2611137,
-            "width": 6,
-            "height": 8,
-            "minMoves": 17,
-            "path": 21,
-            "cells": "C0 I2 C2 C3 I3 I1/I3 E2 I0 C0 T0 E3/I2 C0 X0 C0 C1 C2/C0 C1 I1 I2 C0 I3/I0 E0 T2 I1 C2 I1/C1 T3 S0 C2 E0 E0/C0 I3 I3 C0 I0 C1/I1 I0 I2 I2 I2 I2"
+            "width": 7,
+            "height": 11,
+            "minMoves": 55,
+            "path": 38,
+            "cells": "C0 I3 C3 C3 I2 C2 C2/C0 C1 C1 I1 E2 I1 C3/I3 X0 I0 C2 C1 C2 C1/E1 C1 I2 I3 C0 T0 E0/I2 C1 C0 C1 C2 I3 I2/E2 C1 C3 C3 C3 T1 C1/C1 I0 C0 I3 C2 S3 I0/C3 C1 C2 X0 I0 T3 C1/I0 C0 C0 C0 C1 C2 E3/E1 I0 C1 I2 I0 C0 X0/I0 C2 C3 I1 C3 I0 I2"
         },
         {
             "number": 138,
@@ -1651,10 +1651,10 @@
             "tier": "c16-3",
             "seed": 2611138,
             "width": 7,
-            "height": 9,
-            "minMoves": 19,
-            "path": 20,
-            "cells": "C2 C1 T2 I0 E1 I0 C1/C2 I2 E2 I0 C2 I0 C1/C0 C1 C3 I2 T1 C0 E2/C3 C2 C1 E2 C2 I1 I1/I0 I3 I2 C0 I0 X0 T1/I3 C3 S1 I3 I1 C3 I3/C1 I3 C3 I1 C3 E1 C3/C1 I1 C0 I1 I1 C0 C0/C1 C0 I1 I2 I2 I0 C3"
+            "height": 11,
+            "minMoves": 56,
+            "path": 40,
+            "cells": "C3 I0 I0 I0 C3 C1 I1/C2 C1 I3 C0 C2 I0 C0/C1 E0 E2 C3 C1 I1 I3/I1 C0 C2 E2 C3 I2 I3/C0 C2 C2 C1 C3 T0 C2/I3 C3 T2 T0 C1 C0# E3/C1 X0 S3 C2 I1# I0 C0/I3 C3 C3 C0 C0 C0 C2/I2 X0 I3 E0 C2 C0 C3/C1 X0 E0 T2 C2 C1 C1/C0 I3 I0 C1 I0 C1 I2"
         },
         {
             "number": 139,
@@ -1663,10 +1663,10 @@
             "tier": "c16-4",
             "seed": 2611139,
             "width": 7,
-            "height": 9,
-            "minMoves": 19,
-            "path": 24,
-            "cells": "I3 E2 C2 I3 C2 E3 C2/I2 I3 C1 C3 I2 C1 C2/I3 C3 C0 C3 I1 I0 I0/I0 I3 T3 C1 I1 I0 E0/I2 C0 I1 C1 X0 C2 C1/C2 C1 E0 C3 X0 E3 T0/I2 I3 C0 I0 I2 C0 C0/C2 I3 C1 S0 C3 I3 E3/C0 I2 I0 I3 C0 C3 I3"
+            "height": 11,
+            "minMoves": 57,
+            "path": 40,
+            "cells": "C3 I1 C2 I2 C1 E2 C2/I2 C1 C3 C0 I0 I0 I2/I3 C2 C1 I3 I0 I3 E2/C3 C0 C0 E0 I3 C1 T1/C2 T0 C1 I0 C2 I0 T3/C2 C1 I3 S2 I3 C3 C1/E0 I0 C3 X0 C2 I3 C1/I2 C1 I2# C1 C0 C1 E3/C1 C0 C2 C0 I3 I0 T1/C2 I2 C2 E2 C1 I0 C2/C1 C3 C3 C1 I0 I0 C1"
         },
         {
             "number": 140,
@@ -1675,10 +1675,10 @@
             "tier": "c16-5",
             "seed": 2611140,
             "width": 7,
-            "height": 9,
-            "minMoves": 21,
-            "path": 26,
-            "cells": "C3 I1 I1 I3 C0 C3 C1/I1 I3 I1 C0 C2 I3 C1/C1 I1 E3 E2 I3 C1 E2/I3 C0 I3 C0 E2 C2 I1/C2 X0 I3 I1 C1 E2 I0/S1 X0 I2 I3 I1 T2 I3/I0 C2 C0 C3 C2 C0 C0/C0# E2 I2 C3 C2 T2 I0/I0 C0 C1 C3 I0 I1 C1"
+            "height": 11,
+            "minMoves": 59,
+            "path": 36,
+            "cells": "I0 C1 T3 C0 E1 I0 C1/C0 C1 E1 I0 C3 C2 C0/E0 C2 I0 I0 T0 T2 S2/I2 C3 I3 C3 C1 T1 C2/C1 C2 I3 I1 I3 C2 E3/I1 C2 E2 C2 X0 C0 C1/I1 C1 C1 T0 C2 C1 I2/C3 C0 I0 C2 E1 C0 C1/C0 I3 C3 C3 C0 C3 I0/I2 C2 C1 I3 C0 C2 C2/C1 I2 C0 C0# E3 I3 C3"
         },
         {
             "number": 141,
@@ -1687,10 +1687,10 @@
             "tier": "c16-6",
             "seed": 2611141,
             "width": 7,
-            "height": 9,
-            "minMoves": 24,
-            "path": 27,
-            "cells": "C2 C3 C3 C2 C1 C3 C0/I0 C1 C1 C2 E1 C1 I0/I0 I1 C2 I2 I1 I2 I2/I0 I3 C1 E3 E2 C0# C2/I0 I0 C1 C0 C2 C2 I2/C3 I1 C3 C0 I0 X0 C2/C1 X0 C1 T3 C3 T1 E2/E2 E1 I0 I1 T0 S0 I1/C3 I2 I0 I3 T1 I3 C1"
+            "height": 11,
+            "minMoves": 59,
+            "path": 41,
+            "cells": "I1 I1 C3 C3 I1 I1 C3/C0 C3 C0 I0 C3 C0 C1/I0 C1 C1 C3 C1 C3 C1/I3 E1 T0 C0 S1 C1 I3/C0 E3 C1 E1 C3 T2 T2#/C0 C3 C1 C1 I3 E0 I3/I0 C2 C1 C2 X0 I0 T1/C0 I2 C2 I3 C0 C3 I3/C0 C2 C0 C1 I0 E0 I3/E2 C3 C3 I0 E1 C3 I3/C3 C0 X0 C2 I2 C0 C2"
         },
         {
             "number": 142,
@@ -1699,10 +1699,10 @@
             "tier": "c16-7",
             "seed": 2611142,
             "width": 7,
-            "height": 9,
-            "minMoves": 26,
-            "path": 28,
-            "cells": "I2 I3 C0 C2 E2 I0 C2/I0 C0 I3 I2 I3 C2 C1/C0 C1 C1 I0 I3 C0 C3/C3 E3 E2 C2 C3 C3 C1/I0 S2 C3 T3 C3 C3 C2/C0 X0 C1 C1 C2 I0# I0/C2 I0# I0 I3 C2 C0 I1/T3 E0 C2 X0 C3 C0 E0/C1 C0 E1 C2 C3 C2 C0"
+            "height": 11,
+            "minMoves": 59,
+            "path": 36,
+            "cells": "C2 C2 E2 I1 C0 C1 I1/C1 S2 T3 I0 C3# C1 E3/C2 T0 C3 C0 I3 I0 I0/I3 C2 T2 E3 E2 C3 I3/T1 C1 I3 I1 C3 C3 C3/C1 C3 C0 C2 C2 C2 C3/C3 C1 C3 I3 I3 C3 C1/C3 E3 I2 I3 I3 I3 C3/I1 I2 I2 C2 X0 E3 I1/C3 I1 E2 C2 C3 X0 I0/C2 I2 C2 C0 I1 C2 I3"
         },
         {
             "number": 143,
@@ -1711,10 +1711,10 @@
             "tier": "c16-8",
             "seed": 2611143,
             "width": 7,
-            "height": 9,
-            "minMoves": 27,
-            "path": 25,
-            "cells": "I1 C0 C3 I1 C3 C1 I3/I3 C1 E0 C2 X0 C0 I1/C1# C2 E1 C0 E0 C0# C2/I3 I3 I1 S1 C1 C3 C0/I0 C3 C3 C1 C0 X0 C2/I3 I2 I3 C2 I2 E0 I1/C1 C0 I2 X0 C3 C3 T1/E1 I3 I2 I1 I1 C2 I2/I3 I0 C0 I0 C1 E1 C1"
+            "height": 11,
+            "minMoves": 60,
+            "path": 38,
+            "cells": "C0 I2 I0 C2 I1 C3 C2/I0 I1 C2 I3 I1 I0 C0/C2 I2 E2 C2 I3 C3 C2/C1 C3 C3 C3 C3 X0 C0/I2 I3 T0 I3 C1 E3 X0/E1 X0 I0 C0 I1 C1 C0/C2 C2 C0 C0 S1 I0 C0/T1 I0 C1 T1 I0 C0 I3/C0 C1 I3 I3 C2 X0 C1/I2 I3 E2 E0 E0 C2 C0/E1 C0 C2 I0 I0 I0 C2"
         },
         {
             "number": 144,
@@ -1723,10 +1723,10 @@
             "tier": "c16-9",
             "seed": 2611144,
             "width": 7,
-            "height": 9,
-            "minMoves": 29,
-            "path": 27,
-            "cells": "C1 C3 C1 X0 I0 I3 C2/C0 I1# I2 E2 I1 I3 C3/C2 I3 C0 C0 C1 T3 I1/I0 I2 C2 I1 C2 C3 I0/C2 I2 C3 I2 C0 X0 S3/I3 E1 X0 I3 C1 C0 C1/C0 E3 I0 I2 I3 C1# T2/I0 C3 C0 E1 C1 E0 I1/E1 C2 I2 C1 C3 I2 C2"
+            "height": 11,
+            "minMoves": 61,
+            "path": 33,
+            "cells": "C1 I0 I2 C1 C2 I0 C3/T0 I3 I0 C0 C2 C1 C3/C2 E3 C3 C2 E1 C1 C0/C2 C3 C3 I0 T3 C1 I2/C3 X0 C1 C2 C3 S2 C0/I3 E0 C3 T0 C3 T2 C0/C1 C2 I3 C3 T1 C1 I3/C2 C1 I3 C1 E3 I1 E0/I3 I0 C1 C1 I1 C2 I0/E0 C0 I2 E0 C2 C2 I1/C1 C2 C3 C3 I0 C1 I3"
         },
         {
             "number": 145,
@@ -1734,11 +1734,11 @@
             "index": 0,
             "tier": "c17-1",
             "seed": 2611145,
-            "width": 6,
-            "height": 8,
-            "minMoves": 18,
-            "path": 17,
-            "cells": "S2 C1 E3 I0 C2 X0/T2 C1 C3 E1@1 I3 C0/I0 C3 I0 C1 C2 C2/I3 I1 I2 C0 T0 E3@1/I0 I3 C0 C2 C1 I0/C0 E3 I2 I3 I2 I2/C1 X0 X0 C3 C2 I0/C0 X0 I2 X0 S0@1 C3"
+            "width": 7,
+            "height": 11,
+            "minMoves": 62,
+            "path": 36,
+            "cells": "X0 C2 C1 I3 I0 C2 C0/C2 C0 C1 C0 C2 C3 C1#/E0@2 X0 C2 C3 I0 C0 C3/I3 C2 C1 T2 E1@2 B0 C0/C1 S2@1 I0 C0 X0 T1 C1/E2@1 I3 C1 I1 C2 C2 C3/I3 I3 C2 S1 I0 C0 S0@2/T2 C1 C1 I1 C3 T1 C1/C2 I0 I0 C0 I3 C3 C0/E1@1 I0 I1 C1 I3 E0 X0/I3 C1 X0 C0 E0 I2 I0"
         },
         {
             "number": 146,
@@ -1746,11 +1746,11 @@
             "index": 1,
             "tier": "c17-2",
             "seed": 2611146,
-            "width": 6,
-            "height": 8,
-            "minMoves": 19,
-            "path": 18,
-            "cells": "I3 I1 T2 S1@1 C1 I2/E1@1 I0 C3 E2@1 I3 C0/X0 C2 C0 T2 C0 C0/I2 X0 C3 C2 I3 I0/I3 I1 C2 C1 I0 E3/T2 E2 C0 B0 I3 E3/C1 C0 X0 C1 S2 I1/I2 C2 C1 I2 C2 I2"
+            "width": 7,
+            "height": 11,
+            "minMoves": 64,
+            "path": 40,
+            "cells": "C0 T2 I0 I0 I0 E3@2 I1/S0@2 C3 C0 E2 X0 I1 I1/C1# I0 C1 C3 C0 C0 I3/C1 E3@2 I2# C0 C1 X0 C1/C2 T0 S2 I3 C0 C3 C3/I2 I3 C2 T0 C1 C3 S2@1/C0 I0 I0 I0 C3 I1 I3/I3 C3 E3 I0 C2 C0 I3/C1 C0 X0 C3 I0 T2 C0/I1 T1 I0 T0 I3 C2 C0/C0 C3 C1 E1@1 C0 E1@1 C1"
         },
         {
             "number": 147,
@@ -1759,10 +1759,10 @@
             "tier": "c17-3",
             "seed": 2611147,
             "width": 7,
-            "height": 9,
-            "minMoves": 20,
-            "path": 18,
-            "cells": "I3 I2 C3 I3 C1 C1 I2/C1 E2@1 I0 I3 X0 I2 C2/C3 B0 C1 C1 T1 C0 C1/I1 C2 T2 S2@1 S1 T2 E0/C1 E3@1 C0 T2# C2 C2 C0/I1 C1 E1@1 C1 C3 I3 C0/C3 C3 T0 I1 C0 C1 E0/C2 I3 C2 I0 I1 I2 I0/I0 X0 I3 I1 I0 X0 I2"
+            "height": 11,
+            "minMoves": 65,
+            "path": 46,
+            "cells": "E2@1 C1 I0 I0 C3 C3 C0/I3 I3 T0 T0 C2 I0 C2/C2 C1 T3 C0 C0 I0 I3/I3 I0 E1@2 I0 C1 S1@1 T3/I0# C2 I0 E3@1 I3 C3 C1/E2 C3 I0 I0 B0 T1 E3@1/C3 I0 I0 C3 I3 C0 I1/I0 C1 C3 C1 I3 I2 I3/E1 C2 I3 S2@2 I3 C3 C0/T0 T1 C3 C1 T3 C0 I3/S1 C2 T1 X0 I1 E1@2 C1"
         },
         {
             "number": 148,
@@ -1771,10 +1771,10 @@
             "tier": "c17-4",
             "seed": 2611148,
             "width": 7,
-            "height": 9,
-            "minMoves": 21,
-            "path": 25,
-            "cells": "I2 X0 I3 C3 E2@1 C3 C2/S2 I3 C2 X0 I0 C2 I0/I2 I0 I3 C0 C0 I0 C0/C3 C2 C0 C1 I0 C2 I1/C1 T2 C2 T1 C2 X0 C0/T3 B0 C2 I1 E0@1 C3 T0/I0 E0 E0 C3 C3 I0 I0/I2 C2 E3 I2 C2 S3@1 I2/C0 C3 C3 I3 C3 I2 X0"
+            "height": 11,
+            "minMoves": 66,
+            "path": 43,
+            "cells": "C1 C1 C1 S3@1 C1 I0 C2#/C0 C1 C1 I0 T3 C2 I0/I1 C0 I0 T3 E0@1 S2 I3/C0 I0 C2 I0 I1 B0 C2/I2 I1 I0 T3 X0 T1 C0/C0 I0 E0@1 I0 C2 C0 I3/T2 C3 E1@2 C3 I3 E1 C2/E2@2 T3 C3 C0 C2 C0 T1/I3 C0 T1 C0 I2 C1 C0/I3 C2 C0 C3 I1 S3@2 I3/C2 I0 C1 I2 X0 E1 C0"
         },
         {
             "number": 149,
@@ -1783,10 +1783,10 @@
             "tier": "c17-5",
             "seed": 2611149,
             "width": 7,
-            "height": 9,
-            "minMoves": 25,
-            "path": 26,
-            "cells": "I3 X0 I3 I2 C3 I2 I0/T1 I1 I1 C3 C3 E2@1 I0/C0 C3 C2 I0 C2 T0# S3@1/I1 I2 I1 C2 I2 I3 E2/C1 I2 X0 C1 I3 B0 C0/T3 I1 C3 T1 C0 I0 E2@1/C2 E3 S0 T0 C3 I2 I3/I0# X0 C0 C2 I1 I3 I2/C0 I3 C1 E1 C1 C3 C1"
+            "height": 11,
+            "minMoves": 66,
+            "path": 43,
+            "cells": "C2 I0 I0 C3 E2@2 X0 C1/I3 T1 I1 I3 C2 C1 C1#/I3 T0 E2@2 C3 C1 C0 C3/C1 I0 C1 S1@2 T1 C2 C0/C1 I1 I1 C0 C3 C2 C3/C2 C0 X0 E0 C3 T2 I1/C1 I3 C3 I1# C0 T3 I1/T2 C0# T3 C3 I3 C3 E3@1/I3 E1 C1 I3 S0 T2 C3/C3 I0 C1 C1 C2 B0 C3/I2 C0 X0 E1@1 C1 C1 S3@1"
         },
         {
             "number": 150,
@@ -1795,10 +1795,10 @@
             "tier": "c17-6",
             "seed": 2611150,
             "width": 7,
-            "height": 9,
-            "minMoves": 27,
-            "path": 21,
-            "cells": "E2 X0 X0 I1# C3 I0 I0/I1 E2 X0 I2# I0 I2 I3/I1 I3 E2 C0 C3 C1 X0/I2 I2 T1 I2 I3 S3 T0/C3 T3 C1 C3 C3 C1 I3/E1@1 I3 C3 C2 I2 I1 I1/C0 C0 C1 E2@1 I1 C1 C0/I2 C2 T3 T0 S3@1 C2 C2/I2 C3 C2 I2 I0 E3@1 I1"
+            "height": 11,
+            "minMoves": 67,
+            "path": 39,
+            "cells": "I1 X0 I1 C0 C3 C3 I2/C3 C3 I3 C2 I0 E3 I2/I3 I0 X0 I3 C2 I1 C1/E0 C2 T0 C0 I3 C0 E0@1/C2 E3@2 S0 I1 C1 C1 X0/I3 T3 C3 C3 I0 T3 C3/C3 C0 E2@2 E0@1 S2@1 I3 T0/C0 C3 B0 C0 C1 C0 C3/C1# C3 C0 C2 C0 C0 I1#/I2 C0# C1 C3 C1 T3 I3/I3 S1@2 T2 C0 I3 C0 C3"
         },
         {
             "number": 151,
@@ -1807,10 +1807,10 @@
             "tier": "c17-7",
             "seed": 2611151,
             "width": 7,
-            "height": 9,
-            "minMoves": 28,
-            "path": 22,
-            "cells": "C0 E3 I2 X0 T2 E1@2 C1/C2 C2 I2 E2 C1 I3 T0/S1 T0 C3 I1 E0@2 S1@2 C3/I0 X0 C2 C0 I0 I2# X0/I3 C2 C1 C0 E1@1 I0 C0/C1 I0 I2 X0 C0 I0 I0/I1 I1 C3 T3 C1 E3@1 I3/C3 C1 C0 X0 C2 I2 T1/C0 C3 I2 C1 C1 S1@1 C1"
+            "height": 11,
+            "minMoves": 67,
+            "path": 36,
+            "cells": "C1 E1@1 I0 I0 T1# C0 I2/I3 C3 T2 C3 C0 C1 C1/C2 T0 C0 C1 C0 C1 I3/S0 C1 B0 C0 S0@1 E2@1 I3/X0 C3 E0 I3 C3 C2 C1/I0 C2 C2 C0 E2@2 I0 T3/C3 C0 I3 C2 C0 C2 C2/I2 T2 E0 C1 C3 S1@2 C0/C0 I3 T2 I0 C1 C0 I3/I1 I2 E1@2 I0 I0 T2 C2/I3 I3 T1 I2 I1 X0 C3"
         },
         {
             "number": 152,
@@ -1819,10 +1819,10 @@
             "tier": "c17-8",
             "seed": 2611152,
             "width": 7,
-            "height": 9,
-            "minMoves": 30,
-            "path": 23,
-            "cells": "I3 X0 I0 I0 I2 C0 C2/C1 S1@2 C2 C3 S3@1 C3 I2/C3 T1# C2 I1 I2 I2 I2/I0 I0 E1@1 T2# T3 C0 C1/E0@2 C3 C3 C1 C3 C0 I0#/C0 C2 C1 C3 E0@1 I1 I2/C3 C0 X0 I0 T2 C3 E3/X0 E1@2 I2 C3 T1 T1 C1/I1 I1 I2 E1 I3 C2 S0"
+            "height": 11,
+            "minMoves": 68,
+            "path": 40,
+            "cells": "C3 C2 C2 E3@2 C3 C3 C0/S1@2 T1 B0 C1 C3 I3 C1/C1 C1 C1 C2 I0 C0 I3/I2 X0 X0 X0 X0 C1 C1/E2@1 E1 C1 C3 C3 X0 I3/C1 C1 C1 C0 I3 E1@2 C1/C0 C0 C3 C0 C2 T3 C2#/T3 C0 E0@1 I3 X0 I3 I3/I3 C2 I0 C0 I0 E0 S0/I0 S2@1 I3 C1 I3 I2 C2/C2 C0 C2 I0 I0# I1 I1"
         },
         {
             "number": 153,
@@ -1831,10 +1831,10 @@
             "tier": "c17-9",
             "seed": 2611153,
             "width": 7,
-            "height": 9,
-            "minMoves": 31,
-            "path": 31,
-            "cells": "I3# C0 I3# X0 I1 C3 C1/T3 I0 C2 I3 I2 X0 E2@2/I0 X0 E1@1 C3 S2@2 C0 C1/E2 T2 C0 I3 C1 T3 E3@2/I2 E2@1 I0 I1 I0 T0 I3/I3 C2 I3 B0 C1 C3 C3/I2 C3 I2 T1 C1 I2 I0/I2 S0@1 C1 S3 C1 C1 E0/C0 I0 T3 I3 C2 C0 I1"
+            "height": 11,
+            "minMoves": 69,
+            "path": 39,
+            "cells": "X0 C3 I1 C2 C1 C2 C3/E2 T2 C2 C0 T2 I2 X0/C2 C1 I0 I3 C2 I0 E3/C1# C1 B0 X0 C0 C3 E3@2/C2 E1 C1 C1 C2 C3 C3/C1 C2 S2@1 T3# S0 C3 T0/I2 C3 C2 I3 C2 C0 I3/C3 C3 C3 E2@1 C1 E3@2 S0@2/I1 X0 T3 C2 E1@1 I0 C0/C2 I2 I3 C2 I0 I0 C1/I1 X0 C2 C0 X0 C0 I3"
         },
         {
             "number": 154,
@@ -1843,10 +1843,10 @@
             "tier": "c18-1",
             "seed": 2611154,
             "width": 7,
-            "height": 9,
-            "minMoves": 24,
-            "path": 22,
-            "cells": "C1 C0 C1 I0 E3@3 C3 C3/S0@3 C3 T2 E3@3 C0 T1 I0/I3 I2 I1 E1@1 C2 S0@1 E0@1/C3 C0 C2 C1 C3 T3 C1/C3 I3 I1 S2 I1 S0@2 I0/I0 I3 C1 I2 I0 I2 E0@2/C2 C1 E1 T2 E0@2 C3 I0/C3 C2 C3 C0 I3 C2 C0/C0 X0 E0 C0 C2 I2 C3"
+            "height": 12,
+            "minMoves": 70,
+            "path": 44,
+            "cells": "S2@3 C1 C3 I0 C1 I2 S2@1/I3 C3 C1 T0 C2 E3@3 I3/T1 C1 C0 C0 C1# I3 I3/I3 C0 C0 I3 I1# E1@1 T3/I0 S0 I2 C1 C1 C2 C3#/I3 C2 I0 C2 T1 B0 E3/E0@3 I3 C1 E1@1 B0 C2 I1/I1 I2 I2 X0 I0 E2 I1/I3 I3 C2 S3@2 C1 C2 C0/E2@2 C0 T3 T0 C3 C2# I2/C1 C1 I3 C0 C2 C2 E3@2/C3 I3 C2 C0 I0 I1 C3"
         },
         {
             "number": 155,
@@ -1855,10 +1855,10 @@
             "tier": "c18-2",
             "seed": 2611155,
             "width": 7,
-            "height": 9,
-            "minMoves": 26,
-            "path": 25,
-            "cells": "C2 E2@3 S2@3 I1 C1 C1 I1/I2 T3 C2 S1@2 T0 I1 I1/I0 I1 C0 I1 C3 E0@2 C2/C2 C1 B0 E3@3 E2@1 C3 I2/I1 I2 E0@2 C3 C2 T1 S3@1/X0 I2 C0 I1 C1 C2 E2/C3 C2 I0 I0 E0@1 S2 I1/C2 E1 C3 I2 I1 I3 I3/I0# I0 C0# I0 I2 T1 C1"
+            "height": 12,
+            "minMoves": 71,
+            "path": 45,
+            "cells": "I1 C1 I0 C1 I2 I2 C3/I3# I3 I0# I3 I0 X0 C0/C0 I3 E1 T0 C0 S2@2 I1/X0 E0 C3 C2 C2 C2 C2/C3 C3 C2 C0 B0 C0 C1/S1 C0 C0 C1 C2 T2 E3@2/C2 C1 C2 C0 S1@1 C3 I2/I3 I3 E1@2 C1 I2 C1 C3/E0@3 I0 I3 C0 C1 I2 I0/E1@3 T3 I0 I1 C2 C1 T0/C2 C1 E1@1 C3 I3 I3 E0@1/C3 I0 S3@3 C3 I0 C0 C0"
         },
         {
             "number": 156,
@@ -1867,10 +1867,10 @@
             "tier": "c18-3",
             "seed": 2611156,
             "width": 7,
-            "height": 9,
-            "minMoves": 27,
-            "path": 32,
-            "cells": "X0 C1 I2 C2 I0 C3 E3@3/C0 I0 C0 T0 E3@2 C0 C2/I1 I3 C1 I1 S1@3 I1 T2/E1@2 C0 C3 C3# S2 C3 I1/E1 I2 B0 I2 T2# I3 I3/S2@1 C0 S0@2 C3 I1 C0 I0/C3 T0 C2 E1 C1 C2 C1/C3 C3 E0@1 C2 C0 E0@3 C3/C3 E3@1 I3 I0 C0 C1 I0"
+            "height": 12,
+            "minMoves": 72,
+            "path": 42,
+            "cells": "S1@1 T3 I0 I0 C0 I3 I0/C3 C2 C1 I0 I3 S1@2 C1/I0 C2 C1 I1 E0@1 C0 T3/I3 E2@3 E2@1 I3 C3 B0 C1/C1 B0 C2 X0 I3 C3 E3@2/I0 C1 C3 C0 E0@2 C1 X0/I2 C0 C1 C1 I2 I3 C3/C3 C0 I0 C3 C3 I0 C3/T0# S3@3 I3 I0 I0# I0 I0/C1 C3 E1 I0 T3 I1 E0/C3 C1 C3 C2 I3 S2 I0/I3 E1@3 C0 C0 C1 C0 C3"
         },
         {
             "number": 157,
@@ -1879,10 +1879,10 @@
             "tier": "c18-4",
             "seed": 2611157,
             "width": 7,
-            "height": 9,
-            "minMoves": 29,
-            "path": 25,
-            "cells": "I3 C1 I3 E2 C1 I2 C0/C2 E3@3 C1 C1 T3 S3 I2/I1 I0 X0 C1 C3 E1 C1/C0 C3 S1@1 T0 B0 I2 E3@1/I2 T1 S3@3 X0 E0@1 I2# I0/I3 C3 C1 I2 I0 I1 I3#/I2 X0 E0@3 I2 I2 C1 I3/I1 E1@2 I2 C2 I1 I3 C1/S1@2 I3 I3 T2 I3 E3@2 C3"
+            "height": 12,
+            "minMoves": 74,
+            "path": 46,
+            "cells": "S1@1 C3 C3 I1 E3@1 C2 C0/X0 C3 T3 C0 I0 T2 S0/C0 C3 C2 C1 C2 C3 C0/C0 I3 I3# E1 C2 C0# I3/I0 C2 I0 E3@1 C1 X0 I3/I1 I2 I3 C1 I1 C2 E0/C0 I0 C2 X0 C0 I1 C3/C2 C3 C2 E3@2 C2 C3 E0@3/C2 T2 E3@2 C2 S1@3 T3 I2/I1 C1 C2 C3 I0 C1 C3/I2 C0 C2 B0 C3 C1 I1/X0 E1@3 I0 C1 C1 S3@2 C1"
         },
         {
             "number": 158,
@@ -1891,10 +1891,10 @@
             "tier": "c18-5",
             "seed": 2611158,
             "width": 7,
-            "height": 9,
-            "minMoves": 29,
-            "path": 33,
-            "cells": "C0 C2 C1 I2 I3 E3@3 C1/I2 C3 C2 C1 T0 I1# C3/T2 E3@3 C2 I2 C1 C1 I2/S0@3 C1 S1@1 C2 E1@1 C3# E0@1/C3 X0 C2 C1 E3@2 C2 I0/X0 C3 C1 C3 I1 C2 C3/C3 C1 E2 C3# E1@2 T1 T1/C3 T0 B0 C2 C0 C2 S3@2/S0 C1 C1 C2 I3 E3 C0"
+            "height": 12,
+            "minMoves": 75,
+            "path": 54,
+            "cells": "I3 I0 S1@1 T0 C1 I3 E2@1/C2 I0 C0 E0@1 C3 C1 I3/I3 E1@3 C2 E2 S2@3 I3 I3/C0 T3 I0 B0 C2 C2 C2/C3 C1 T3 C1 I1# I0 C3/C3 I1 E3@3 C3 C0 C0 I3/C1 X0 C3 C2 C1 E0@2 I0/C3 I3 E1 B0 T2 I0 C1/C3 C2# C1 C0 C3 I0 C0/C1 I0 C2 T3 I0 C3 I3/C0 C1 E3@2 I3 S1@2 C1 I3/X0 C1 I0 C1 I3# I1 S0"
         },
         {
             "number": 159,
@@ -1903,10 +1903,10 @@
             "tier": "c18-6",
             "seed": 2611159,
             "width": 7,
-            "height": 9,
-            "minMoves": 31,
-            "path": 31,
-            "cells": "C1 E3@3 E1@2 I3 C0 X0 C0/I3 I3 E1 C1 T3 S3@2 T2/C2 C2 E1@2 B0 C3 C2 C2/C0 T2 S2 I3 C2 C0 E2/S0@3 I0# C1 T3 C0 C3 C0/C0 I3 C0 C3 C3 C1 I2/E1@3 C3 C0 E3@1 I0 C3 C1/C2 I1 C0 E2@1 I2 C2 C0/C0# I1 I1# T2 S3@1 I3 I1"
+            "height": 12,
+            "minMoves": 75,
+            "path": 46,
+            "cells": "C2 E3 C2 T3 C3 C3 C3/C2 I0 C1 I3 I3 E0@1 I3/C1 C2 C3 I3 S0 C0 C0/I3 I2 C3# C3 E3 I0 E2@1/E2@2 C2 C0 C2 C0 T2 C1/C0# C0 I3 I3 S0@2 I0 I2/C3 C1 T2 C1 C0 C0 C3/C1 C3 C3 X0 C3 C3 C0/E1@3 B0 C0 I1 X0 C2 S3@1/I1 E0@2 C0 C0 X0 E2@3 I0#/I3 X0 C3 C3 C0 C2 C2/C0 I0 C2 S1@3 T2 I0 C1"
         },
         {
             "number": 160,
@@ -1915,22 +1915,22 @@
             "tier": "c18-7",
             "seed": 2611160,
             "width": 7,
-            "height": 9,
-            "minMoves": 32,
-            "path": 32,
-            "cells": "I2 C1 T2 E1@3 I3 I0 C2/X0 C0 I3 E3@2 E1@3 T0 C2/C0 C1 C2 I3 C0 C1 S3@3/I1 C1 C1 E3 C1 C3# C2/T1 I1# B0 C0 X0 I0 C2/S0@2 S2 I2 I0# C0 C0 E2@1/C3 T2 I0 E0@2 C3 I2 T0/E0 I2 I3 C2 C3 C2 I0#/I0 C0 C0 C2 E3@1 C2 S0@1"
+            "height": 12,
+            "minMoves": 77,
+            "path": 48,
+            "cells": "I3 C2 C3 I2 C2 C1 I2/T3 I0 C3 C3 I3 C2 E3@3/S1 T3 C3 I0 I3 C2 X0/C2 C0 C0 E0 C0# C1 C1/C1 I0 C2 I2# C2 T0 C2/I2# C0 I3 C1 S0@3 C1 C0/E1 I0 C0 S2@2 E2@2 C3 C2/C0 C2 C1 B0 C3 E0@3 I0/X0 X0 T1 C0 E1@1 C1 C0/E2@1 E1@2 C0 S2@1 C3 T1 C3/C1 C1 C3 B0 C2 C3 I3/I1# C0 C1 C2 I0 I1# C0"
         },
         {
             "number": 161,
             "chapter": 18,
             "index": 7,
             "tier": "c18-8",
-            "seed": 2611161,
+            "seed": 2614161,
             "width": 7,
-            "height": 9,
-            "minMoves": 34,
-            "path": 29,
-            "cells": "C0 I1# T2 C3 C0 T2 S3/S0@1 C0 C3 E0@1 I0 C3 C3/E2@2 C3 C2 C0 C0 I3 I2/I3 S2@3 E0@1 E0 I3 E1 C1/T1 B0 S3@2 E2@2 C2 I0# I1/C0 B0 I2 C3 T3 I1 C2/C2 T2 C0 C1 I0 I0 X0/I2 E1@3 C3 C3 C0 I3 C2/E0@3 T1 C2 I0 I0 I2 C1#"
+            "height": 12,
+            "minMoves": 78,
+            "path": 51,
+            "cells": "I0 I0 S1@1 I0 I0 T1 C3/C2 C2 E1@1 I0 I0 B0 C3#/I1 T0 C1 C0 I0 C2 C0/T1 E1@3 C1 C1 C0 I3 E0@1/C2 T1 S2@3 C3 B0 C0 C1#/C2 C3 C2 C2 C2 T2 E3@3/I3 I3 I2 C2 I1 E1 C0/I3 C3 E3@2 S2 C2 C1 I3/T3 C0 I1# I3 I3 C2 C2/S0@2 I3 C1 T2 C0 C3 T3/E2@2 I3 C2 C1 C2 C3 C3/C0 C1 C3 I0 C2 E0 I3"
         },
         {
             "number": 162,
@@ -1939,10 +1939,10 @@
             "tier": "c18-9",
             "seed": 2611162,
             "width": 7,
-            "height": 9,
-            "minMoves": 37,
-            "path": 32,
-            "cells": "I3 I1 T0 C0 I1 C1 C1/C0 C3 C3 B0 C2# E0@2 I3/S0@3 T2 C3# I0 C0 E3@3 I0/I1 E0@3 C1 B0 S3@2 C3 T3/S2 E2 C2 T3# E3@2 T1 I0/I0 I2 E1@1 C3 C3 E2@1 C3/C3 T0 C3 I3 S2@1 I3 I3/C0 I0 C2 I3 T1 C0 I1/E0 C2 C0 C1 C3 C0# I0"
+            "height": 12,
+            "minMoves": 79,
+            "path": 48,
+            "cells": "C3 S3 I3 C3 E3 I0 C3/C2 C3 C2 C2 C2 S1@2 C3/C1# T1 C1 C1 I2 C2 C1/C2 B0 I1 C1 C3 C3 C3/I3 C1 E3 E0@3 C2 I0 I3/T2 C1 X0 C0 T3 E3@2 I0#/I3 C2 E3@3 I3 C3 I1 C1/I3 E2@2 C0 C0 I0 I3 I2/I3 C1 C1 I3 C3 C1 T1/C1 S3@3 I0 C3 T3 I1 C1/E2@1 I0 C0 I3 S0@1 I3 I3/C1 I1# I0 C1 C3 C3 E0@1"
         }
     ]
 }

@@ -55,6 +55,7 @@ MonoBehaviour:
   compactCellBelow: 150
   compactFrameScale: 0.5
   compactOverflow: 16
+  minCellSize: 132
   waterSpeed: 4
   waterAccelTime: 0.35
   waterStartSpeed: 0.35
@@ -4344,112 +4345,148 @@ MonoBehaviour:
       lastLevel: 118
       values:
       - key: cols
-        min: 6
-        max: 6
+        min: 7
+        max: 7
       - key: rows
-        min: 8
-        max: 8
+        min: 9
+        max: 9
       - key: minMoves
-        min: 12
-        max: 14
+        min: 36
+        max: 37
       - key: path
-        min: 13
-        max: 24
-      - key: tees
+        min: 5
+        max: 55
+      - key: sinks
+        min: 4
+        max: 5
+      - key: colors
+        min: 3
+        max: 3
+      - key: sinksPerColor
+        min: 1
+        max: 2
+      - key: crossSplits
         min: 0
         max: 1
-      - key: crosses
-        min: 0
-        max: 0
-      - key: sinks
-        min: 2
-        max: 2
-      - key: colors
-        min: 2
+      - key: decoys
+        min: 1
         max: 2
       - key: locked
-        min: 7
-        max: 8
+        min: 8
+        max: 10
       - key: bridges
         min: 0
-        max: 0
+        max: 1
       - key: needBridge
         min: 0
         max: 0
+      - key: wrongPercent
+        min: 80
+        max: 100
+      - key: multiTapPercent
+        min: 35
+        max: 100
+      - key: choices
+        min: 4
+        max: 999
     - id: c14-2
       firstLevel: 119
       lastLevel: 119
       values:
       - key: cols
-        min: 6
-        max: 6
+        min: 7
+        max: 7
       - key: rows
-        min: 8
-        max: 8
+        min: 9
+        max: 9
       - key: minMoves
-        min: 13
-        max: 15
+        min: 37
+        max: 38
       - key: path
-        min: 14
-        max: 25
-      - key: tees
+        min: 5
+        max: 55
+      - key: sinks
+        min: 4
+        max: 5
+      - key: colors
+        min: 3
+        max: 3
+      - key: sinksPerColor
+        min: 1
+        max: 2
+      - key: crossSplits
         min: 0
         max: 1
-      - key: crosses
-        min: 0
-        max: 0
-      - key: sinks
-        min: 2
-        max: 2
-      - key: colors
-        min: 2
+      - key: decoys
+        min: 1
         max: 2
       - key: locked
-        min: 7
-        max: 9
+        min: 8
+        max: 10
       - key: bridges
         min: 0
-        max: 0
+        max: 1
       - key: needBridge
         min: 0
         max: 0
+      - key: wrongPercent
+        min: 80
+        max: 100
+      - key: multiTapPercent
+        min: 35
+        max: 100
+      - key: choices
+        min: 4
+        max: 999
     - id: c14-3
       firstLevel: 120
       lastLevel: 120
       values:
       - key: cols
-        min: 6
-        max: 6
+        min: 7
+        max: 7
       - key: rows
-        min: 8
-        max: 8
+        min: 9
+        max: 9
       - key: minMoves
-        min: 15
-        max: 17
+        min: 38
+        max: 39
       - key: path
-        min: 16
-        max: 27
-      - key: tees
-        min: 0
-        max: 1
-      - key: crosses
-        min: 0
-        max: 0
+        min: 5
+        max: 55
       - key: sinks
-        min: 3
-        max: 3
+        min: 4
+        max: 5
       - key: colors
         min: 3
         max: 3
+      - key: sinksPerColor
+        min: 1
+        max: 2
+      - key: crossSplits
+        min: 0
+        max: 1
+      - key: decoys
+        min: 1
+        max: 2
       - key: locked
         min: 8
-        max: 9
+        max: 10
       - key: bridges
         min: 0
-        max: 0
+        max: 1
       - key: needBridge
         min: 0
         max: 0
+      - key: wrongPercent
+        min: 80
+        max: 100
+      - key: multiTapPercent
+        min: 35
+        max: 100
+      - key: choices
+        min: 4
+        max: 999
     - id: c14-4
       firstLevel: 121
       lastLevel: 121
@@ -4461,22 +4498,25 @@ MonoBehaviour:
         min: 9
         max: 9
       - key: minMoves
-        min: 16
-        max: 18
+        min: 39
+        max: 40
       - key: path
-        min: 17
-        max: 29
-      - key: tees
+        min: 5
+        max: 55
+      - key: sinks
+        min: 4
+        max: 5
+      - key: colors
+        min: 3
+        max: 3
+      - key: sinksPerColor
+        min: 1
+        max: 2
+      - key: crossSplits
         min: 0
         max: 1
-      - key: crosses
-        min: 0
-        max: 0
-      - key: sinks
-        min: 2
-        max: 2
-      - key: colors
-        min: 2
+      - key: decoys
+        min: 1
         max: 2
       - key: locked
         min: 8
@@ -4487,6 +4527,15 @@ MonoBehaviour:
       - key: needBridge
         min: 0
         max: 0
+      - key: wrongPercent
+        min: 80
+        max: 100
+      - key: multiTapPercent
+        min: 35
+        max: 100
+      - key: choices
+        min: 4
+        max: 999
     - id: c14-5
       firstLevel: 122
       lastLevel: 122
@@ -4498,32 +4547,44 @@ MonoBehaviour:
         min: 9
         max: 9
       - key: minMoves
-        min: 17
-        max: 19
+        min: 40
+        max: 41
       - key: path
-        min: 18
-        max: 30
-      - key: tees
-        min: 0
-        max: 1
-      - key: crosses
-        min: 0
-        max: 1
+        min: 6
+        max: 54
       - key: sinks
-        min: 3
-        max: 3
+        min: 5
+        max: 6
       - key: colors
         min: 3
         max: 3
+      - key: sinksPerColor
+        min: 1
+        max: 2
+      - key: crossSplits
+        min: 0
+        max: 1
+      - key: decoys
+        min: 1
+        max: 2
       - key: locked
         min: 9
-        max: 10
+        max: 12
       - key: bridges
         min: 0
         max: 1
       - key: needBridge
         min: 0
         max: 0
+      - key: wrongPercent
+        min: 80
+        max: 100
+      - key: multiTapPercent
+        min: 35
+        max: 100
+      - key: choices
+        min: 4
+        max: 999
     - id: c14-6
       firstLevel: 123
       lastLevel: 123
@@ -4535,32 +4596,44 @@ MonoBehaviour:
         min: 9
         max: 9
       - key: minMoves
-        min: 19
-        max: 21
+        min: 41
+        max: 42
       - key: path
-        min: 20
-        max: 32
-      - key: tees
-        min: 0
-        max: 2
-      - key: crosses
-        min: 0
-        max: 1
+        min: 6
+        max: 54
       - key: sinks
-        min: 3
-        max: 3
+        min: 5
+        max: 6
       - key: colors
         min: 3
         max: 3
+      - key: sinksPerColor
+        min: 1
+        max: 2
+      - key: crossSplits
+        min: 0
+        max: 1
+      - key: decoys
+        min: 1
+        max: 2
       - key: locked
         min: 9
-        max: 11
+        max: 12
       - key: bridges
         min: 0
         max: 1
       - key: needBridge
         min: 0
         max: 0
+      - key: wrongPercent
+        min: 80
+        max: 100
+      - key: multiTapPercent
+        min: 35
+        max: 100
+      - key: choices
+        min: 5
+        max: 999
     - id: c14-7
       firstLevel: 124
       lastLevel: 124
@@ -4572,32 +4645,44 @@ MonoBehaviour:
         min: 9
         max: 9
       - key: minMoves
-        min: 20
-        max: 22
+        min: 42
+        max: 43
       - key: path
-        min: 21
-        max: 33
-      - key: tees
-        min: 0
-        max: 2
-      - key: crosses
-        min: 0
-        max: 1
+        min: 6
+        max: 54
       - key: sinks
-        min: 3
-        max: 3
+        min: 5
+        max: 6
       - key: colors
         min: 3
         max: 3
-      - key: locked
-        min: 10
-        max: 11
-      - key: bridges
+      - key: sinksPerColor
         min: 1
+        max: 2
+      - key: crossSplits
+        min: 0
+        max: 1
+      - key: decoys
+        min: 1
+        max: 2
+      - key: locked
+        min: 9
+        max: 12
+      - key: bridges
+        min: 0
         max: 1
       - key: needBridge
-        min: 1
-        max: 1
+        min: 0
+        max: 0
+      - key: wrongPercent
+        min: 80
+        max: 100
+      - key: multiTapPercent
+        min: 35
+        max: 100
+      - key: choices
+        min: 5
+        max: 999
     - id: c14-8
       firstLevel: 125
       lastLevel: 125
@@ -4609,32 +4694,44 @@ MonoBehaviour:
         min: 9
         max: 9
       - key: minMoves
-        min: 22
-        max: 24
+        min: 43
+        max: 44
       - key: path
-        min: 23
-        max: 35
-      - key: tees
-        min: 0
+        min: 6
+        max: 54
+      - key: sinks
+        min: 5
+        max: 6
+      - key: colors
+        min: 3
+        max: 3
+      - key: sinksPerColor
+        min: 1
         max: 2
-      - key: crosses
+      - key: crossSplits
         min: 0
         max: 1
-      - key: sinks
-        min: 4
-        max: 4
-      - key: colors
-        min: 4
-        max: 4
+      - key: decoys
+        min: 1
+        max: 2
       - key: locked
-        min: 10
+        min: 9
         max: 12
       - key: bridges
-        min: 1
+        min: 0
         max: 1
       - key: needBridge
-        min: 1
-        max: 1
+        min: 0
+        max: 0
+      - key: wrongPercent
+        min: 80
+        max: 100
+      - key: multiTapPercent
+        min: 35
+        max: 100
+      - key: choices
+        min: 5
+        max: 999
     - id: c14-9
       firstLevel: 126
       lastLevel: 126
@@ -4646,106 +4743,142 @@ MonoBehaviour:
         min: 9
         max: 9
       - key: minMoves
-        min: 24
-        max: 26
+        min: 44
+        max: 45
       - key: path
-        min: 25
-        max: 37
-      - key: tees
-        min: 0
+        min: 6
+        max: 54
+      - key: sinks
+        min: 5
+        max: 6
+      - key: colors
+        min: 3
+        max: 3
+      - key: sinksPerColor
+        min: 1
         max: 2
-      - key: crosses
+      - key: crossSplits
         min: 0
         max: 1
-      - key: sinks
-        min: 4
-        max: 4
-      - key: colors
-        min: 4
-        max: 4
+      - key: decoys
+        min: 1
+        max: 2
       - key: locked
-        min: 10
+        min: 9
         max: 12
       - key: bridges
-        min: 1
-        max: 2
-      - key: needBridge
-        min: 1
+        min: 0
         max: 1
+      - key: needBridge
+        min: 0
+        max: 0
+      - key: wrongPercent
+        min: 80
+        max: 100
+      - key: multiTapPercent
+        min: 35
+        max: 100
+      - key: choices
+        min: 5
+        max: 999
     - id: c15-1
       firstLevel: 127
       lastLevel: 127
       values:
       - key: cols
-        min: 6
-        max: 6
+        min: 7
+        max: 7
       - key: rows
-        min: 8
-        max: 8
+        min: 10
+        max: 10
       - key: minMoves
-        min: 13
-        max: 15
+        min: 45
+        max: 46
       - key: path
-        min: 13
-        max: 24
-      - key: tees
-        min: 0
-        max: 1
-      - key: crosses
-        min: 0
-        max: 0
+        min: 5
+        max: 62
       - key: sinks
-        min: 3
-        max: 3
+        min: 4
+        max: 5
       - key: colors
         min: 3
         max: 3
+      - key: sinksPerColor
+        min: 1
+        max: 2
+      - key: crossSplits
+        min: 0
+        max: 1
+      - key: decoys
+        min: 1
+        max: 2
       - key: locked
         min: 0
-        max: 0
+        max: 2
       - key: bridges
         min: 2
-        max: 2
+        max: 3
       - key: needBridge
         min: 1
         max: 1
+      - key: wrongPercent
+        min: 80
+        max: 100
+      - key: multiTapPercent
+        min: 35
+        max: 100
+      - key: choices
+        min: 5
+        max: 999
     - id: c15-2
       firstLevel: 128
       lastLevel: 128
       values:
       - key: cols
-        min: 6
-        max: 6
+        min: 7
+        max: 7
       - key: rows
-        min: 8
-        max: 8
+        min: 10
+        max: 10
       - key: minMoves
-        min: 14
-        max: 16
+        min: 46
+        max: 47
       - key: path
-        min: 14
-        max: 25
-      - key: tees
-        min: 0
-        max: 1
-      - key: crosses
-        min: 0
-        max: 0
+        min: 5
+        max: 62
       - key: sinks
-        min: 3
-        max: 3
+        min: 4
+        max: 5
       - key: colors
         min: 3
         max: 3
+      - key: sinksPerColor
+        min: 1
+        max: 2
+      - key: crossSplits
+        min: 0
+        max: 1
+      - key: decoys
+        min: 1
+        max: 2
       - key: locked
         min: 0
-        max: 0
+        max: 2
       - key: bridges
         min: 2
-        max: 2
+        max: 3
       - key: needBridge
         min: 1
         max: 1
+      - key: wrongPercent
+        min: 80
+        max: 100
+      - key: multiTapPercent
+        min: 35
+        max: 100
+      - key: choices
+        min: 5
+        max: 999
     - id: c15-3
       firstLevel: 129
       lastLevel: 129
@@ -4754,35 +4887,47 @@ MonoBehaviour:
         min: 7
         max: 7
       - key: rows
-        min: 9
-        max: 9
+        min: 10
+        max: 10
       - key: minMoves
-        min: 16
-        max: 18
+        min: 47
+        max: 48
       - key: path
-        min: 16
-        max: 28
-      - key: tees
-        min: 0
-        max: 1
-      - key: crosses
-        min: 0
-        max: 0
+        min: 5
+        max: 62
       - key: sinks
-        min: 3
-        max: 3
+        min: 4
+        max: 5
       - key: colors
         min: 3
         max: 3
-      - key: locked
+      - key: sinksPerColor
+        min: 1
+        max: 2
+      - key: crossSplits
         min: 0
         max: 1
+      - key: decoys
+        min: 1
+        max: 2
+      - key: locked
+        min: 0
+        max: 2
       - key: bridges
         min: 2
-        max: 2
+        max: 3
       - key: needBridge
         min: 1
         max: 1
+      - key: wrongPercent
+        min: 80
+        max: 100
+      - key: multiTapPercent
+        min: 35
+        max: 100
+      - key: choices
+        min: 5
+        max: 999
     - id: c15-4
       firstLevel: 130
       lastLevel: 130
@@ -4791,26 +4936,29 @@ MonoBehaviour:
         min: 7
         max: 7
       - key: rows
-        min: 9
-        max: 9
+        min: 10
+        max: 10
       - key: minMoves
-        min: 18
-        max: 20
+        min: 48
+        max: 49
       - key: path
-        min: 18
-        max: 30
-      - key: tees
-        min: 0
-        max: 1
-      - key: crosses
-        min: 0
-        max: 1
+        min: 5
+        max: 62
       - key: sinks
-        min: 3
-        max: 3
+        min: 4
+        max: 5
       - key: colors
         min: 3
         max: 3
+      - key: sinksPerColor
+        min: 1
+        max: 2
+      - key: crossSplits
+        min: 0
+        max: 1
+      - key: decoys
+        min: 1
+        max: 2
       - key: locked
         min: 0
         max: 2
@@ -4820,6 +4968,15 @@ MonoBehaviour:
       - key: needBridge
         min: 1
         max: 1
+      - key: wrongPercent
+        min: 80
+        max: 100
+      - key: multiTapPercent
+        min: 35
+        max: 100
+      - key: choices
+        min: 5
+        max: 999
     - id: c15-5
       firstLevel: 131
       lastLevel: 131
@@ -4828,26 +4985,29 @@ MonoBehaviour:
         min: 7
         max: 7
       - key: rows
-        min: 9
-        max: 9
+        min: 10
+        max: 10
       - key: minMoves
-        min: 19
-        max: 21
+        min: 49
+        max: 50
       - key: path
-        min: 19
-        max: 31
-      - key: tees
-        min: 0
-        max: 1
-      - key: crosses
-        min: 0
-        max: 1
+        min: 6
+        max: 60
       - key: sinks
-        min: 4
-        max: 4
+        min: 5
+        max: 6
       - key: colors
         min: 4
         max: 4
+      - key: sinksPerColor
+        min: 1
+        max: 2
+      - key: crossSplits
+        min: 0
+        max: 1
+      - key: decoys
+        min: 1
+        max: 2
       - key: locked
         min: 0
         max: 2
@@ -4857,6 +5017,15 @@ MonoBehaviour:
       - key: needBridge
         min: 1
         max: 1
+      - key: wrongPercent
+        min: 80
+        max: 100
+      - key: multiTapPercent
+        min: 35
+        max: 100
+      - key: choices
+        min: 5
+        max: 999
     - id: c15-6
       firstLevel: 132
       lastLevel: 132
@@ -4865,28 +5034,31 @@ MonoBehaviour:
         min: 7
         max: 7
       - key: rows
-        min: 9
-        max: 9
+        min: 10
+        max: 10
       - key: minMoves
-        min: 21
-        max: 23
+        min: 50
+        max: 51
       - key: path
-        min: 21
-        max: 33
-      - key: tees
-        min: 0
-        max: 2
-      - key: crosses
-        min: 0
-        max: 1
+        min: 6
+        max: 60
       - key: sinks
-        min: 4
-        max: 4
+        min: 5
+        max: 6
       - key: colors
         min: 4
         max: 4
-      - key: locked
+      - key: sinksPerColor
         min: 1
+        max: 2
+      - key: crossSplits
+        min: 0
+        max: 1
+      - key: decoys
+        min: 1
+        max: 2
+      - key: locked
+        min: 0
         max: 2
       - key: bridges
         min: 2
@@ -4894,6 +5066,15 @@ MonoBehaviour:
       - key: needBridge
         min: 1
         max: 1
+      - key: wrongPercent
+        min: 80
+        max: 100
+      - key: multiTapPercent
+        min: 35
+        max: 100
+      - key: choices
+        min: 6
+        max: 999
     - id: c15-7
       firstLevel: 133
       lastLevel: 133
@@ -4902,35 +5083,47 @@ MonoBehaviour:
         min: 7
         max: 7
       - key: rows
-        min: 9
-        max: 9
+        min: 10
+        max: 10
       - key: minMoves
-        min: 23
-        max: 25
+        min: 51
+        max: 52
       - key: path
-        min: 23
-        max: 35
-      - key: tees
-        min: 0
-        max: 2
-      - key: crosses
-        min: 0
-        max: 1
+        min: 6
+        max: 60
       - key: sinks
-        min: 4
-        max: 4
+        min: 5
+        max: 6
       - key: colors
         min: 4
         max: 4
-      - key: locked
+      - key: sinksPerColor
         min: 1
-        max: 3
+        max: 2
+      - key: crossSplits
+        min: 0
+        max: 1
+      - key: decoys
+        min: 1
+        max: 2
+      - key: locked
+        min: 0
+        max: 2
       - key: bridges
-        min: 3
+        min: 2
         max: 3
       - key: needBridge
         min: 1
         max: 1
+      - key: wrongPercent
+        min: 80
+        max: 100
+      - key: multiTapPercent
+        min: 35
+        max: 100
+      - key: choices
+        min: 6
+        max: 999
     - id: c15-8
       firstLevel: 134
       lastLevel: 134
@@ -4939,35 +5132,47 @@ MonoBehaviour:
         min: 7
         max: 7
       - key: rows
-        min: 9
-        max: 9
+        min: 10
+        max: 10
       - key: minMoves
-        min: 25
-        max: 27
+        min: 52
+        max: 53
       - key: path
-        min: 25
-        max: 37
-      - key: tees
-        min: 0
-        max: 2
-      - key: crosses
-        min: 0
-        max: 1
+        min: 6
+        max: 60
       - key: sinks
-        min: 4
-        max: 4
+        min: 5
+        max: 6
       - key: colors
         min: 4
         max: 4
+      - key: sinksPerColor
+        min: 1
+        max: 2
+      - key: crossSplits
+        min: 0
+        max: 1
+      - key: decoys
+        min: 1
+        max: 2
       - key: locked
-        min: 2
-        max: 3
+        min: 0
+        max: 2
       - key: bridges
-        min: 3
+        min: 2
         max: 3
       - key: needBridge
         min: 1
         max: 1
+      - key: wrongPercent
+        min: 80
+        max: 100
+      - key: multiTapPercent
+        min: 35
+        max: 100
+      - key: choices
+        min: 6
+        max: 999
     - id: c15-9
       firstLevel: 135
       lastLevel: 135
@@ -4976,115 +5181,145 @@ MonoBehaviour:
         min: 7
         max: 7
       - key: rows
-        min: 9
-        max: 9
+        min: 10
+        max: 10
       - key: minMoves
-        min: 27
-        max: 29
+        min: 53
+        max: 54
       - key: path
-        min: 27
-        max: 39
-      - key: tees
-        min: 0
-        max: 2
-      - key: crosses
-        min: 0
-        max: 1
+        min: 6
+        max: 60
       - key: sinks
-        min: 4
-        max: 4
+        min: 5
+        max: 6
       - key: colors
         min: 4
         max: 4
+      - key: sinksPerColor
+        min: 1
+        max: 2
+      - key: crossSplits
+        min: 0
+        max: 1
+      - key: decoys
+        min: 1
+        max: 2
       - key: locked
+        min: 0
+        max: 2
+      - key: bridges
         min: 2
         max: 3
-      - key: bridges
-        min: 3
-        max: 4
       - key: needBridge
         min: 1
         max: 1
+      - key: wrongPercent
+        min: 80
+        max: 100
+      - key: multiTapPercent
+        min: 35
+        max: 100
+      - key: choices
+        min: 6
+        max: 999
     - id: c16-1
       firstLevel: 136
       lastLevel: 136
       values:
       - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 11
+        max: 11
+      - key: minMoves
+        min: 54
+        max: 55
+      - key: path
+        min: 6
+        max: 70
+      - key: sinks
         min: 6
         max: 6
-      - key: rows
-        min: 8
-        max: 8
-      - key: minMoves
-        min: 14
-        max: 16
-      - key: path
-        min: 18
-        max: 30
-      - key: sinks
-        min: 5
-        max: 5
       - key: colors
         min: 1
         max: 1
       - key: sinksPerColor
-        min: 5
-        max: 5
+        min: 6
+        max: 6
       - key: crossSplits
         min: 1
-        max: 1
+        max: 3
       - key: decoys
         min: 1
-        max: 1
+        max: 3
       - key: locked
         min: 0
-        max: 0
+        max: 2
       - key: bridges
         min: 0
         max: 0
       - key: needBridge
         min: 0
         max: 0
+      - key: wrongPercent
+        min: 80
+        max: 100
+      - key: multiTapPercent
+        min: 35
+        max: 100
+      - key: choices
+        min: 6
+        max: 999
     - id: c16-2
       firstLevel: 137
       lastLevel: 137
       values:
       - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 11
+        max: 11
+      - key: minMoves
+        min: 55
+        max: 56
+      - key: path
+        min: 6
+        max: 70
+      - key: sinks
         min: 6
         max: 6
-      - key: rows
-        min: 8
-        max: 8
-      - key: minMoves
-        min: 15
-        max: 17
-      - key: path
-        min: 19
-        max: 31
-      - key: sinks
-        min: 5
-        max: 5
       - key: colors
         min: 1
         max: 1
       - key: sinksPerColor
-        min: 5
-        max: 5
+        min: 6
+        max: 6
       - key: crossSplits
         min: 1
-        max: 1
+        max: 3
       - key: decoys
         min: 1
-        max: 1
+        max: 3
       - key: locked
         min: 0
-        max: 0
+        max: 2
       - key: bridges
         min: 0
         max: 0
       - key: needBridge
         min: 0
         max: 0
+      - key: wrongPercent
+        min: 80
+        max: 100
+      - key: multiTapPercent
+        min: 35
+        max: 100
+      - key: choices
+        min: 6
+        max: 999
     - id: c16-3
       firstLevel: 138
       lastLevel: 138
@@ -5093,38 +5328,47 @@ MonoBehaviour:
         min: 7
         max: 7
       - key: rows
-        min: 9
-        max: 9
+        min: 11
+        max: 11
       - key: minMoves
-        min: 17
-        max: 19
+        min: 56
+        max: 57
       - key: path
-        min: 20
-        max: 33
+        min: 6
+        max: 70
       - key: sinks
-        min: 5
-        max: 5
+        min: 6
+        max: 6
       - key: colors
         min: 1
         max: 1
       - key: sinksPerColor
-        min: 5
-        max: 5
+        min: 6
+        max: 6
       - key: crossSplits
         min: 1
-        max: 2
+        max: 3
       - key: decoys
         min: 1
-        max: 1
+        max: 3
       - key: locked
         min: 0
-        max: 0
+        max: 2
       - key: bridges
         min: 0
         max: 0
       - key: needBridge
         min: 0
         max: 0
+      - key: wrongPercent
+        min: 80
+        max: 100
+      - key: multiTapPercent
+        min: 35
+        max: 100
+      - key: choices
+        min: 6
+        max: 999
     - id: c16-4
       firstLevel: 139
       lastLevel: 139
@@ -5133,38 +5377,47 @@ MonoBehaviour:
         min: 7
         max: 7
       - key: rows
-        min: 9
-        max: 9
+        min: 11
+        max: 11
       - key: minMoves
-        min: 19
-        max: 21
+        min: 57
+        max: 58
       - key: path
-        min: 21
-        max: 35
+        min: 6
+        max: 70
       - key: sinks
-        min: 5
+        min: 6
         max: 6
       - key: colors
         min: 1
         max: 1
       - key: sinksPerColor
-        min: 5
+        min: 6
         max: 6
       - key: crossSplits
         min: 1
-        max: 2
+        max: 3
       - key: decoys
         min: 1
-        max: 1
+        max: 3
       - key: locked
         min: 0
-        max: 0
+        max: 2
       - key: bridges
         min: 0
         max: 0
       - key: needBridge
         min: 0
         max: 0
+      - key: wrongPercent
+        min: 80
+        max: 100
+      - key: multiTapPercent
+        min: 35
+        max: 100
+      - key: choices
+        min: 6
+        max: 999
     - id: c16-5
       firstLevel: 140
       lastLevel: 140
@@ -5173,38 +5426,47 @@ MonoBehaviour:
         min: 7
         max: 7
       - key: rows
-        min: 9
-        max: 9
+        min: 11
+        max: 11
       - key: minMoves
-        min: 21
-        max: 23
+        min: 58
+        max: 59
       - key: path
-        min: 22
-        max: 37
+        min: 7
+        max: 69
       - key: sinks
-        min: 6
-        max: 6
+        min: 7
+        max: 7
       - key: colors
         min: 1
         max: 1
       - key: sinksPerColor
-        min: 6
-        max: 6
+        min: 7
+        max: 7
       - key: crossSplits
         min: 1
-        max: 2
+        max: 3
       - key: decoys
         min: 1
-        max: 1
+        max: 3
       - key: locked
         min: 0
-        max: 1
+        max: 2
       - key: bridges
         min: 0
         max: 0
       - key: needBridge
         min: 0
         max: 0
+      - key: wrongPercent
+        min: 80
+        max: 100
+      - key: multiTapPercent
+        min: 35
+        max: 100
+      - key: choices
+        min: 6
+        max: 999
     - id: c16-6
       firstLevel: 141
       lastLevel: 141
@@ -5213,38 +5475,47 @@ MonoBehaviour:
         min: 7
         max: 7
       - key: rows
-        min: 9
-        max: 9
+        min: 11
+        max: 11
       - key: minMoves
-        min: 23
-        max: 25
+        min: 58
+        max: 59
       - key: path
-        min: 23
-        max: 38
+        min: 7
+        max: 69
       - key: sinks
-        min: 6
-        max: 6
+        min: 7
+        max: 7
       - key: colors
         min: 1
         max: 1
       - key: sinksPerColor
-        min: 6
-        max: 6
+        min: 7
+        max: 7
       - key: crossSplits
         min: 1
-        max: 2
+        max: 3
       - key: decoys
         min: 1
-        max: 2
+        max: 3
       - key: locked
         min: 0
-        max: 1
+        max: 2
       - key: bridges
         min: 0
         max: 0
       - key: needBridge
         min: 0
         max: 0
+      - key: wrongPercent
+        min: 80
+        max: 100
+      - key: multiTapPercent
+        min: 35
+        max: 100
+      - key: choices
+        min: 6
+        max: 999
     - id: c16-7
       firstLevel: 142
       lastLevel: 142
@@ -5253,31 +5524,31 @@ MonoBehaviour:
         min: 7
         max: 7
       - key: rows
-        min: 9
-        max: 9
+        min: 11
+        max: 11
       - key: minMoves
-        min: 25
-        max: 27
+        min: 59
+        max: 60
       - key: path
-        min: 24
-        max: 39
+        min: 7
+        max: 69
       - key: sinks
-        min: 6
-        max: 6
+        min: 7
+        max: 7
       - key: colors
         min: 1
         max: 1
       - key: sinksPerColor
-        min: 6
-        max: 6
+        min: 7
+        max: 7
       - key: crossSplits
-        min: 2
-        max: 2
+        min: 1
+        max: 3
       - key: decoys
         min: 1
-        max: 2
+        max: 3
       - key: locked
-        min: 1
+        min: 0
         max: 2
       - key: bridges
         min: 0
@@ -5285,6 +5556,15 @@ MonoBehaviour:
       - key: needBridge
         min: 0
         max: 0
+      - key: wrongPercent
+        min: 80
+        max: 100
+      - key: multiTapPercent
+        min: 35
+        max: 100
+      - key: choices
+        min: 6
+        max: 999
     - id: c16-8
       firstLevel: 143
       lastLevel: 143
@@ -5293,31 +5573,31 @@ MonoBehaviour:
         min: 7
         max: 7
       - key: rows
-        min: 9
-        max: 9
+        min: 11
+        max: 11
       - key: minMoves
-        min: 27
-        max: 29
+        min: 60
+        max: 61
       - key: path
-        min: 25
-        max: 40
+        min: 7
+        max: 69
       - key: sinks
-        min: 6
-        max: 6
+        min: 7
+        max: 7
       - key: colors
         min: 1
         max: 1
       - key: sinksPerColor
-        min: 6
-        max: 6
+        min: 7
+        max: 7
       - key: crossSplits
-        min: 2
+        min: 1
         max: 3
       - key: decoys
         min: 1
-        max: 2
+        max: 3
       - key: locked
-        min: 1
+        min: 0
         max: 2
       - key: bridges
         min: 0
@@ -5325,6 +5605,15 @@ MonoBehaviour:
       - key: needBridge
         min: 0
         max: 0
+      - key: wrongPercent
+        min: 80
+        max: 100
+      - key: multiTapPercent
+        min: 35
+        max: 100
+      - key: choices
+        min: 6
+        max: 999
     - id: c16-9
       firstLevel: 144
       lastLevel: 144
@@ -5333,100 +5622,69 @@ MonoBehaviour:
         min: 7
         max: 7
       - key: rows
-        min: 9
-        max: 9
+        min: 11
+        max: 11
       - key: minMoves
-        min: 29
-        max: 31
+        min: 61
+        max: 62
       - key: path
-        min: 26
-        max: 42
+        min: 7
+        max: 69
       - key: sinks
-        min: 6
-        max: 6
+        min: 7
+        max: 7
       - key: colors
         min: 1
         max: 1
       - key: sinksPerColor
-        min: 6
-        max: 6
+        min: 7
+        max: 7
       - key: crossSplits
-        min: 2
+        min: 1
         max: 3
       - key: decoys
         min: 1
-        max: 2
-      - key: locked
-        min: 2
         max: 3
+      - key: locked
+        min: 0
+        max: 2
       - key: bridges
         min: 0
         max: 0
       - key: needBridge
         min: 0
         max: 0
+      - key: wrongPercent
+        min: 80
+        max: 100
+      - key: multiTapPercent
+        min: 35
+        max: 100
+      - key: choices
+        min: 6
+        max: 999
     - id: c17-1
       firstLevel: 145
       lastLevel: 145
       values:
       - key: cols
-        min: 6
-        max: 6
+        min: 7
+        max: 7
       - key: rows
-        min: 8
-        max: 8
+        min: 11
+        max: 11
       - key: minMoves
-        min: 16
-        max: 18
+        min: 62
+        max: 63
       - key: path
-        min: 16
-        max: 28
+        min: 7
+        max: 67
       - key: sinks
-        min: 4
-        max: 4
-      - key: colors
-        min: 2
-        max: 2
-      - key: sinksPerColor
-        min: 2
-        max: 2
-      - key: crossSplits
-        min: 0
-        max: 1
-      - key: decoys
-        min: 4
-        max: 5
-      - key: locked
-        min: 0
-        max: 0
-      - key: bridges
-        min: 0
-        max: 1
-      - key: needBridge
-        min: 0
-        max: 0
-    - id: c17-2
-      firstLevel: 146
-      lastLevel: 146
-      values:
-      - key: cols
         min: 6
-        max: 6
-      - key: rows
-        min: 8
-        max: 8
-      - key: minMoves
-        min: 17
-        max: 19
-      - key: path
-        min: 17
-        max: 29
-      - key: sinks
-        min: 4
-        max: 5
+        max: 7
       - key: colors
-        min: 2
-        max: 2
+        min: 3
+        max: 3
       - key: sinksPerColor
         min: 2
         max: 3
@@ -5434,17 +5692,75 @@ MonoBehaviour:
         min: 0
         max: 1
       - key: decoys
-        min: 4
-        max: 5
+        min: 6
+        max: 8
       - key: locked
-        min: 0
-        max: 0
+        min: 1
+        max: 3
       - key: bridges
         min: 0
         max: 1
       - key: needBridge
         min: 0
         max: 0
+      - key: wrongPercent
+        min: 80
+        max: 100
+      - key: multiTapPercent
+        min: 40
+        max: 100
+      - key: choices
+        min: 7
+        max: 999
+    - id: c17-2
+      firstLevel: 146
+      lastLevel: 146
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 11
+        max: 11
+      - key: minMoves
+        min: 63
+        max: 64
+      - key: path
+        min: 7
+        max: 67
+      - key: sinks
+        min: 6
+        max: 7
+      - key: colors
+        min: 3
+        max: 3
+      - key: sinksPerColor
+        min: 2
+        max: 3
+      - key: crossSplits
+        min: 0
+        max: 1
+      - key: decoys
+        min: 6
+        max: 8
+      - key: locked
+        min: 1
+        max: 3
+      - key: bridges
+        min: 0
+        max: 1
+      - key: needBridge
+        min: 0
+        max: 0
+      - key: wrongPercent
+        min: 80
+        max: 100
+      - key: multiTapPercent
+        min: 40
+        max: 100
+      - key: choices
+        min: 7
+        max: 999
     - id: c17-3
       firstLevel: 147
       lastLevel: 147
@@ -5453,20 +5769,20 @@ MonoBehaviour:
         min: 7
         max: 7
       - key: rows
-        min: 9
-        max: 9
+        min: 11
+        max: 11
       - key: minMoves
-        min: 19
-        max: 21
+        min: 64
+        max: 65
       - key: path
-        min: 18
-        max: 31
+        min: 7
+        max: 67
       - key: sinks
-        min: 4
-        max: 5
+        min: 6
+        max: 7
       - key: colors
-        min: 2
-        max: 2
+        min: 3
+        max: 3
       - key: sinksPerColor
         min: 2
         max: 3
@@ -5474,17 +5790,26 @@ MonoBehaviour:
         min: 0
         max: 1
       - key: decoys
-        min: 4
-        max: 6
+        min: 6
+        max: 8
       - key: locked
-        min: 0
-        max: 1
+        min: 1
+        max: 3
       - key: bridges
         min: 0
         max: 1
       - key: needBridge
         min: 0
         max: 0
+      - key: wrongPercent
+        min: 80
+        max: 100
+      - key: multiTapPercent
+        min: 40
+        max: 100
+      - key: choices
+        min: 7
+        max: 999
     - id: c17-4
       firstLevel: 148
       lastLevel: 148
@@ -5493,20 +5818,20 @@ MonoBehaviour:
         min: 7
         max: 7
       - key: rows
-        min: 9
-        max: 9
+        min: 11
+        max: 11
       - key: minMoves
-        min: 21
-        max: 23
+        min: 65
+        max: 66
       - key: path
-        min: 19
-        max: 33
+        min: 7
+        max: 67
       - key: sinks
-        min: 5
-        max: 5
+        min: 6
+        max: 7
       - key: colors
-        min: 2
-        max: 2
+        min: 3
+        max: 3
       - key: sinksPerColor
         min: 2
         max: 3
@@ -5514,17 +5839,26 @@ MonoBehaviour:
         min: 0
         max: 1
       - key: decoys
-        min: 5
-        max: 6
+        min: 6
+        max: 8
       - key: locked
-        min: 0
-        max: 1
+        min: 1
+        max: 3
       - key: bridges
         min: 0
         max: 1
       - key: needBridge
         min: 0
         max: 0
+      - key: wrongPercent
+        min: 80
+        max: 100
+      - key: multiTapPercent
+        min: 40
+        max: 100
+      - key: choices
+        min: 7
+        max: 999
     - id: c17-5
       firstLevel: 149
       lastLevel: 149
@@ -5533,20 +5867,20 @@ MonoBehaviour:
         min: 7
         max: 7
       - key: rows
-        min: 9
-        max: 9
+        min: 11
+        max: 11
       - key: minMoves
-        min: 23
-        max: 25
+        min: 66
+        max: 67
       - key: path
-        min: 20
-        max: 35
+        min: 7
+        max: 67
       - key: sinks
-        min: 5
-        max: 6
+        min: 6
+        max: 7
       - key: colors
-        min: 2
-        max: 2
+        min: 3
+        max: 3
       - key: sinksPerColor
         min: 2
         max: 3
@@ -5554,17 +5888,26 @@ MonoBehaviour:
         min: 0
         max: 1
       - key: decoys
-        min: 5
-        max: 6
+        min: 6
+        max: 8
       - key: locked
         min: 1
-        max: 2
+        max: 3
       - key: bridges
         min: 0
         max: 1
       - key: needBridge
         min: 0
         max: 0
+      - key: wrongPercent
+        min: 80
+        max: 100
+      - key: multiTapPercent
+        min: 40
+        max: 100
+      - key: choices
+        min: 7
+        max: 999
     - id: c17-6
       firstLevel: 150
       lastLevel: 150
@@ -5573,20 +5916,20 @@ MonoBehaviour:
         min: 7
         max: 7
       - key: rows
-        min: 9
-        max: 9
+        min: 11
+        max: 11
       - key: minMoves
-        min: 25
-        max: 27
+        min: 66
+        max: 67
       - key: path
-        min: 21
-        max: 36
+        min: 7
+        max: 67
       - key: sinks
-        min: 5
-        max: 6
+        min: 6
+        max: 7
       - key: colors
-        min: 2
-        max: 2
+        min: 3
+        max: 3
       - key: sinksPerColor
         min: 2
         max: 3
@@ -5594,17 +5937,26 @@ MonoBehaviour:
         min: 0
         max: 1
       - key: decoys
-        min: 5
-        max: 7
+        min: 6
+        max: 8
       - key: locked
         min: 1
-        max: 2
+        max: 3
       - key: bridges
         min: 0
         max: 1
       - key: needBridge
         min: 0
         max: 0
+      - key: wrongPercent
+        min: 80
+        max: 100
+      - key: multiTapPercent
+        min: 40
+        max: 100
+      - key: choices
+        min: 7
+        max: 999
     - id: c17-7
       firstLevel: 151
       lastLevel: 151
@@ -5613,38 +5965,47 @@ MonoBehaviour:
         min: 7
         max: 7
       - key: rows
-        min: 9
-        max: 9
+        min: 11
+        max: 11
       - key: minMoves
-        min: 27
-        max: 29
+        min: 67
+        max: 68
       - key: path
-        min: 22
-        max: 38
+        min: 7
+        max: 67
       - key: sinks
         min: 6
-        max: 6
+        max: 7
       - key: colors
         min: 3
         max: 3
       - key: sinksPerColor
         min: 2
-        max: 2
+        max: 3
       - key: crossSplits
         min: 0
         max: 1
       - key: decoys
-        min: 5
-        max: 7
+        min: 6
+        max: 8
       - key: locked
         min: 1
-        max: 2
+        max: 3
       - key: bridges
         min: 0
         max: 1
       - key: needBridge
         min: 0
         max: 0
+      - key: wrongPercent
+        min: 80
+        max: 100
+      - key: multiTapPercent
+        min: 40
+        max: 100
+      - key: choices
+        min: 7
+        max: 999
     - id: c17-8
       firstLevel: 152
       lastLevel: 152
@@ -5653,31 +6014,31 @@ MonoBehaviour:
         min: 7
         max: 7
       - key: rows
-        min: 9
-        max: 9
+        min: 11
+        max: 11
       - key: minMoves
-        min: 29
-        max: 31
+        min: 68
+        max: 69
       - key: path
-        min: 23
-        max: 39
+        min: 7
+        max: 67
       - key: sinks
         min: 6
-        max: 6
+        max: 7
       - key: colors
         min: 3
         max: 3
       - key: sinksPerColor
         min: 2
-        max: 2
+        max: 3
       - key: crossSplits
         min: 0
         max: 1
       - key: decoys
         min: 6
-        max: 7
+        max: 8
       - key: locked
-        min: 2
+        min: 1
         max: 3
       - key: bridges
         min: 0
@@ -5685,6 +6046,15 @@ MonoBehaviour:
       - key: needBridge
         min: 0
         max: 0
+      - key: wrongPercent
+        min: 80
+        max: 100
+      - key: multiTapPercent
+        min: 40
+        max: 100
+      - key: choices
+        min: 7
+        max: 999
     - id: c17-9
       firstLevel: 153
       lastLevel: 153
@@ -5693,31 +6063,31 @@ MonoBehaviour:
         min: 7
         max: 7
       - key: rows
-        min: 9
-        max: 9
+        min: 11
+        max: 11
       - key: minMoves
-        min: 31
-        max: 33
+        min: 69
+        max: 70
       - key: path
-        min: 24
-        max: 41
+        min: 7
+        max: 67
       - key: sinks
         min: 6
-        max: 6
+        max: 7
       - key: colors
         min: 3
         max: 3
       - key: sinksPerColor
         min: 2
-        max: 2
+        max: 3
       - key: crossSplits
         min: 0
         max: 1
       - key: decoys
         min: 6
-        max: 7
+        max: 8
       - key: locked
-        min: 2
+        min: 1
         max: 3
       - key: bridges
         min: 0
@@ -5725,6 +6095,15 @@ MonoBehaviour:
       - key: needBridge
         min: 0
         max: 0
+      - key: wrongPercent
+        min: 80
+        max: 100
+      - key: multiTapPercent
+        min: 40
+        max: 100
+      - key: choices
+        min: 7
+        max: 999
     - id: c18-1
       firstLevel: 154
       lastLevel: 154
@@ -5733,14 +6112,14 @@ MonoBehaviour:
         min: 7
         max: 7
       - key: rows
-        min: 9
-        max: 9
+        min: 12
+        max: 12
       - key: minMoves
-        min: 22
-        max: 24
+        min: 70
+        max: 71
       - key: path
-        min: 22
-        max: 36
+        min: 8
+        max: 72
       - key: sinks
         min: 8
         max: 8
@@ -5752,19 +6131,28 @@ MonoBehaviour:
         max: 2
       - key: crossSplits
         min: 0
-        max: 0
+        max: 1
       - key: decoys
+        min: 2
+        max: 4
+      - key: locked
+        min: 2
+        max: 4
+      - key: bridges
         min: 1
         max: 2
-      - key: locked
-        min: 0
-        max: 1
-      - key: bridges
-        min: 0
-        max: 1
       - key: needBridge
         min: 0
         max: 0
+      - key: wrongPercent
+        min: 85
+        max: 100
+      - key: multiTapPercent
+        min: 40
+        max: 100
+      - key: choices
+        min: 8
+        max: 999
     - id: c18-2
       firstLevel: 155
       lastLevel: 155
@@ -5773,14 +6161,14 @@ MonoBehaviour:
         min: 7
         max: 7
       - key: rows
-        min: 9
-        max: 9
+        min: 12
+        max: 12
       - key: minMoves
-        min: 24
-        max: 26
+        min: 71
+        max: 72
       - key: path
-        min: 23
-        max: 37
+        min: 8
+        max: 72
       - key: sinks
         min: 8
         max: 8
@@ -5792,19 +6180,28 @@ MonoBehaviour:
         max: 2
       - key: crossSplits
         min: 0
-        max: 0
-      - key: decoys
-        min: 1
-        max: 2
-      - key: locked
-        min: 1
-        max: 2
-      - key: bridges
-        min: 0
         max: 1
+      - key: decoys
+        min: 2
+        max: 4
+      - key: locked
+        min: 2
+        max: 4
+      - key: bridges
+        min: 1
+        max: 2
       - key: needBridge
         min: 0
         max: 0
+      - key: wrongPercent
+        min: 85
+        max: 100
+      - key: multiTapPercent
+        min: 40
+        max: 100
+      - key: choices
+        min: 8
+        max: 999
     - id: c18-3
       firstLevel: 156
       lastLevel: 156
@@ -5813,14 +6210,14 @@ MonoBehaviour:
         min: 7
         max: 7
       - key: rows
-        min: 9
-        max: 9
+        min: 12
+        max: 12
       - key: minMoves
-        min: 26
-        max: 28
+        min: 72
+        max: 73
       - key: path
-        min: 24
-        max: 38
+        min: 8
+        max: 72
       - key: sinks
         min: 8
         max: 8
@@ -5834,17 +6231,26 @@ MonoBehaviour:
         min: 0
         max: 1
       - key: decoys
-        min: 1
-        max: 2
+        min: 2
+        max: 4
       - key: locked
-        min: 1
-        max: 2
+        min: 2
+        max: 4
       - key: bridges
         min: 1
-        max: 1
+        max: 2
       - key: needBridge
         min: 0
         max: 0
+      - key: wrongPercent
+        min: 85
+        max: 100
+      - key: multiTapPercent
+        min: 40
+        max: 100
+      - key: choices
+        min: 8
+        max: 999
     - id: c18-4
       firstLevel: 157
       lastLevel: 157
@@ -5853,14 +6259,14 @@ MonoBehaviour:
         min: 7
         max: 7
       - key: rows
-        min: 9
-        max: 9
+        min: 12
+        max: 12
       - key: minMoves
-        min: 27
-        max: 29
+        min: 73
+        max: 74
       - key: path
-        min: 25
-        max: 39
+        min: 8
+        max: 72
       - key: sinks
         min: 8
         max: 8
@@ -5875,16 +6281,25 @@ MonoBehaviour:
         max: 1
       - key: decoys
         min: 2
-        max: 3
+        max: 4
       - key: locked
         min: 2
-        max: 3
+        max: 4
       - key: bridges
         min: 1
-        max: 1
+        max: 2
       - key: needBridge
         min: 0
         max: 0
+      - key: wrongPercent
+        min: 85
+        max: 100
+      - key: multiTapPercent
+        min: 40
+        max: 100
+      - key: choices
+        min: 8
+        max: 999
     - id: c18-5
       firstLevel: 158
       lastLevel: 158
@@ -5893,14 +6308,14 @@ MonoBehaviour:
         min: 7
         max: 7
       - key: rows
-        min: 9
-        max: 9
+        min: 12
+        max: 12
       - key: minMoves
-        min: 29
-        max: 30
+        min: 74
+        max: 75
       - key: path
-        min: 26
-        max: 40
+        min: 8
+        max: 72
       - key: sinks
         min: 8
         max: 8
@@ -5915,16 +6330,25 @@ MonoBehaviour:
         max: 1
       - key: decoys
         min: 2
-        max: 3
+        max: 4
       - key: locked
-        min: 2
-        max: 3
+        min: 3
+        max: 5
       - key: bridges
         min: 1
         max: 2
       - key: needBridge
         min: 0
         max: 0
+      - key: wrongPercent
+        min: 85
+        max: 100
+      - key: multiTapPercent
+        min: 40
+        max: 100
+      - key: choices
+        min: 8
+        max: 999
     - id: c18-6
       firstLevel: 159
       lastLevel: 159
@@ -5933,14 +6357,14 @@ MonoBehaviour:
         min: 7
         max: 7
       - key: rows
-        min: 9
-        max: 9
+        min: 12
+        max: 12
       - key: minMoves
-        min: 31
-        max: 32
+        min: 75
+        max: 76
       - key: path
-        min: 27
-        max: 41
+        min: 8
+        max: 72
       - key: sinks
         min: 8
         max: 8
@@ -5955,16 +6379,25 @@ MonoBehaviour:
         max: 1
       - key: decoys
         min: 2
-        max: 3
+        max: 4
       - key: locked
         min: 3
-        max: 4
+        max: 5
       - key: bridges
         min: 1
         max: 2
       - key: needBridge
         min: 0
         max: 0
+      - key: wrongPercent
+        min: 85
+        max: 100
+      - key: multiTapPercent
+        min: 40
+        max: 100
+      - key: choices
+        min: 9
+        max: 999
     - id: c18-7
       firstLevel: 160
       lastLevel: 160
@@ -5973,14 +6406,14 @@ MonoBehaviour:
         min: 7
         max: 7
       - key: rows
-        min: 9
-        max: 9
+        min: 12
+        max: 12
       - key: minMoves
-        min: 32
-        max: 34
+        min: 76
+        max: 77
       - key: path
-        min: 28
-        max: 42
+        min: 8
+        max: 72
       - key: sinks
         min: 8
         max: 8
@@ -5995,16 +6428,25 @@ MonoBehaviour:
         max: 1
       - key: decoys
         min: 2
-        max: 3
+        max: 4
       - key: locked
         min: 3
-        max: 4
+        max: 5
       - key: bridges
         min: 1
         max: 2
       - key: needBridge
         min: 0
         max: 0
+      - key: wrongPercent
+        min: 85
+        max: 100
+      - key: multiTapPercent
+        min: 40
+        max: 100
+      - key: choices
+        min: 9
+        max: 999
     - id: c18-8
       firstLevel: 161
       lastLevel: 161
@@ -6013,14 +6455,14 @@ MonoBehaviour:
         min: 7
         max: 7
       - key: rows
-        min: 9
-        max: 9
+        min: 12
+        max: 12
       - key: minMoves
-        min: 34
-        max: 36
+        min: 77
+        max: 78
       - key: path
-        min: 29
-        max: 42
+        min: 8
+        max: 72
       - key: sinks
         min: 8
         max: 8
@@ -6035,16 +6477,25 @@ MonoBehaviour:
         max: 1
       - key: decoys
         min: 2
-        max: 3
+        max: 4
       - key: locked
         min: 3
-        max: 4
+        max: 5
       - key: bridges
         min: 1
         max: 2
       - key: needBridge
         min: 0
         max: 0
+      - key: wrongPercent
+        min: 85
+        max: 100
+      - key: multiTapPercent
+        min: 40
+        max: 100
+      - key: choices
+        min: 9
+        max: 999
     - id: c18-9
       firstLevel: 162
       lastLevel: 162
@@ -6053,14 +6504,14 @@ MonoBehaviour:
         min: 7
         max: 7
       - key: rows
-        min: 9
-        max: 9
+        min: 12
+        max: 12
       - key: minMoves
-        min: 36
-        max: 38
+        min: 78
+        max: 79
       - key: path
-        min: 30
-        max: 42
+        min: 8
+        max: 72
       - key: sinks
         min: 8
         max: 8
@@ -6074,10 +6525,10 @@ MonoBehaviour:
         min: 0
         max: 1
       - key: decoys
-        min: 3
+        min: 2
         max: 4
       - key: locked
-        min: 4
+        min: 3
         max: 5
       - key: bridges
         min: 1
@@ -6085,6 +6536,15 @@ MonoBehaviour:
       - key: needBridge
         min: 0
         max: 0
+      - key: wrongPercent
+        min: 85
+        max: 100
+      - key: multiTapPercent
+        min: 40
+        max: 100
+      - key: choices
+        min: 9
+        max: 999
   challengeDifficulty:
     tiers:
     - id: ch-1

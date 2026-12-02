@@ -39,6 +39,9 @@ namespace ResolverMaster.Games.Plumber
         /// <summary>ErNa-017: the levels already played (chapters 1-13) never change: their number, place, grid and minimum.</summary>
         public const int FrozenLevels = 117;
 
+        /// <summary>ErNa-018: minimum moves of the last Story level (level 162).</summary>
+        public static readonly (int min, int max) FinalMinMoves = (76, 80);
+
         /// <summary>ErNa-017: SHA-256 of the first <see cref="FrozenLevels"/> levels as saved before chapters 14-18 were added.</summary>
         public const string FrozenFingerprint = "63a577875caa5badf605a7eab48f872d84439e16d767f6068ccf44bac82c9cb9";
 

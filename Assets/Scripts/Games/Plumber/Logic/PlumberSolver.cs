@@ -25,6 +25,11 @@ namespace ResolverMaster.Games.Plumber
         public int Expanded;
         /// <summary>True when the search stopped at its node limit (the level is treated as not solvable).</summary>
         public bool LimitReached;
+        /// <summary>
+        /// ErNa-018: decisions along the solution where the most constrained open end still had 2 or more possible orientations (no
+        /// forced move left): how often the player has to choose instead of following a single road.
+        /// </summary>
+        public int Choices;
     }
 
     /// <summary>
@@ -43,7 +48,7 @@ namespace ResolverMaster.Games.Plumber
     /// </summary>
     public static class PlumberSolver
     {
-        public const int MaxCells = 64;
+        public const int MaxCells = 128;
         public const int DefaultMaxExpansions = 4000000;
         const int Inf = int.MaxValue / 4;
 
@@ -69,6 +74,7 @@ namespace ResolverMaster.Games.Plumber
             public bool[] IsSource;
             public int Expanded, MaxExpansions, NextBound;
             public bool Limit;
+            public int Choices;   // ErNa-018: counted while the found solution unwinds
 
             // per depth scratch: target cells, their option counts
             public int[] Req, Forb, DemandColor;
@@ -198,6 +204,7 @@ namespace ResolverMaster.Games.Plumber
             }
             result.Expanded = s.Expanded;
             if (!found) return Fail(result, "no closed pipe network joins every sink to a source of its color");
+            result.Choices = s.Choices;
 
             // solution: taps per cell, water order from a real water computation on the solved grid
             var solved = grid.Clone();
@@ -311,7 +318,11 @@ namespace ResolverMaster.Games.Plumber
                 s.Mask[target] = m;
                 s.Color[target] = color;
                 s.Chosen[target] = i;
-                if (Dfs(s, g + cost, bound)) return true;
+                if (Dfs(s, g + cost, bound))
+                {
+                    if (bestCount >= 2) s.Choices++;
+                    return true;
+                }
                 s.Mask[target] = -1;
                 s.Color[target] = -1;
                 s.Chosen[target] = -1;

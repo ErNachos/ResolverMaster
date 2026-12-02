@@ -61,6 +61,16 @@ namespace ResolverMaster.Editor
             var defaults = ScriptableObject.CreateInstance<PlumberConfig>();
             int chapters = 0, tiers = 0;
             for (int i = asset.chapters.Count; i < defaults.chapters.Count; i++, chapters++) asset.chapters.Add(defaults.chapters[i]);
+            // ErNa-018: the tiers of the levels after the frozen ones (118-162) were generated again with the hardness keys: an asset whose
+            // tiers there lack them gets the new ones (the levels 1-117 and their tiers never change)
+            int frozen = PlumberLevelSet.FrozenLevels;
+            bool replaced = false;
+            if (asset.storyDifficulty.tiers.Exists(t => t.firstLevel > frozen && !t.TryGet(PlumberDifficulty.Wrong, out _)))
+            {
+                asset.storyDifficulty.tiers.RemoveAll(t => t.firstLevel > frozen);
+                replaced = true;
+                Debug.Log($"ConfigAssets: Story tiers after level {frozen} replaced by the ErNa-018 ones");
+            }
             int last = asset.storyDifficulty.LastLevel;
             foreach (var t in defaults.storyDifficulty.tiers)
                 if (t.firstLevel > last)
@@ -69,7 +79,7 @@ namespace ResolverMaster.Editor
                     tiers++;
                 }
             Object.DestroyImmediate(defaults);
-            if (chapters == 0 && tiers == 0) return;
+            if (chapters == 0 && tiers == 0 && !replaced) return;
             EditorUtility.SetDirty(asset);
             Debug.Log($"ConfigAssets: {chapters} chapter(s) and {tiers} Story tier(s) added to {PlumberConfigPath}");
         }

@@ -268,16 +268,22 @@ namespace ResolverMaster.Editor.Plumber
             PlumberGenerator.Generate(settings, TimingSeedBase - 1);   // warm-up (JIT)
             var times = new List<double>();
             var attempts = new List<int>();
+            int failed = 0;
             for (int i = 0; i < TimingSamples; i++)
             {
                 var sw = Stopwatch.StartNew();
-                var r = PlumberGenerator.Generate(settings, TimingSeedBase + i);
+                try
+                {
+                    var r = PlumberGenerator.Generate(settings, TimingSeedBase + i);
+                    attempts.Add(r.Attempts);
+                }
+                catch (InvalidOperationException) { failed++; }   // ErNa-018: the Story moves on to the next fixed seed in this case
                 sw.Stop();
                 times.Add(sw.Elapsed.TotalMilliseconds);
-                attempts.Add(r.Attempts);
             }
             return $"generator {settings.Width}x{settings.Height} {settings.Layout} (tier {tier.id}), {TimingSamples} seeds: average {times.Average():0.00} ms " +
-                   $"(min {times.Min():0.00}, max {times.Max():0.00}), average attempts {attempts.Average():0.0}";
+                   $"(min {times.Min():0.00}, max {times.Max():0.00}), average attempts {(attempts.Count > 0 ? attempts.Average() : 0):0.0}, " +
+                   $"seeds without a level within the attempts {failed}";
         }
 
         static void WriteDoc(PlumberConfig cfg, List<Generated> levels, string timing)
@@ -291,23 +297,26 @@ namespace ResolverMaster.Editor.Plumber
             sb.Append("*Ponti* = ponti sulla griglia (tra parentesi quelli con l'acqua nei due canali nella soluzione); *Bloccati* = pezzi che non ruotano; ");
             sb.Append("*Percorso* = tubi attraversati dall'acqua nella soluzione ottima. ");
             sb.Append("*Croci*: tra parentesi quelle sul percorso (dal Capitolo 10 una croce bagnata divide il flusso verso 3 lati); ");
-            sb.Append("*Arrivi* tra parentesi: per colore; *Risolutore* = tempo del risolutore esatto su quel livello.\n");
+            sb.Append("*Arrivi* tra parentesi: per colore; *Risolutore* = tempo del risolutore esatto su quel livello. ");
+            sb.Append("ErNa-018: *Sbagliati* = pezzi girabili della soluzione che partono storti / pezzi girabili; *2-3 tocchi* = quelli che ne chiedono 2 o 3; ");
+            sb.Append("*Scelte* = decisioni con 2 o più orientamenti possibili lungo la soluzione.\n");
             foreach (var chapter in levels.GroupBy(g => g.Level.chapter))
             {
                 var theme = chapter.Key - 1 < cfg.chapters.Count ? cfg.chapters[chapter.Key - 1] : null;
                 sb.Append($"\n## Capitolo {chapter.Key}{(theme != null ? " — `" + theme.nameKey + "`" : "")}\n\n");
-                sb.Append("| Livello | Nel cap. | Gradino | Griglia | Fonti | Arrivi | Colori | Dritti | Curve | T | Croci | Ponti | Bloccati | Mosse minime | Percorso | Seed | Tentativi | Risolutore (ms) |\n");
-                sb.Append("|---:|---:|---|---|---:|---|---:|---:|---:|---|---|---|---:|---:|---:|---:|---:|---:|\n");
+                sb.Append("| Livello | Nel cap. | Gradino | Griglia | Fonti | Arrivi | Colori | Dritti | Curve | T | Croci | Ponti | Bloccati | Mosse minime | Percorso | Sbagliati | 2-3 tocchi | Scelte | Seed | Tentativi | Risolutore (ms) |\n");
+                sb.Append("|---:|---:|---|---|---:|---|---:|---:|---:|---|---|---|---:|---:|---:|---|---:|---:|---:|---:|---:|\n");
                 foreach (var g in chapter)
                 {
                     var l = g.Level;
                     var grid = l.CreateGrid();
+                    var hard = PlumberGenerator.Measure(grid, g.Solution);
                     string perColor = grid.Count(PieceKind.Sink) > grid.ColorCount()
                         ? " (" + string.Join("+", Enumerable.Range(0, grid.ColorCount()).Select(grid.CountSinks)) + ")" : "";
                     sb.Append($"| {l.number} | {l.index + 1} | {l.tier} | {l.width}x{l.height} | {grid.Count(PieceKind.Source)} | {grid.Count(PieceKind.Sink)}{perColor} | " +
                               $"{grid.ColorCount()} | {grid.Count(PieceKind.Straight)} | {grid.Count(PieceKind.Curve)} | " +
                               $"{grid.Count(PieceKind.Tee)} ({g.Solution.TeesOnPath}) | {grid.Count(PieceKind.Cross)} ({g.Solution.CrossesOnPath}) | {grid.Count(PieceKind.Bridge)} ({g.Solution.BridgesCrossed}) | " +
-                              $"{grid.CountLocked()} | {l.minMoves} | {l.path} | {l.seed} | {g.Attempts} | {g.SolverMs:0.0} |\n");
+                              $"{grid.CountLocked()} | {l.minMoves} | {l.path} | {hard.Wrong}/{hard.Turnable} | {hard.MultiTap} | {hard.Choices} | {l.seed} | {g.Attempts} | {g.SolverMs:0.0} |\n");
                 }
             }
             sb.Append("\n## Gradini di difficoltà (PlumberConfig)\n\n| Gradino | Livelli | Valori |\n|---|---|---|\n");

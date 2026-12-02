@@ -49,6 +49,12 @@ namespace ResolverMaster.Games.Plumber
             /// <summary>ErNa-009 (<see cref="Layout.Tree"/>): fountains in all and per color, crosses used as dividers, decoys off the routes.</summary>
             public DifficultyRange Sinks = new DifficultyRange(PlumberDifficulty.Sinks, 1, 1), SinksPerColor = new DifficultyRange(PlumberDifficulty.SinksPerColor, 1, 1),
                 CrossSplits = new DifficultyRange(PlumberDifficulty.CrossSplits, 0, 0), Decoys = new DifficultyRange(PlumberDifficulty.Decoys, 0, 0);
+            /// <summary>
+            /// ErNa-018 (tiers with <see cref="PlumberDifficulty.Wrong"/>): least percent of wrong turnable pieces on the solution, least percent
+            /// needing 2-3 taps, least decisions (<see cref="PlumberSolution.Choices"/>). 0 = the older behaviour (same random sequence).
+            /// </summary>
+            public int WrongPercent, MultiTapPercent, MinChoices;
+            public bool Hard => WrongPercent > 0;
             public int MaxAttempts = 20000;
             /// <summary>Solver node limit per candidate: harder candidates are skipped.</summary>
             public int SolverLimit = 400000;
@@ -58,7 +64,7 @@ namespace ResolverMaster.Games.Plumber
                 int sinks = tier.GetOr(PlumberDifficulty.Sinks, 1).min;
                 int colors = tier.GetOr(PlumberDifficulty.Colors, 1).min;
                 bool tree = tier.TryGet(PlumberDifficulty.SinksPerColor, out _);
-                return new Settings
+                var s = new Settings
                 {
                     Width = tier.Get(PlumberDifficulty.Cols).min,
                     Height = tier.Get(PlumberDifficulty.Rows).min,
@@ -78,7 +84,12 @@ namespace ResolverMaster.Games.Plumber
                     Decoys = tier.GetOr(PlumberDifficulty.Decoys, 0),
                     // bigger branching networks: a larger search budget per candidate (still a number, never a time)
                     SolverLimit = tree ? TreeSolverLimit : 400000,
+                    WrongPercent = tier.GetOr(PlumberDifficulty.Wrong, 0).min,
+                    MultiTapPercent = tier.GetOr(PlumberDifficulty.MultiTap, 0).min,
+                    MinChoices = tier.GetOr(PlumberDifficulty.Choices, 0).min,
                 };
+                if (s.Hard) s.SolverLimit = TreeSolverLimit;
+                return s;
             }
         }
 
@@ -120,6 +131,7 @@ namespace ResolverMaster.Games.Plumber
                 if (settings.Layout == Layout.Single && sol.TeesOnPath > 0) continue;   // chapter 1: a T is only a decoy
                 if (settings.Layout == Layout.Fork && sol.TeesOnPath == 0) continue;
                 if (settings.Layout == Layout.Tree && sol.CrossesOnPath < settings.CrossSplits.min) continue;   // the divider is used
+                if (settings.Hard && !Measure(grid, sol).Meets(settings)) continue;   // ErNa-018: many moves, and not solved at a glance
                 if (settings.NeedBridge)
                 {
                     // the bridge must be needed: with crosses in its place (mixing) the level becomes impossible
@@ -229,6 +241,17 @@ namespace ResolverMaster.Games.Plumber
             for (int c = 0; c < n; c++)
                 if (!onRoute[c]) free.Add(c);
             rng.Shuffle(free);
+            // ErNa-018: credible decoys: the free cells touching a route come first, so a decoy always offers a way off the road
+            if (s.Hard)
+            {
+                // stable partition (List.Sort is not stable: its order could differ between runtimes)
+                var near = new List<int>();
+                var far = new List<int>();
+                foreach (int c in free) (NextToRoute(topo, c, onRoute) ? near : far).Add(c);
+                free.Clear();
+                free.AddRange(near);
+                free.AddRange(far);
+            }
             int decoyTees, crosses;
             if (s.Layout == Layout.Tree)
             {
@@ -277,8 +300,84 @@ namespace ResolverMaster.Games.Plumber
                 }
             }
             for (int c = 0; c < n; c++)
-                if (grid.Pieces[c].IsRotatable) grid.Pieces[c].Rotation = rng.Next(topo.RotationSteps);
+            {
+                if (!grid.Pieces[c].IsRotatable) continue;
+                if (s.Hard && onRoute[c]) grid.Pieces[c].Rotation = HardRotation(topo, rng, c, grid.Pieces[c].Kind, open[c]);
+                else grid.Pieces[c].Rotation = rng.Next(topo.RotationSteps);
+            }
             return grid;
+        }
+
+        /// <summary>
+        /// ErNa-018: the start rotation of a route piece, a number of taps away from the rotation the route asks for: a straight is wrong
+        /// 9 times out of 10 (1 tap, it has only 2 orientations), a curve or a T needs 0/1/2/3 taps with weights 1/3/5/4 (mostly 2 or 3).
+        /// </summary>
+        static int HardRotation(SquareTopology topo, SeededRandom rng, int cell, PieceKind kind, int open)
+        {
+            int right = RotationFor(topo, cell, PieceShapes.BaseMask(kind), open);
+            if (right < 0) return rng.Next(topo.RotationSteps);
+            int taps;
+            if (kind == PieceKind.Straight) taps = rng.Chance(0.9) ? 1 : 0;
+            else
+            {
+                int r = rng.Next(13);
+                taps = r < 1 ? 0 : r < 4 ? 1 : r < 9 ? 2 : 3;
+            }
+            // a piece with rotation k needs taps t when k + t = right (mod 4)
+            return ((right - taps) % topo.RotationSteps + topo.RotationSteps) % topo.RotationSteps;
+        }
+
+        static bool NextToRoute(SquareTopology topo, int cell, bool[] onRoute)
+        {
+            for (int d = 0; d < topo.DirectionCount; d++)
+            {
+                int nb = topo.Neighbor(cell, d);
+                if (nb >= 0 && onRoute[nb]) return true;
+            }
+            return false;
+        }
+
+        /// <summary>ErNa-018: how hard a level is beyond its minimum moves (on its optimal solution).</summary>
+        public readonly struct Hardness
+        {
+            /// <summary>Straight, curve and T pieces on the solution that the player can turn (not locked).</summary>
+            public readonly int Turnable;
+            /// <summary>Of those, the ones that start wrong (1-3 taps) and the ones that need 2 or 3 taps.</summary>
+            public readonly int Wrong, MultiTap;
+            /// <summary>Decisions with 2 or more possible orientations along the solution.</summary>
+            public readonly int Choices;
+
+            public Hardness(int turnable, int wrong, int multiTap, int choices)
+            {
+                Turnable = turnable;
+                Wrong = wrong;
+                MultiTap = multiTap;
+                Choices = choices;
+            }
+
+            public int WrongPercent => Turnable == 0 ? 0 : Wrong * 100 / Turnable;
+            public int MultiTapPercent => Turnable == 0 ? 0 : MultiTap * 100 / Turnable;
+
+            public bool Meets(Settings s) => WrongPercent >= s.WrongPercent && MultiTapPercent >= s.MultiTapPercent && Choices >= s.MinChoices;
+
+            public override string ToString() => $"{Wrong}/{Turnable} wrong ({WrongPercent}%), {MultiTap} with 2-3 taps ({MultiTapPercent}%), {Choices} choices";
+        }
+
+        /// <summary>ErNa-018: the <see cref="Hardness"/> of <paramref name="grid"/> on its optimal solution <paramref name="sol"/>.</summary>
+        public static Hardness Measure(PipeGrid grid, PlumberSolution sol)
+        {
+            var taps = new Dictionary<int, int>();
+            foreach (int c in sol.Taps) taps[c] = taps.TryGetValue(c, out int t) ? t + 1 : 1;
+            int turnable = 0, wrong = 0, multi = 0;
+            foreach (int c in sol.PathCells)
+            {
+                if (!grid.Pieces[c].IsRotatable) continue;
+                turnable++;
+                taps.TryGetValue(c, out int t);
+                if (t > 0) wrong++;
+                if (t >= 2) multi++;
+            }
+            return new Hardness(turnable, wrong, multi, sol.Choices);
         }
 
         /// <summary>
