@@ -50,6 +50,20 @@ namespace ResolverMaster.Games.TrafficJam
 
         public override PuzzleBoard CreateBoard(AppServices ctx, RectTransform parent) => TrafficBoardView.Create(ctx, parent, this);
 
+        ResolverMaster.Core.Guide.GuideBook _guide;
+        TrafficSprites _guideSprites;
+        TrafficJamArt _guideArt;
+
+        /// <summary>ErNa-019: the rules of the game (Core tutorial screen).</summary>
+        public override ResolverMaster.Core.Guide.GuideBook Guide => _guide ??= TrafficJamGuide.Build(TrafficJamConfig.LoadOrDefault());
+
+        public override Sprite GuideSprite(string name)
+        {
+            _guideSprites ??= TrafficSprites.For(TrafficJamConfig.LoadOrDefault());
+            _guideArt ??= TrafficJamArt.Load();
+            return TrafficJamGuide.Sprite(name, _guideSprites, _guideArt);
+        }
+
         /// <summary>The Traffic jam Challenge: step table and margins from TrafficJamConfig, generator with the exact solver.</summary>
         public override IChallengeSource Challenge
         {

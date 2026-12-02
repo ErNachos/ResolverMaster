@@ -51,6 +51,18 @@ namespace ResolverMaster.Games.Penguin
 
         public override PuzzleBoard CreateBoard(AppServices ctx, RectTransform parent) => PenguinBoardView.Create(ctx, parent, this);
 
+        ResolverMaster.Core.Guide.GuideBook _guide;
+        PenguinArt _guideArt;
+
+        /// <summary>ErNa-019: the rules of the game (Core tutorial screen).</summary>
+        public override ResolverMaster.Core.Guide.GuideBook Guide => _guide ??= PenguinGuide.Build();
+
+        public override Sprite GuideSprite(string name)
+        {
+            _guideArt ??= PenguinArt.Load();
+            return _guideArt.Get(name);
+        }
+
         /// <summary>The Pino Challenge: step table and margins from PenguinConfig, generator with the exact solver.</summary>
         public override IChallengeSource Challenge => _challenge ??= PenguinConfig.LoadOrDefault().CreateChallenge();
 

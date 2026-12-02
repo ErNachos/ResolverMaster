@@ -11,3 +11,16 @@ penguin.chapter6.name = Pole
 penguin.chapter7.name = Aurora
 
 penguin.splash = Splash! Into the water!
+
+# ErNa-019: "How to play"
+penguin.guide.play = Swipe: Pino slides until something stops him. Every slide is a move.
+penguin.guide.goal = Collect all the fish, then reach the igloo. Watch out for water: fall in and the level starts again!
+penguin.guide.field.title = On the ice
+penguin.guide.ice = Ice
+penguin.guide.rock = Rock
+penguin.guide.snow = Snow
+penguin.guide.water = Water
+penguin.guide.block = Block
+penguin.guide.second = Second penguin
+penguin.guide.field = You slide on ice, a rock stops you before it, snow stops you on it. Ice blocks are pushed until something stops them.
+penguin.guide.two = With two penguins you slide together: each goes into its own igloo, with the flag of its color.

@@ -11,3 +11,16 @@ penguin.chapter6.name = Polo
 penguin.chapter7.name = Aurora
 
 penguin.splash = Splash! In acqua!
+
+# ErNa-019: "Come si gioca"
+penguin.guide.play = Scorri con il dito: Pino scivola finché qualcosa lo ferma. Ogni scivolata è una mossa.
+penguin.guide.goal = Raccogli tutti i pesci, poi raggiungi l'igloo. Attenzione all'acqua: se ci cadi, il livello ricomincia!
+penguin.guide.field.title = Sul ghiaccio
+penguin.guide.ice = Ghiaccio
+penguin.guide.rock = Roccia
+penguin.guide.snow = Neve
+penguin.guide.water = Acqua
+penguin.guide.block = Blocco
+penguin.guide.second = Secondo pinguino
+penguin.guide.field = Sul ghiaccio si scivola, la roccia ti ferma prima, la neve ti ferma sopra. I blocchi di ghiaccio si spingono finché qualcosa li ferma.
+penguin.guide.two = Con due pinguini scivolate insieme: ognuno entra nel suo igloo, con la bandierina del suo colore.

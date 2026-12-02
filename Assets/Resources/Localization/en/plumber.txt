@@ -27,3 +27,16 @@ plumber.chapter15.name = The aqueduct
 plumber.chapter16.name = The water garden
 plumber.chapter17.name = The bazaar
 plumber.chapter18.name = The golden city
+
+# ErNa-019: "How to play"
+plumber.guide.play = Tap a piece to turn it. Every tap is a move.
+plumber.guide.water = Join every source to the fountains of its color, with no leaking pipes, then press "Open the water". If you get it wrong, the level starts again.
+plumber.guide.pieces.title = The pieces
+plumber.guide.straight = Straight
+plumber.guide.curve = Curve
+plumber.guide.tee = T
+plumber.guide.cross = Cross
+plumber.guide.bridge = Bridge
+plumber.guide.locked = Locked
+plumber.guide.pieces = Straights, curves and T pieces turn. The cross joins all its sides; the bridge lets two flows cross without mixing.
+plumber.guide.fixed = Crosses, bridges and locked pieces do not turn: tapping them is not a move.

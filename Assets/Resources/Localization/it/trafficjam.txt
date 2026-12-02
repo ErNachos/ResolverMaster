@@ -8,3 +8,11 @@ trafficjam.chapter4.name = Lavori in corso
 trafficjam.chapter5.name = Aeroporto
 trafficjam.chapter6.name = Incrocio
 trafficjam.chapter7.name = Ora di punta
+
+# ErNa-019: "Come si gioca"
+trafficjam.guide.play = Trascina auto e camion nel loro verso. Ogni spostamento è una mossa.
+trafficjam.guide.goal = Libera la strada e fai uscire l'auto rossa dalla sua uscita.
+trafficjam.guide.targets.title = Le uscite
+trafficjam.guide.red = Auto rossa
+trafficjam.guide.blue = Auto blu
+trafficjam.guide.targets = Nei capitoli avanzati arriva anche l'auto blu. Ogni auto esce solo dalla sua uscita, colorata come lei: falle uscire tutte e due.

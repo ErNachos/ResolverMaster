@@ -45,6 +45,20 @@ namespace ResolverMaster.Games.Plumber
 
         public override PuzzleBoard CreateBoard(AppServices ctx, RectTransform parent) => PlumberBoardView.Create(ctx, parent, this);
 
+        ResolverMaster.Core.Guide.GuideBook _guide;
+        PipeSprites _guidePipes;
+        PlumberArt _guideArt;
+
+        /// <summary>ErNa-019: the rules of the game (Core tutorial screen).</summary>
+        public override ResolverMaster.Core.Guide.GuideBook Guide => _guide ??= PlumberGuide.Build(PlumberConfig.LoadOrDefault());
+
+        public override Sprite GuideSprite(string name)
+        {
+            _guidePipes ??= PipeSprites.For(PlumberConfig.LoadOrDefault());
+            _guideArt ??= PlumberArt.Load();
+            return PlumberGuide.Sprite(name, _guidePipes, _guideArt);
+        }
+
         IChallengeSource _challenge;
 
         /// <summary>ErNa-007: the Plumber Challenge (step table and margins from PlumberConfig, generator + exact solver).</summary>

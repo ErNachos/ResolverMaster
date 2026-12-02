@@ -27,3 +27,16 @@ plumber.chapter15.name = L'acquedotto
 plumber.chapter16.name = Il giardino d'acqua
 plumber.chapter17.name = Il bazar
 plumber.chapter18.name = La città d'oro
+
+# ErNa-019: "Come si gioca"
+plumber.guide.play = Tocca un pezzo per ruotarlo. Ogni tocco è una mossa.
+plumber.guide.water = Collega ogni fonte alle fontane del suo colore, senza tubi che perdono, poi premi "Apri l'acqua". Se sbagli, il livello ricomincia.
+plumber.guide.pieces.title = I pezzi
+plumber.guide.straight = Dritto
+plumber.guide.curve = Curva
+plumber.guide.tee = T
+plumber.guide.cross = Croce
+plumber.guide.bridge = Ponte
+plumber.guide.locked = Bloccato
+plumber.guide.pieces = Dritto, curva e T si ruotano. La croce collega tutti i lati; il ponte fa incrociare due flussi senza mescolarli.
+plumber.guide.fixed = Croce, ponte e pezzi bloccati non ruotano: toccarli non conta come mossa.

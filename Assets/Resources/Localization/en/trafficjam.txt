@@ -8,3 +8,11 @@ trafficjam.chapter4.name = Road works
 trafficjam.chapter5.name = Airport
 trafficjam.chapter6.name = Crossroads
 trafficjam.chapter7.name = Rush hour
+
+# ErNa-019: "How to play"
+trafficjam.guide.play = Drag cars and trucks along their own direction. Every slide is a move.
+trafficjam.guide.goal = Clear the road and drive the red car out through its exit.
+trafficjam.guide.targets.title = The exits
+trafficjam.guide.red = Red car
+trafficjam.guide.blue = Blue car
+trafficjam.guide.targets = In later chapters the blue car joins in. Each car leaves only through its own exit, painted in its color: get both of them out.
