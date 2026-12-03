@@ -120,6 +120,9 @@ namespace ResolverMaster.Core.Ads
 
         public bool IsShowing => _showing;
 
+        /// <summary>ErNa-020: started and an ad loaded (the confirmation popup opens only then).</summary>
+        public bool CanShowNow => !_showing && _started && _provider.IsReady;
+
         /// <summary>Blocks new shows and retries after consent withdrawal; an already running ad keeps its completion.</summary>
         public void Stop()
         {

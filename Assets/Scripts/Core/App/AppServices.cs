@@ -31,6 +31,12 @@ namespace ResolverMaster.Core.App
         public TestAdPanel TestAds;
         /// <summary>ErNa-013: input shield, sound pause and "not available" message around a real ad.</summary>
         public AdOverlay AdOverlay;
+        /// <summary>ErNa-020: the confirmation popup before every rewarded ad (above every screen).</summary>
+        public AdConfirmPanel AdConfirm;
+        /// <summary>
+        /// ErNa-020: the only way to start a rewarded ad (popup first, then <see cref="Ads"/>); built with the UI, unless already set.
+        /// </summary>
+        public RewardedAdGate RewardedGate;
         /// <summary>ErNa-013: the privacy consent (UMP); null in the Editor and in the previews ("Privacy options" hidden).</summary>
         public IConsentService Consent;
 

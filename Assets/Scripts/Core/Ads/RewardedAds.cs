@@ -19,6 +19,12 @@ namespace ResolverMaster.Core.Ads
 
         /// <summary>ErNa-013: an ad is on screen (the game ignores Back and taps until it ends).</summary>
         bool IsShowing { get; }
+
+        /// <summary>
+        /// ErNa-020: an ad is loaded and <see cref="Show"/> would really show it (not the "not available" answer). The confirmation
+        /// popup opens only then.
+        /// </summary>
+        bool CanShowNow => IsAvailable;
     }
 
     /// <summary>No ads at all (a phone build without the AdMob plugin): every ad button stays disabled.</summary>

@@ -637,7 +637,7 @@ namespace ResolverMaster.Core.UI.Screens
             if (_run == null || Board == null || Board.IsBusy || Board.Session.MovesMade != 0) return;
             if (!RewardedAds.CanOffer(_ctx.Ads, _run.CanChangeLevel)) return;
             var run = _run;
-            _ctx.Ads.Show(() =>
+            _ctx.RewardedGate.Request(RewardedAdUse.ChangeLevel, () =>
             {
                 if (run != _run || Board.IsBusy || Board.Session.MovesMade != 0 || !run.ChangeLevel())
                 {
@@ -647,15 +647,18 @@ namespace ResolverMaster.Core.UI.Screens
                 RewardDelivered("change-level");
                 _ctx.Save();
                 LoadChallengeLevel(resume: false);
-            }, Refresh);
+            }, Refresh, Refresh);
         }
 
-        /// <summary>ErNa-008, the lifeline: a rewarded ad, then (if watched) the same level from the start, 0 moves, 3 undos.</summary>
+        /// <summary>
+        /// ErNa-008, the lifeline: a rewarded ad, then (if watched) the same level from the start, 0 moves, 3 undos. ErNa-020: the popup
+        /// says "continue the run" in the Challenge and "try again" in the daily challenge (the same level again).
+        /// </summary>
         void ContinueRun()
         {
             if (_run == null || !RewardedAds.CanOffer(_ctx.Ads, _run.CanContinue)) return;
             var run = _run;
-            _ctx.Ads.Show(() =>
+            _ctx.RewardedGate.Request(run.IsDaily ? RewardedAdUse.DailyContinue : RewardedAdUse.Continue, () =>
             {
                 if (run != _run || !run.Continue())
                 {
@@ -668,7 +671,21 @@ namespace ResolverMaster.Core.UI.Screens
                 _end.Hide();
                 _dailyEnd.Hide();
                 LoadChallengeLevel(resume: false);
-            }, Refresh);
+            }, Refresh, Refresh);
+        }
+
+        /// <summary>
+        /// ErNa-020: the button of a rewarded use pressed (the light bulb, "Continue", "Change level"): the same checks as the button,
+        /// then the confirmation popup. Used by the previews and the tests.
+        /// </summary>
+        public void RequestReward(RewardedAdUse use)
+        {
+            switch (use)
+            {
+                case RewardedAdUse.Hint: RequestHint(); break;
+                case RewardedAdUse.ChangeLevel: RequestChangeLevel(); break;
+                default: ContinueRun(); break;
+            }
         }
 
         void ShowPause()
@@ -741,7 +758,7 @@ namespace ResolverMaster.Core.UI.Screens
         {
             if (Board == null || Board.IsBusy || Board.Session.IsSolved || !RewardedAds.CanOffer(_ctx.Ads, Board.CanHint)) return;
             var board = Board;
-            _ctx.Ads.Show(() =>
+            _ctx.RewardedGate.Request(RewardedAdUse.Hint, () =>
             {
                 if (board == Board && !board.IsBusy && !board.Session.IsSolved)
                 {
@@ -751,7 +768,7 @@ namespace ResolverMaster.Core.UI.Screens
                 }
                 else RewardDropped("hint");
                 Refresh();
-            }, Refresh);
+            }, Refresh, Refresh);
         }
 
         /// <summary>ErNa-017: the reward reached its use (logcat filter <see cref="RewardedAdController.LogPrefix"/>).</summary>

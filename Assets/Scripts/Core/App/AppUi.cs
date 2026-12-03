@@ -40,9 +40,16 @@ namespace ResolverMaster.Core.App
             manager.Register(TutorialScreen.Create(ctx, root));   // ErNa-019
             // rewarded ads (ErNa-007): the test panel above every screen (Editor), AdMob on the phone (ErNa-013), chosen in one place
             var adConfig = AdConfig.LoadOrDefault();
+            ctx.AdConfirm = AdConfirmPanel.Create(ctx, root);   // ErNa-020: below the test ad panel, above every screen
             ctx.TestAds = TestAdPanel.Create(ctx, root, adConfig.testAdSeconds);
             ctx.AdOverlay = AdOverlay.Create(ctx, root, adConfig.notAvailableSeconds);
             ctx.Ads ??= RewardedAds.Create(RewardedAds.CurrentKind, adConfig, ctx.TestAds, kind => DeviceAds(ctx, root, kind, adConfig));
+            // ErNa-020: every rewarded ad goes through the confirmation popup; Back while it is open = Cancel
+            ctx.RewardedGate ??= new RewardedAdGate(() => ctx.Ads, ctx.AdConfirm)
+            {
+                Diagnostic = message => Debug.Log($"{RewardedAdController.LogPrefix} {message}"),
+            };
+            manager.BackOverride = ctx.AdConfirm.HandleBack;
             manager.ShowRoot(ScreenIds.Home);
             return manager;
         }

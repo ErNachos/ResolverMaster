@@ -282,6 +282,19 @@ namespace ResolverMaster.Editor
                 },
                 AfterLayout = (ctx, m) => ctx.AdOverlay.ShowNotAvailable(),
             },
+            // ErNa-020: the confirmation popup before the ad, for every use in the three games (named game_* for the color-blind copies)
+            AdConfirmShot(PlumberModule.Id, ResolverMaster.Core.Ads.RewardedAdUse.Hint),
+            AdConfirmShot(PlumberModule.Id, ResolverMaster.Core.Ads.RewardedAdUse.ChangeLevel),
+            AdConfirmShot(PlumberModule.Id, ResolverMaster.Core.Ads.RewardedAdUse.Continue),
+            AdConfirmShot(PlumberModule.Id, ResolverMaster.Core.Ads.RewardedAdUse.DailyContinue),
+            AdConfirmShot(TrafficJamModule.Id, ResolverMaster.Core.Ads.RewardedAdUse.Hint),
+            AdConfirmShot(TrafficJamModule.Id, ResolverMaster.Core.Ads.RewardedAdUse.ChangeLevel),
+            AdConfirmShot(TrafficJamModule.Id, ResolverMaster.Core.Ads.RewardedAdUse.Continue),
+            AdConfirmShot(TrafficJamModule.Id, ResolverMaster.Core.Ads.RewardedAdUse.DailyContinue),
+            AdConfirmShot(PenguinModule.Id, ResolverMaster.Core.Ads.RewardedAdUse.Hint),
+            AdConfirmShot(PenguinModule.Id, ResolverMaster.Core.Ads.RewardedAdUse.ChangeLevel),
+            AdConfirmShot(PenguinModule.Id, ResolverMaster.Core.Ads.RewardedAdUse.Continue),
+            AdConfirmShot(PenguinModule.Id, ResolverMaster.Core.Ads.RewardedAdUse.DailyContinue),
             // ErNa-006: chapters 4-9 (bridges, locked pieces, 3 and 4 colors, 7x9), two levels each from chapter 6 on (also color-blind)
             GameShot("game_c4_33", 32, BoardPreview.Start, win: false),
             GameShot("game_c5_44", 43, BoardPreview.Start, win: false),
@@ -462,6 +475,61 @@ namespace ResolverMaster.Editor
                     home.OnShow();
                     home.ShowCard(Math.Max(0, ctx.Games.Games.ToList().FindIndex(g => g.Id == PenguinModule.Id)));
                 },
+            },
+        };
+
+        // ------------------------------------------------------------------ confirmation popup (ErNa-020)
+
+        /// <summary>
+        /// ErNa-020: the popup of <paramref name="use"/> in <paramref name="gameId"/>, opened through the game screen and the gate as on the
+        /// phone: the light bulb on Story level 6; "Change level" on a Challenge level with 0 moves; "Continue" on the end panel of a lost
+        /// run; "try again" on the end panel of a lost daily challenge.
+        /// </summary>
+        static Shot AdConfirmShot(string gameId, ResolverMaster.Core.Ads.RewardedAdUse use) => new Shot
+        {
+            Name = $"game_adconfirm_{ResolverMaster.Core.Ads.RewardedAdUses.LogName(use).Replace("-", "")}_{gameId}",
+            Setup = (ctx, m) =>
+            {
+                var module = ctx.Games.FindModule(gameId);
+                var game = m.Get<GameScreen>(ScreenIds.Game);
+                if (use == ResolverMaster.Core.Ads.RewardedAdUse.Hint) game.StartLevel(module, 5);
+                else if (use == ResolverMaster.Core.Ads.RewardedAdUse.DailyContinue)
+                {
+                    var run = ResolverMaster.Core.Challenge.DailyChallenge.Begin(ctx.Data.challenge, gameId, ctx.Today,
+                        ResolverMaster.Core.Challenge.DailyChallenge.Steps(module.Challenge));
+                    run.OnSolved(3);
+                    game.StartChallenge(module, run);
+                }
+                else
+                {
+                    var run = ResolverMaster.Core.Challenge.ChallengeRunState.Start(gameId, 4242);
+                    run.SetLevel(ResolverMaster.Core.Challenge.ChallengeRules.Generate(module.Challenge, run.runSeed, 12, 0));
+                    run.stars = 30;
+                    run.levelsCleared = 11;
+                    ctx.Data.challenge.SetRun(run);
+                    ctx.Data.challenge.SubmitScore(gameId, 34, 13);
+                    game.StartChallenge(module, run);
+                }
+                m.PushImmediate(ScreenIds.Game);
+            },
+            AfterLayout = (ctx, m) =>
+            {
+                var game = m.Get<GameScreen>(ScreenIds.Game);
+                game.Board.Refit();
+                game.Board.SnapVisuals();
+                if (use == ResolverMaster.Core.Ads.RewardedAdUse.Continue)
+                {
+                    game.Run.OnFailed();
+                    game.ShowRunOver(game.Run, newRecord: false);
+                }
+                else if (use == ResolverMaster.Core.Ads.RewardedAdUse.DailyContinue)
+                {
+                    game.Run.OnFailed();
+                    game.ShowDailyOver(game.Run);
+                }
+                game.RequestReward(use);
+                if (!ctx.AdConfirm.Showing) throw new InvalidOperationException($"preview {gameId}/{use}: the popup did not open");
+                ctx.AdConfirm.Snap();
             },
         };
 

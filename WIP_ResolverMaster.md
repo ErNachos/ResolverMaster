@@ -18,14 +18,15 @@ Stato verificato sui sorgenti e sulla storia Git al 29/11/2026, baseline monorep
 | Stelle | 3 al minimo di mosse; 2 fino a minimo + max(30%, 2); altrimenti 1; con hint massimo 2; `StarRating.cs` e `PuzzleConfig.asset` |
 | Challenge | 3 annulla per run, un Continua rewarded; cambio livello solo prima di muovere, escluso dalla giornaliera; `ChallengeRun.cs` |
 | Giornaliera | 5 livelli, massimo 15 stelle, un tentativo/giorno per gioco, seed dalla data locale; nessun server/orologio affidabile; `DailyChallenge.cs` |
-| ADV | Rewarded volontari per hint/continua/cambio livello; watchdog 8 s dopo lifecycle osservato, retry caricamento 30 s; `AdConfig.asset` |
+| ADV | Rewarded volontari per hint/continua/cambio livello/salvavita giornaliero, sempre dopo il popup di conferma (ErNa-020: `RewardedAdGate` + `AdConfirmPanel` nel Core; nessun popup se l'annuncio non è pronto); watchdog 8 s dopo lifecycle osservato, retry caricamento 30 s; `AdConfig.asset` |
 | Persistenza | Schema **1**, `save.json` più `.bak`/`.tmp`; backup limitato ai tre file, esclusi SDK e consenso |
 
 Core non dipende dai singoli giochi; riusare i contratti esistenti. Preservare chiavi/ID dei livelli, GUID, versioni e firma. Pubblico dichiarato 13+, limite annunci T impostato prima dell'inizializzazione. APK/Development usano unità pubblicitarie di test; AAB usa ID reali: non dedurre il comportamento nativo dal mock Editor.
 
 ## Ultime verifiche e problemi aperti
 
-- [Report comune 06](../x-Comuni/Audit/06_Report_Rewarded.md), dopo il fix `1f2f4e3`: **102 EditMode pass, 0 fail; validatore 20/20, 0 errori/warning**; APK debug Android riuscito. Sono le ultime verifiche documentate per l'app, successive alle 92 del Report 05.
+- ErNa-020 (03/12/2026, popup di conferma prima dei rewarded): **125 EditMode pass, 0 fail; validatore 22/22, 0 errori/warning** (nuovo controllo `RewardedGate`: nessuna chiamata diretta al servizio annunci fuori da `Core/Ads`); anteprime `game_adconfirm_*` (4 usi × 3 giochi, IT/EN, 9:16 e 9:21, daltonismo) controllate a vista. Nessun APK generato: popup ancora da provare sul telefono.
+- [Report comune 06](../x-Comuni/Audit/06_Report_Rewarded.md), dopo il fix `1f2f4e3`: 102 EditMode pass e validatore 20/20; APK debug Android riuscito (ultima build documentata).
 - Riprodotte quattro failure rewarded prima del fix; testano anche earned tardivi/duplicati, worker thread, consenso, overlay e audio già in pausa. Non attestano AdMob nativo né risoluzione del difetto nella versione Play.
 - Ancora necessari: audio sul telefono, consenso/revoca e tutti e tre i punti rewarded con annunci lunghi/background/store; restore/trasferimento e aggiornamento sopra la build Play. Correlare artefatto distribuito e logcat prima di attribuirgli il fix locale.
 - Warning SDK/toolchain storici e policy pubbliche sul backup restano aperti; nessun aggiornamento delle dipendenze autorizzato da questa sintesi.

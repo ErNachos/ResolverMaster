@@ -62,6 +62,17 @@ ad.test.ready = Fine dell'annuncio
 ad.test.closed = Chiudi
 ad.not_available = Annuncio non disponibile. Riprova tra poco.
 ad.not_completed = Annuncio chiuso prima della fine: nessun premio.
+# ErNa-020: confirmation popup before every rewarded ad
+ad.confirm.watch = Guarda annuncio
+ad.confirm.cancel = Annulla
+ad.confirm.hint.title = Suggerimento
+ad.confirm.hint.text = Guarda un breve annuncio per ricevere un suggerimento? Il suggerimento conta come mossa.
+ad.confirm.continue.title = Continua
+ad.confirm.continue.text = Guarda un breve annuncio per continuare la partita?
+ad.confirm.change.title = Cambia livello
+ad.confirm.change.text = Guarda un breve annuncio per cambiare livello?
+ad.confirm.daily.title = Salvavita
+ad.confirm.daily.text = Guarda un breve annuncio per riprovare?
 
 # Challenge (ErNa-007)
 challenge.level = Challenge · Livello {0}

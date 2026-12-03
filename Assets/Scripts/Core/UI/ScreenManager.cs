@@ -57,8 +57,12 @@ namespace ResolverMaster.Core.UI
             StartCoroutine(Fade(screen, 0f, 1f, () => { if (previous != null) previous.gameObject.SetActive(false); }));
         }
 
+        /// <summary>ErNa-020: a popup above every screen answers Back first (true = handled: the screens see nothing).</summary>
+        public System.Func<bool> BackOverride;
+
         public void Back()
         {
+            if (BackOverride != null && BackOverride()) return;
             if (_busy || Top == null) return;
             if (Top.HandleBack()) return;
             if (_stack.Count <= 1)

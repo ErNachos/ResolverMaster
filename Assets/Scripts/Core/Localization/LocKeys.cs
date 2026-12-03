@@ -84,6 +84,18 @@ namespace ResolverMaster.Core.Localization
         /// <summary>ErNa-017: the ad was closed before the end: no reward.</summary>
         public const string AdNotCompleted = "ad.not_completed";
 
+        // ErNa-020: the confirmation popup before every rewarded ad (one title and one sentence per use, see RewardedAdUses)
+        public const string AdConfirmWatch = "ad.confirm.watch";
+        public const string AdConfirmCancel = "ad.confirm.cancel";
+        public const string AdConfirmTitleHint = "ad.confirm.hint.title";
+        public const string AdConfirmTextHint = "ad.confirm.hint.text";
+        public const string AdConfirmTitleContinue = "ad.confirm.continue.title";
+        public const string AdConfirmTextContinue = "ad.confirm.continue.text";
+        public const string AdConfirmTitleChange = "ad.confirm.change.title";
+        public const string AdConfirmTextChange = "ad.confirm.change.text";
+        public const string AdConfirmTitleDaily = "ad.confirm.daily.title";
+        public const string AdConfirmTextDaily = "ad.confirm.daily.text";
+
         // ErNa-007: Challenge
         /// <summary>"Challenge · Level {0}".</summary>
         public const string ChallengeLevel = "challenge.level";

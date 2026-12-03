@@ -62,6 +62,17 @@ ad.test.ready = End of the ad
 ad.test.closed = Close
 ad.not_available = Ad not available. Try again shortly.
 ad.not_completed = Ad closed before the end: no reward.
+# ErNa-020: confirmation popup before every rewarded ad
+ad.confirm.watch = Watch ad
+ad.confirm.cancel = Cancel
+ad.confirm.hint.title = Hint
+ad.confirm.hint.text = Watch a short ad to get a hint? The hint counts as a move.
+ad.confirm.continue.title = Continue
+ad.confirm.continue.text = Watch a short ad to continue the game?
+ad.confirm.change.title = Change level
+ad.confirm.change.text = Watch a short ad to change level?
+ad.confirm.daily.title = Lifeline
+ad.confirm.daily.text = Watch a short ad to try again?
 
 # Challenge (ErNa-007)
 challenge.level = Challenge · Level {0}
