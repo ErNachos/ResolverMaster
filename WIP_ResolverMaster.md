@@ -16,8 +16,8 @@ Stato verificato sui sorgenti e sulla storia Git al 29/11/2026, baseline monorep
 | Android | Unity 6000.0.85f1, IL2CPP ARM64, API 26–36; `com.eebbproduction.resolvermaster`, 1.0.0, code **3**; `ProjectSettings` |
 | Storia | **117** livelli Idraulico (13 capitoli), **63** Traffic jam e **63** Pino (7 capitoli ciascuno), 9 livelli/capitolo; `Assets/Resources/Games/*/*_story.json` |
 | Stelle | 3 al minimo di mosse; 2 fino a minimo + max(30%, 2); altrimenti 1; con hint massimo 2; `StarRating.cs` e `PuzzleConfig.asset` |
-| Challenge | 3 annulla per run, un Continua rewarded; cambio livello solo prima di muovere, escluso dalla giornaliera; `ChallengeRun.cs` |
-| Giornaliera | 5 livelli, massimo 15 stelle, un tentativo/giorno per gioco, seed dalla data locale; nessun server/orologio affidabile; `DailyChallenge.cs` |
+| Challenge | 3 annulla per run, un Continua rewarded; cambio livello solo prima di muovere, escluso dalla giornaliera; `ChallengeRun.cs`. ErNa-021: curva `challengeDifficulty` alzata (primo livello 8–10 mosse nei tre giochi, minimo dei gradini mai in discesa; Traffic jam 10–13 dal gradino 7 per i tempi di generazione); tabelle in `*Difficulty.Challenge()` e `*Config.asset` |
+| Giornaliera | 5 livelli, massimo 15 stelle, un tentativo/giorno per gioco, seed dalla data locale; nessun server/orologio affidabile; `DailyChallenge.cs`. ErNa-021: gradini dalla tabella separata `dailyDifficulty` (= vecchia tabella Challenge, invariata; `IChallengeSource.DailyTable`) |
 | ADV | Rewarded volontari per hint/continua/cambio livello/salvavita giornaliero, sempre dopo il popup di conferma (ErNa-020: `RewardedAdGate` + `AdConfirmPanel` nel Core; nessun popup se l'annuncio non è pronto); watchdog 8 s dopo lifecycle osservato, retry caricamento 30 s; `AdConfig.asset` |
 | Persistenza | Schema **1**, `save.json` più `.bak`/`.tmp`; backup limitato ai tre file, esclusi SDK e consenso |
 
@@ -25,7 +25,8 @@ Core non dipende dai singoli giochi; riusare i contratti esistenti. Preservare c
 
 ## Ultime verifiche e problemi aperti
 
-- ErNa-020 (03/12/2026, popup di conferma prima dei rewarded): **125 EditMode pass, 0 fail; validatore 22/22, 0 errori/warning** (nuovo controllo `RewardedGate`: nessuna chiamata diretta al servizio annunci fuori da `Core/Ads`); anteprime `game_adconfirm_*` (4 usi × 3 giochi, IT/EN, 9:16 e 9:21, daltonismo) controllate a vista. Nessun APK generato: popup ancora da provare sul telefono.
+- ErNa-021 (07/12/2026): Home con le sole schede (record Challenge e serie record, «—» se mancano; la scheda e GIOCA aprono solo la scelta della modalità); schermata modalità con Storia, Challenge (colore della scheda del gioco, pulsazione leggera) e nuova scheda Sfida del giorno; Challenge più difficile dall'inizio. **130 EditMode pass, 0 fail; validatore 22/22, 0 errori/warning**; anteprime `home_*`, `modes_*`, `challenge_first_*`, `tutorial_modes_*` controllate a vista. Prove Challenge in `docs/*-challenge.md` (Traffic jam: media ≤ 1,9 s, massimo 3,3 s per livello sul PC). Da provare sul telefono: tempi di generazione Traffic jam 7x9 e difficoltà percepita dei primi livelli.
+- ErNa-020 (03/12/2026, popup di conferma prima dei rewarded): 125 EditMode pass, validatore 22/22; popup ancora da provare sul telefono.
 - [Report comune 06](../x-Comuni/Audit/06_Report_Rewarded.md), dopo il fix `1f2f4e3`: 102 EditMode pass e validatore 20/20; APK debug Android riuscito (ultima build documentata).
 - Riprodotte quattro failure rewarded prima del fix; testano anche earned tardivi/duplicati, worker thread, consenso, overlay e audio già in pausa. Non attestano AdMob nativo né risoluzione del difetto nella versione Play.
 - Ancora necessari: audio sul telefono, consenso/revoca e tutti e tre i punti rewarded con annunci lunghi/background/store; restore/trasferimento e aggiornamento sopra la build Play. Correlare artefatto distribuito e logcat prima di attribuirgli il fix locale.

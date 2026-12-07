@@ -173,6 +173,8 @@ namespace ResolverMaster.Games.Plumber
 
         [Header("Challenge (ErNa-007): steps by level of the run, margins, generator attempts per seed")]
         public DifficultyTable challengeDifficulty = PlumberDifficulty.Challenge();
+        /// <summary>ErNa-021: the steps of the daily challenge (the Challenge table before ErNa-021, unchanged: same daily levels).</summary>
+        public DifficultyTable dailyDifficulty = PlumberDifficulty.Daily();
         /// <summary>Margins, seed retries and (ErNa-008) the 5 steps of the daily challenge, from a medium step to a hard one.</summary>
         public ResolverMaster.Core.Challenge.ChallengeSettings challenge = new ResolverMaster.Core.Challenge.ChallengeSettings
         {

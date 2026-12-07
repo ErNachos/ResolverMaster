@@ -59,7 +59,7 @@ namespace ResolverMaster.Core.Challenge
         /// <summary>The run seed of a day: the date itself, so every phone gets the same 5 levels.</summary>
         public static int RunSeed(int dayKey) => dayKey;
 
-        /// <summary>The step (index in the Challenge table) of each daily level, from the tier ids of the settings; unknown ids are skipped.</summary>
+        /// <summary>The step (index in the daily table, ErNa-021) of each daily level, from the tier ids of the settings; unknown ids are skipped.</summary>
         public static List<int> Steps(IChallengeSource source)
         {
             var steps = new List<int>();
@@ -67,7 +67,7 @@ namespace ResolverMaster.Core.Challenge
             if (ids == null) return steps;
             foreach (var id in ids)
             {
-                int i = source.Table.tiers.FindIndex(t => t.id == id);
+                int i = (source.DailyTable ?? source.Table).tiers.FindIndex(t => t.id == id);
                 if (i >= 0) steps.Add(i);
             }
             return steps;

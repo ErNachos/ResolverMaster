@@ -116,11 +116,41 @@ namespace ResolverMaster.Games.TrafficJam
         };
 
         /// <summary>
-        /// Default Challenge table (TJ-001, copied into TrafficJamConfig.asset): steps of 3 levels at the start, then 5; from 4x6 with a few
-        /// cars to 7x9 with trucks, obstacles, two target cars and side exits. Saw-tooth: the minimum drops when a novelty arrives.
-        /// After the last step the run stays on it.
+        /// ErNa-021: default Challenge table (copied into TrafficJamConfig.asset). The curve of TJ-001 moved up: the first level already
+        /// asks 8-10 moves (5x7), the least minimum of a step never goes down (10-13 from step 7 on, before: 5-13 saw-tooth). Not more on
+        /// 7x9: 11+ moves with two target cars took 2-10 s per level (up to 35 s) to generate on a PC in the ErNa-021 trials, too slow for
+        /// the phone; at 10-13 every step stays under 2 s on average (3.3 s at most). Steps of 3 levels at the start, then 5. After the
+        /// last step the run stays on it.
         /// </summary>
         public static DifficultyTable Challenge() => new DifficultyTable
+        {
+            tiers =
+            {
+                //  id      levels  cols  min     cars    trucks  obst  tg side
+                T("ch-1",   1,  3, 5,  8, 10,  8, 10, 0, 1, 0, 0, 1, 0, 0),
+                T("ch-2",   4,  6, 5,  8, 11,  6,  8, 2, 2, 0, 0, 1, 0, 0),
+                T("ch-3",   7,  9, 5,  9, 12,  7,  9, 2, 3, 0, 0, 1, 0, 0),
+                T("ch-4",  10, 12, 6,  9, 12, 10, 12, 2, 3, 0, 0, 1, 0, 0),
+                T("ch-5",  13, 15, 6, 10, 13, 11, 12, 3, 4, 0, 0, 1, 0, 0),
+                T("ch-6",  16, 20, 6, 10, 13, 10, 11, 3, 4, 2, 3, 1, 0, 0),
+                T("ch-7",  21, 25, 6, 10, 13, 11, 11, 4, 4, 3, 4, 1, 0, 0),
+                T("ch-8",  26, 30, 6, 10, 13, 10, 10, 4, 4, 2, 3, 2, 0, 0),
+                T("ch-9",  31, 35, 6, 10, 13, 10, 10, 4, 4, 3, 3, 2, 0, 0),
+                T("ch-10", 36, 40, 6, 10, 13, 11, 11, 4, 4, 1, 2, 1, 1, 1),
+                T("ch-11", 41, 45, 7, 10, 13, 13, 13, 5, 5, 7, 7, 1, 1, 1),
+                T("ch-12", 46, 50, 7, 10, 13, 12, 13, 4, 5, 4, 6, 1, 1, 1),
+                T("ch-13", 51, 55, 7, 10, 13, 10, 10, 6, 6, 8, 8, 2, 1, 1),
+                T("ch-14", 56, 60, 7, 10, 13, 10, 10, 6, 6, 8, 8, 2, 1, 1),
+                T("ch-15", 61, 65, 7, 10, 13, 10, 10, 6, 6, 8, 8, 2, 1, 2),
+                T("ch-16", 66, 70, 7, 10, 13, 10, 10, 6, 6, 8, 8, 2, 2, 2),
+            },
+        };
+
+        /// <summary>
+        /// ErNa-021: the steps of the daily challenge = the Challenge table of TJ-001 (from 4x6 with a few cars to 7x9 with trucks,
+        /// obstacles, two target cars and side exits; saw-tooth). Unchanged, so the daily levels stay the same.
+        /// </summary>
+        public static DifficultyTable Daily() => new DifficultyTable
         {
             tiers =
             {

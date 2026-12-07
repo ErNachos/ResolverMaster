@@ -189,9 +189,9 @@ namespace ResolverMaster.Tests
             // Challenge: same run seed = same level; save in the middle of a level and resume: the same state
             var cfg = UnityEngine.ScriptableObject.CreateInstance<PenguinConfig>();
             var source = cfg.CreateChallenge();
-            var level = ChallengeRules.Generate(source, 99, 47, 0);
-            Assert.AreEqual(level.data, ChallengeRules.Generate(source, 99, 47, 0).data);
-            Assert.AreEqual(2, PenguinLayout.Parse(level.data).PenguinCount, "step ch-12: two penguins");
+            var level = ChallengeRules.Generate(source, 99, 37, 0);
+            Assert.AreEqual(level.data, ChallengeRules.Generate(source, 99, 37, 0).data);
+            Assert.AreEqual(2, PenguinLayout.Parse(level.data).PenguinCount, "step ch-10 (ErNa-021): two penguins");
             var run = ChallengeRunState.Start(PenguinModule.Id, 99);
             run.SetLevel(level);
             var p = new PenguinPuzzle { MoveLimit = run.maxMoves };

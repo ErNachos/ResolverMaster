@@ -72,7 +72,7 @@ namespace ResolverMaster.Games.TrafficJam
                 if (_challenge != null) return _challenge;
                 var cfg = TrafficJamConfig.LoadOrDefault();
                 return _challenge = new TrafficChallenge(cfg.challengeDifficulty, cfg.challenge, cfg.challengeMaxAttempts, cfg.challengeMaxStates,
-                    cfg.maxMinMoves, cfg.climbSteps);
+                    cfg.maxMinMoves, cfg.climbSteps, cfg.dailyDifficulty);
             }
         }
 

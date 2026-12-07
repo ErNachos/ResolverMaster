@@ -105,6 +105,8 @@ namespace ResolverMaster.Games.Penguin
 
         [Header("Challenge: steps by level of the run, margins, generator limits per seed")]
         public DifficultyTable challengeDifficulty = PenguinDifficulty.Challenge();
+        /// <summary>ErNa-021: the steps of the daily challenge (the Challenge table before ErNa-021, unchanged: same daily levels).</summary>
+        public DifficultyTable dailyDifficulty = PenguinDifficulty.Daily();
         /// <summary>Margins (minimum + 60% on the first step down to + 10% on the last, at least +1), seed retries, the 5 daily steps.</summary>
         public ChallengeSettings challenge = new ChallengeSettings
         {
@@ -119,7 +121,7 @@ namespace ResolverMaster.Games.Penguin
             scarfColors.Count == 0 ? Color.white : scarfColors[Mathf.Clamp(penguin, 0, scarfColors.Count - 1)];
 
         public PenguinChallenge CreateChallenge() =>
-            new PenguinChallenge(challengeDifficulty, challenge, challengeMaxAttempts, challengeMaxStates, maxMinMoves, climbSteps);
+            new PenguinChallenge(challengeDifficulty, challenge, challengeMaxAttempts, challengeMaxStates, maxMinMoves, climbSteps, dailyDifficulty);
 
         public static PenguinConfig LoadOrDefault()
         {

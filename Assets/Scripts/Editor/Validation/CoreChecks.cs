@@ -187,7 +187,7 @@ namespace ResolverMaster.Editor.Validation
                     continue;
                 }
                 foreach (var t in ids)
-                    if (source.Table.tiers.FindIndex(x => x.id == t) < 0) report.Error($"'{id}': daily step '{t}' is not in the Challenge table");
+                    if ((source.DailyTable ?? source.Table).tiers.FindIndex(x => x.id == t) < 0) report.Error($"'{id}': daily step '{t}' is not in the daily table");
                 var steps = ResolverMaster.Core.Challenge.DailyChallenge.Steps(source);
                 for (int i = 1; i < steps.Count; i++)
                     if (steps[i] < steps[i - 1]) report.Error($"'{id}': daily step {i + 1} ('{ids[i]}') is easier than step {i} ('{ids[i - 1]}')");

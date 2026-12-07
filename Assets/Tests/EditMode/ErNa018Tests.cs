@@ -109,14 +109,17 @@ namespace ResolverMaster.Tests
             Assert.AreEqual(2, StarRating.Compute(p.MovesMade, min, rules, p.HintUsed));
         }
 
-        /// <summary>SHA-256 of the Challenge levels below, made by the generator before ErNa-018 (same seeds = same levels).</summary>
+        /// <summary>
+        /// SHA-256 of the Challenge levels below, made by the generator before ErNa-018 (same seeds = same levels). ErNa-021: on the old
+        /// Challenge table, now the daily table (the daily challenge levels must not change).
+        /// </summary>
         const string ChallengeFingerprint = "0b50d1a6dab2b91833bf8fce621b72bf39648a42026fd8e473642968760f0d3e";
 
         [Test]
         public void Challenge_SameSeeds_SameLevelsAsBeforeErNa018()
         {
             var sb = new StringBuilder();
-            foreach (var tier in PlumberDifficulty.Challenge().tiers)
+            foreach (var tier in PlumberDifficulty.Daily().tiers)
                 for (int k = 0; k < 3; k++)
                 {
                     var r = PlumberGenerator.Generate(PlumberGenerator.Settings.FromTier(tier, 4000), 20261117 + tier.firstLevel * 31 + k, tier.id, tier.firstLevel);

@@ -316,11 +316,41 @@ namespace ResolverMaster.Games.Plumber
                 R(Colors, colors, colors), R(Locked, lockLo, lockHi), R(Bridges, bridgeLo, bridgeHi), R(NeedBridge, needBridge ? 1 : 0, needBridge ? 1 : 0));
 
         /// <summary>
-        /// Default Challenge table (ErNa-007, copied into PlumberConfig.asset; the asset is the one that counts): one step every 3 levels
-        /// at the start, every 5 later; from 3x4 with one source to 7x9 with 4. Saw-tooth: when a novelty arrives (fork, second color,
-        /// bridge, locked pieces, third and fourth color) the minimum drops. After the last step the run stays on it.
+        /// ErNa-021: default Challenge table (copied into PlumberConfig.asset; the asset is the one that counts). The curve of ErNa-007
+        /// moved up: the first level already asks 8-10 moves (5x7), and the least minimum of a step never goes down from one step to the
+        /// next (a novelty no longer makes the minimum drop). One step every 3 levels at the start, every 5 later; up to 7x9 with 4 colors.
+        /// After the last step the run stays on it.
         /// </summary>
         public static DifficultyTable Challenge() => new DifficultyTable
+        {
+            tiers =
+            {
+                //  id      levels  cols col snk  min      path    tee cr  locked  bridges need
+                S("ch-1",   1,  3, 5, 1, 1,  8, 10,  9, 15, 0, 0, 0, 0, 0, 0, false),
+                S("ch-2",   4,  6, 5, 1, 2,  8, 11,  9, 14, 1, 0, 0, 0, 0, 0, false),
+                S("ch-3",   7,  9, 5, 2, 2,  9, 11,  9, 14, 0, 0, 0, 0, 0, 0, false),
+                S("ch-4",  10, 12, 6, 1, 2,  9, 12, 10, 16, 1, 0, 0, 0, 0, 0, false),
+                S("ch-5",  13, 15, 6, 2, 2, 10, 12, 10, 16, 1, 0, 0, 0, 0, 0, false),
+                S("ch-6",  16, 20, 6, 2, 2, 10, 13, 11, 17, 1, 1, 0, 0, 0, 0, false),
+                S("ch-7",  21, 25, 6, 2, 2, 10, 13, 11, 17, 1, 0, 0, 0, 1, 1, true),
+                S("ch-8",  26, 30, 6, 2, 2, 11, 14, 12, 18, 1, 0, 2, 4, 0, 1, false),
+                S("ch-9",  31, 35, 6, 3, 3, 11, 14, 12, 18, 1, 0, 0, 0, 0, 0, false),
+                S("ch-10", 36, 40, 6, 3, 3, 12, 15, 13, 19, 1, 1, 2, 3, 0, 1, false),
+                S("ch-11", 41, 45, 6, 3, 3, 12, 15, 13, 19, 1, 1, 0, 0, 1, 1, true),
+                S("ch-12", 46, 50, 6, 4, 4, 13, 16, 14, 20, 1, 0, 0, 0, 0, 1, false),
+                S("ch-13", 51, 55, 7, 3, 3, 14, 17, 15, 22, 2, 1, 2, 3, 1, 1, true),
+                S("ch-14", 56, 60, 7, 4, 4, 15, 18, 16, 23, 2, 1, 0, 0, 0, 1, false),
+                S("ch-15", 61, 65, 7, 4, 4, 16, 19, 17, 24, 2, 1, 2, 3, 1, 2, true),
+                S("ch-16", 66, 70, 7, 4, 4, 18, 22, 19, 27, 2, 1, 3, 4, 1, 2, true),
+            },
+        };
+
+        /// <summary>
+        /// ErNa-021: the steps of the daily challenge = the Challenge table of ErNa-007 (one step every 3 levels at the start, every 5
+        /// later; from 3x4 with one source to 7x9 with 4; saw-tooth). Unchanged, so the daily levels stay the same; the daily uses only
+        /// the steps named in <c>ChallengeSettings.dailyTiers</c>, and the margin of each from its index in this table.
+        /// </summary>
+        public static DifficultyTable Daily() => new DifficultyTable
         {
             tiers =
             {

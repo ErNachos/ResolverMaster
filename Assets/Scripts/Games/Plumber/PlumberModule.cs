@@ -68,7 +68,7 @@ namespace ResolverMaster.Games.Plumber
             {
                 if (_challenge != null) return _challenge;
                 var cfg = PlumberConfig.LoadOrDefault();
-                return _challenge = new PlumberChallenge(cfg.challengeDifficulty, cfg.challenge, cfg.challengeMaxAttempts);
+                return _challenge = new PlumberChallenge(cfg.challengeDifficulty, cfg.challenge, cfg.challengeMaxAttempts, cfg.dailyDifficulty);
             }
         }
 

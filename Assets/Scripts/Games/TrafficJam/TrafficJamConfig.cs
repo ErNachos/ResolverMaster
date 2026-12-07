@@ -135,6 +135,8 @@ namespace ResolverMaster.Games.TrafficJam
 
         [Header("Challenge: steps by level of the run, margins, generator limits per seed")]
         public DifficultyTable challengeDifficulty = TrafficDifficulty.Challenge();
+        /// <summary>ErNa-021: the steps of the daily challenge (the Challenge table before ErNa-021, unchanged: same daily levels).</summary>
+        public DifficultyTable dailyDifficulty = TrafficDifficulty.Daily();
         /// <summary>Margins (minimum + 60% on the first step down to + 10% on the last, at least +1), seed retries, the 5 daily steps.</summary>
         public ChallengeSettings challenge = new ChallengeSettings
         {

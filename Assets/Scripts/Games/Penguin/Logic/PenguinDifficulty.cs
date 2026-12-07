@@ -161,11 +161,39 @@ namespace ResolverMaster.Games.Penguin
         };
 
         /// <summary>
-        /// Default Challenge table (PG-001, copied into PenguinConfig.asset): steps of 3 levels at the start, then 5; from 4x6 with rocks
-        /// only to 7x9 with water, blocks and two penguins. Saw-tooth: the minimum drops when a novelty arrives. After the last step the
-        /// run stays on it.
+        /// ErNa-021: default Challenge table (copied into PenguinConfig.asset). The curve of PG-001 moved up: the first level already asks
+        /// 8-10 moves (5x7 with fish), the least minimum of a step never goes down, up to 12-15 on 7x9 (the Story ends at 14-16).
+        /// Steps of 3 levels at the start, then 5. After the last step the run stays on it.
         /// </summary>
         public static DifficultyTable Challenge() => new DifficultyTable
+        {
+            tiers =
+            {
+                //  id      levels  cols min     rocks  snow  holes edges fish  bl pg
+                C("ch-1",   1,  3, 5,  8, 10, 5, 7,  0, 0, 0, 0, 0, 0, 1, 3, 0, 1),
+                C("ch-2",   4,  6, 5,  8, 10, 5, 8,  0, 0, 0, 0, 0, 0, 2, 3, 0, 1),
+                C("ch-3",   7,  9, 6,  8, 11, 5, 8,  0, 0, 0, 0, 0, 0, 0, 2, 0, 1),
+                C("ch-4",  10, 12, 6,  8, 11, 4, 7,  1, 2, 0, 0, 0, 0, 0, 1, 0, 1, needSnow: 1),
+                C("ch-5",  13, 15, 6,  9, 11, 5, 8,  2, 3, 0, 0, 0, 0, 1, 2, 0, 1, needSnow: 1),
+                C("ch-6",  16, 20, 6,  9, 11, 4, 7,  0, 1, 1, 2, 1, 1, 0, 1, 0, 1, danger: 1),
+                C("ch-7",  21, 25, 6,  9, 12, 5, 8,  0, 2, 2, 3, 1, 2, 1, 2, 0, 1, danger: 1),
+                C("ch-8",  26, 30, 6,  9, 12, 4, 7,  0, 1, 0, 1, 0, 1, 0, 1, 1, 1, needPush: 1),
+                C("ch-9",  31, 35, 6, 10, 12, 5, 8,  0, 1, 1, 2, 0, 1, 0, 1, 2, 1, needPush: 1),
+                C("ch-10", 36, 40, 6, 10, 12, 4, 7,  0, 1, 0, 1, 0, 1, 0, 1, 0, 2),
+                C("ch-11", 41, 45, 7, 10, 13, 6, 9,  0, 2, 0, 2, 0, 1, 1, 2, 0, 2),
+                C("ch-12", 46, 50, 7, 10, 13, 6, 9,  1, 2, 1, 2, 1, 2, 1, 2, 1, 1, danger: 1),
+                C("ch-13", 51, 55, 7, 11, 13, 6, 9,  1, 2, 1, 2, 1, 1, 1, 2, 1, 2),
+                C("ch-14", 56, 60, 7, 11, 14, 6, 9,  1, 2, 1, 2, 1, 2, 1, 2, 1, 1, danger: 1),
+                C("ch-15", 61, 65, 7, 12, 14, 6, 10, 1, 3, 1, 3, 1, 2, 1, 2, 1, 2),
+                C("ch-16", 66, 70, 7, 12, 15, 6, 10, 1, 3, 1, 3, 1, 2, 1, 2, 1, 2),
+            },
+        };
+
+        /// <summary>
+        /// ErNa-021: the steps of the daily challenge = the Challenge table of PG-001 (from 4x6 with rocks only to 7x9 with water, blocks
+        /// and two penguins; saw-tooth). Unchanged, so the daily levels stay the same.
+        /// </summary>
+        public static DifficultyTable Daily() => new DifficultyTable
         {
             tiers =
             {

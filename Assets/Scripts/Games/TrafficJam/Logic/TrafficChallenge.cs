@@ -14,11 +14,14 @@ namespace ResolverMaster.Games.TrafficJam
         readonly int _maxAttempts, _maxStates, _maxMinMoves, _climbSteps;
 
         public DifficultyTable Table { get; }
+        /// <summary>ErNa-021: the daily challenge steps (the old Challenge table); the Challenge table itself when not given.</summary>
+        public DifficultyTable DailyTable { get; }
         public ChallengeSettings Settings { get; }
 
-        public TrafficChallenge(DifficultyTable table, ChallengeSettings settings, int maxAttempts, int maxStates, int maxMinMoves, int climbSteps)
+        public TrafficChallenge(DifficultyTable table, ChallengeSettings settings, int maxAttempts, int maxStates, int maxMinMoves, int climbSteps, DifficultyTable dailyTable = null)
         {
             Table = table ?? throw new ArgumentNullException(nameof(table));
+            DailyTable = dailyTable ?? table;
             Settings = settings ?? new ChallengeSettings();
             _maxAttempts = Math.Max(1, maxAttempts);
             _maxStates = Math.Max(1000, maxStates);

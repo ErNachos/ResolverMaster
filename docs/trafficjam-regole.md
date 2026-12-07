@@ -38,6 +38,9 @@
 
 ## Challenge
 - La tabella a gradini e i margini sono in `TrafficJamConfig` (massimo = minimo + margine, dal 60% al 10%, almeno +1).
+- ErNa-021: la Challenge parte da 8–10 mosse (5x7) e il minimo di un gradino non scende mai; dal gradino 7 in poi
+  10–13 mosse (di più su 7x9 la generazione supera i 2–3 s per livello).
+  La sfida del giorno usa la tabella separata `dailyDifficulty` (la vecchia tabella della Challenge, invariata).
 - **Sconfitta**: arrivati al massimo senza aver risolto, i veicoli si bloccano e compare **"Mosse finite"**: *Annulla* (se restano
   annullamenti) libera una mossa, *Termina* chiude la run; senza annullamenti la run è persa. Dopo la sconfitta vale il Continua.
 - Salvataggio: le mosse fatte (veicolo, da, a) e la posizione di ogni veicolo (`x` = auto obiettivo già uscita).

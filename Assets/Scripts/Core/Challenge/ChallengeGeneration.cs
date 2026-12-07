@@ -15,6 +15,12 @@ namespace ResolverMaster.Core.Challenge
         /// <summary>Steps by level number (firstLevel..lastLevel); after the last step the run stays on it.</summary>
         DifficultyTable Table { get; }
 
+        /// <summary>
+        /// ErNa-021: the steps of the daily challenge (<see cref="ChallengeSettings.dailyTiers"/> are ids of this table, the fixed steps of a
+        /// daily run are indices in it). Kept apart so the endless Challenge curve can change without touching the daily challenge.
+        /// </summary>
+        DifficultyTable DailyTable { get; }
+
         ChallengeSettings Settings { get; }
 
         /// <summary>A level of <paramref name="tier"/> from <paramref name="seed"/>, within a fixed number of attempts (never a time limit).</summary>
@@ -127,12 +133,14 @@ namespace ResolverMaster.Core.Challenge
         {
             int step;
             DifficultyTier tier;
-            if (fixedStep >= 0 && fixedStep < source.Table.tiers.Count)
+            // ErNa-021: a daily level takes its step (and its margin) from the daily table, the endless run from the Challenge table
+            var table = fixedStep >= 0 ? source.DailyTable ?? source.Table : source.Table;
+            if (fixedStep >= 0 && fixedStep < table.tiers.Count)
             {
                 step = fixedStep;
-                tier = source.Table.tiers[fixedStep];
+                tier = table.tiers[fixedStep];
             }
-            else tier = StepFor(source.Table, level, out step) ?? throw new InvalidOperationException("empty Challenge table");
+            else tier = StepFor(table, level, out step) ?? throw new InvalidOperationException("empty Challenge table");
             int seed = LevelSeed(runSeed, level, changes);
             var s = source.Settings ?? new ChallengeSettings();
             for (int retry = 0; retry <= Math.Max(0, s.maxSeedRetries); retry++)
@@ -142,7 +150,7 @@ namespace ResolverMaster.Core.Challenge
                 return new ChallengeLevel
                 {
                     number = level, step = step, tierId = tier.id, seed = attempt, data = data, minMoves = min,
-                    maxMoves = MaxMoves(min, step, source.Table.tiers.Count, s),
+                    maxMoves = MaxMoves(min, step, table.tiers.Count, s),
                 };
             }
             throw new InvalidOperationException($"Challenge: no level {level} for step '{tier.id}' from seed {seed} after {s.maxSeedRetries} retries");
