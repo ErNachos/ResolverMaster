@@ -48,4 +48,26 @@ namespace ResolverMaster.Core.Games
             return 0;
         }
     }
+
+    /// <summary>ErNa-021: the record texts of a Home card (pure logic, tested in EditMode).</summary>
+    public static class HomeRecords
+    {
+        /// <summary>Shown when the game has no record yet.</summary>
+        public const string Missing = "—";
+
+        /// <summary>The stars of the best Challenge run of the game, or <see cref="Missing"/>.</summary>
+        public static string Challenge(ResolverMaster.Core.Challenge.ChallengeBlock block, string game)
+        {
+            var r = block?.Record(game);
+            return r != null && (r.stars > 0 || r.levels > 0) ? r.stars.ToString() : Missing;
+        }
+
+        /// <summary>The longest daily challenge streak of the game, or <see cref="Missing"/>.</summary>
+        public static string BestStreak(ResolverMaster.Core.Challenge.ChallengeBlock block, string game)
+        {
+            var d = block?.Daily(game);
+            int best = d != null ? System.Math.Max(d.bestStreak, d.streak) : 0;
+            return best > 0 ? best.ToString() : Missing;
+        }
+    }
 }

@@ -17,6 +17,8 @@ namespace ResolverMaster.Core.UI.Screens
     /// ErNa-010: a soft gradient background with a slowly drifting pattern whose color follows the centred card (blended while
     /// scrolling, <see cref="PatternBackground"/>), and two round arrow buttons at the sides of the card instead of the dots.
     /// The last card chosen is saved (save block <c>home</c>) and shown again at start-up. Scroll and snap logic: <see cref="CardCarousel"/>.
+    /// ErNa-021: a card only shows the records of its game (Challenge record and best daily streak, a dash when missing) and the whole
+    /// card is the only thing to tap: it opens the mode choice (Story, Challenge, Daily challenge). No direct access to a mode in Home.
     /// </summary>
     public sealed class HomeScreen : UiScreen
     {
@@ -29,13 +31,9 @@ namespace ResolverMaster.Core.UI.Screens
             public CanvasGroup Group;
             public Decoration Peek;
             public Button Button;
-            // ErNa-007: Challenge access and record on the card (games with a Challenge only)
-            public Button Challenge;
-            public LocalizedText ChallengeLabel;
-            public TMPro.TextMeshProUGUI Record;
-            // ErNa-008: the daily challenge (state of today and current streak)
-            public Button Daily;
-            public TMPro.TextMeshProUGUI DailyState, DailyStreak;
+            // ErNa-021: the records of the game (games with a Challenge only): Challenge record (stars) and best daily streak
+            public TMPro.TextMeshProUGUI ChallengeValue, StreakValue;
+            public Image ChallengeStar;
         }
 
         AppServices _ctx;
@@ -117,7 +115,7 @@ namespace ResolverMaster.Core.UI.Screens
             float edge = s.homeArrowInset;
             screen._arrows.Place(new Vector2(0, 0.5f), new Vector2(edge, 0), new Vector2(1, 0.5f), new Vector2(-edge, 0), s.iconButtonSize);
             screen._carousel.JumpTo(HomeSelection.IndexOf(games, ctx.Data.home.selectedGame));
-            screen.RefreshChallenge();
+            screen.RefreshRecords();
             screen.Refit();
             return screen;
         }
@@ -148,7 +146,7 @@ namespace ResolverMaster.Core.UI.Screens
                 var img = ui.Image("Illustration", art.transform, sprite, soon ? s.disabledTint : Color.white);
                 img.preserveAspect = true;
                 // inside the inner frame line of the window (a "coming soon" card, or one with a Challenge, keeps the bottom free)
-                UiFactory.Stretch(img.rectTransform, 40, soon ? 210 : HasChallenge(game) ? DailyBottom + s.buttonHeight + 24 : 44, 40, 40);
+                UiFactory.Stretch(img.rectTransform, 40, soon ? 210 : HasChallenge(game) ? RecordsTop + 24 : 44, 40, 40);
             }
             else
             {
@@ -163,29 +161,7 @@ namespace ResolverMaster.Core.UI.Screens
             name.rectTransform.anchorMax = new Vector2(1, 0);
             name.rectTransform.offsetMax = new Vector2(-inset, s.cardDepth + s.homeCardNameHeight);
 
-            if (!soon && HasChallenge(game))
-            {
-                // ErNa-007: the Challenge record (trophy + stars) and the Challenge button ("Resume" when a run is in progress)
-                var pill = ui.Image("Record", art.transform, s.circleSprite, s.surface);
-                UiFactory.Place(pill.rectTransform, 0.5f, 0, new Vector2(220, 104), new Vector2(-170, 68));
-                var trophy = ui.Icon("Trophy", pill.transform, "icon_trophy", 76);
-                UiFactory.Place(trophy.rectTransform, 0, 0.5f, new Vector2(76, 76), new Vector2(22, 2));
-                c.Record = ui.Label("Stars", pill.transform, null, s.bodySize, s.text, TextAnchor.MiddleCenter, bold: true);
-                UiFactory.Stretch(c.Record.rectTransform, 22 + 76 + 6, 4, 18, 4);
-                UiFactory.AutoSize(c.Record, s.smallSize);
-                // ErNa-017: the Challenge color (the same bright card of the mode choice) and a gentle pulse: easy to notice
-                c.Challenge = ui.CardButton("Challenge", art.transform, s.challenge);
-                UiFactory.Place((RectTransform)c.Challenge.transform, 0.5f, 0, new Vector2(320, s.buttonHeight), new Vector2(120, 52));
-                var pulse = c.Challenge.gameObject.AddComponent<Pulse>();
-                pulse.Amount = s.challengePulseScale;
-                pulse.Period = s.challengePulsePeriod;
-                var label = ui.Title("Label", c.Challenge.transform, LocKeys.HomeChallenge, s.buttonTextSize);
-                UiFactory.Stretch(label.rectTransform, 16, s.cardDepth + 6, 16, 6);
-                c.ChallengeLabel = label.GetComponent<LocalizedText>();
-                UiFactory.AutoSize(label, s.smallSize * 0.8f);
-                c.Challenge.onClick.AddListener(() => OpenChallenge(index));
-                CreateDaily(c, art.transform, index);
-            }
+            if (!soon && HasChallenge(game)) CreateRecords(c, art.transform);
 
             if (soon)
             {
@@ -201,49 +177,55 @@ namespace ResolverMaster.Core.UI.Screens
             return c;
         }
 
-        /// <summary>Bottom of the daily challenge row in the illustration window (above the Challenge row).</summary>
-        const float DailyBottom = 52 + 136 + 20;
+        /// <summary>ErNa-021: the two record rows at the bottom of the illustration window (height of a row, gap, bottom margin).</summary>
+        const float RecordRow = 104, RecordGap = 16, RecordBottom = 48;
+        const float RecordsTop = RecordBottom + 2 * RecordRow + RecordGap;
 
         /// <summary>
-        /// ErNa-008: the daily challenge row of a card: a cream pill with the calendar, "Daily challenge" and today's state (to do /
-        /// in progress / done with N stars), the current streak on the right (placeholder flame). Disabled when today's is over.
+        /// ErNa-021: the records of a card, information only (nothing to tap: a tap goes to the card): a cream pill with the trophy,
+        /// "Challenge record" and the stars of the best run; under it the flame, "Best streak" and the longest daily streak. A dash when
+        /// the game has no record yet.
         /// </summary>
-        void CreateDaily(Card c, Transform art, int index)
+        void CreateRecords(Card c, Transform art)
+        {
+            var s = _ctx.Style;
+            float upper = RecordBottom + RecordRow + RecordGap;
+            c.ChallengeValue = RecordRowOf(art, "ChallengeRecord", upper, LocKeys.HomeRecordChallenge, out var challengeRow);
+            var trophy = _ctx.Ui.Icon("Trophy", challengeRow, "icon_trophy", 76);
+            UiFactory.Place(trophy.rectTransform, 0, 0.5f, new Vector2(76, 76), new Vector2(RecordPad, 2));
+            c.ChallengeStar = _ctx.Ui.Image("Star", challengeRow, s.starFull, Color.white);
+            c.ChallengeStar.preserveAspect = true;
+            UiFactory.Place(c.ChallengeStar.rectTransform, 1, 0.5f, new Vector2(RecordStar, RecordStar), new Vector2(-RecordPad, 2));
+            c.StreakValue = RecordRowOf(art, "StreakRecord", RecordBottom, LocKeys.HomeRecordStreak, out var streakRow);
+            var flame = _ctx.Ui.MaskIcon("Streak", streakRow, "streak", 64, s.offMark);
+            UiFactory.Place(flame.rectTransform, 0, 0.5f, new Vector2(64, 64), new Vector2(RecordPad + 6, 4));
+        }
+
+        const float RecordWidth = 600, RecordPad = 24, RecordIcon = 76, RecordStar = 56, RecordValueWidth = 96;
+
+        /// <summary>One record row: a cream pill (not a button), its label on the left and its value on the right (before the star slot).</summary>
+        TMPro.TextMeshProUGUI RecordRowOf(Transform art, string name, float bottom, string labelKey, out Transform row)
         {
             var ui = _ctx.Ui;
             var s = _ctx.Style;
-            // right end of the pill, from the edge: pad | count | flame | gap; the texts stop before it
-            const float width = 560, iconSize = 84, pad = 26, countWidth = 60, flameSize = 56, gap = 12;
-            const float streakWidth = pad + countWidth + flameSize + gap;
-            c.Daily = ui.Pressable("Daily", art, s.buttonCream, Color.white, pill: true);
-            UiFactory.Place((RectTransform)c.Daily.transform, 0.5f, 0, new Vector2(width, s.buttonHeight), new Vector2(0, DailyBottom));
-            c.Daily.onClick.AddListener(() => OpenDaily(index));
-            var calendar = ui.Icon("Calendar", c.Daily.transform, "icon_calendar", iconSize);
-            UiFactory.Place(calendar.rectTransform, 0, 0.5f, new Vector2(iconSize, iconSize), new Vector2(pad, 5));
-            float left = pad + iconSize + 12;
-            var title = ui.Label("Title", c.Daily.transform, LocKeys.DailyTitle, s.smallSize, s.text, TextAnchor.LowerLeft, bold: true);
-            title.rectTransform.anchorMin = new Vector2(0, 0.5f);
-            title.rectTransform.anchorMax = new Vector2(1, 1);
-            title.rectTransform.offsetMin = new Vector2(left, 0);
-            title.rectTransform.offsetMax = new Vector2(-streakWidth, -12);
-            UiFactory.AutoSize(title, s.smallSize * 0.8f);
-            c.DailyState = ui.Label("State", c.Daily.transform, null, s.smallSize, s.textMuted, TextAnchor.UpperLeft);
-            c.DailyState.rectTransform.anchorMin = new Vector2(0, 0);
-            c.DailyState.rectTransform.anchorMax = new Vector2(1, 0.5f);
-            c.DailyState.rectTransform.offsetMin = new Vector2(left, 18);
-            c.DailyState.rectTransform.offsetMax = new Vector2(-streakWidth, 0);
-            UiFactory.AutoSize(c.DailyState, s.smallSize * 0.8f);
-            // the streak: flame + number, on the right end of the pill
-            var flame = ui.MaskIcon("Streak", c.Daily.transform, "streak", flameSize, s.offMark);
-            UiFactory.Place(flame.rectTransform, 1, 0.5f, new Vector2(flameSize, flameSize), new Vector2(-(pad + countWidth), 5));
-            c.DailyStreak = ui.Label("StreakCount", c.Daily.transform, null, s.bodySize, s.text, TextAnchor.MiddleLeft, bold: true);
-            var srt = c.DailyStreak.rectTransform;
-            srt.anchorMin = new Vector2(1, 0);
-            srt.anchorMax = new Vector2(1, 1);
-            srt.pivot = new Vector2(1, 0.5f);
-            srt.offsetMin = new Vector2(-(pad + countWidth) + 4, 14);
-            srt.offsetMax = new Vector2(-pad, -4);
-            UiFactory.AutoSize(c.DailyStreak, s.smallSize);
+            var pill = ui.Image(name, art, s.circleSprite, s.surface);
+            pill.raycastTarget = false;
+            UiFactory.Place(pill.rectTransform, 0.5f, 0, new Vector2(RecordWidth, RecordRow), new Vector2(0, bottom));
+            row = pill.transform;
+            float left = RecordPad + RecordIcon + 14, right = RecordPad + RecordStar + 8 + RecordValueWidth;
+            var label = ui.Label("Label", row, labelKey, s.smallSize, s.text, TextAnchor.MiddleLeft, bold: true);
+            UiFactory.Stretch(label.rectTransform, left, 6, right, 4);
+            UiFactory.AutoSize(label, s.smallSize * 0.75f);
+            var value = ui.Label("Value", row, null, s.bodySize, s.text, TextAnchor.MiddleRight, bold: true);
+            var rt = value.rectTransform;
+            rt.anchorMin = new Vector2(1, 0);
+            rt.anchorMax = new Vector2(1, 1);
+            rt.pivot = new Vector2(1, 0.5f);
+            rt.offsetMin = new Vector2(-right, 6);
+            rt.offsetMax = new Vector2(-(RecordPad + RecordStar + 8), -4);
+            UiFactory.AutoSize(value, s.smallSize);
+            foreach (var g in row.GetComponentsInChildren<Graphic>(true)) g.raycastTarget = false;
+            return value;
         }
 
         // ------------------------------------------------------------------ input
@@ -291,48 +273,22 @@ namespace ResolverMaster.Core.UI.Screens
 
         bool HasChallenge(GameInfo game) => ChallengeLauncher.HasChallenge(_ctx.Games.FindModule(game.Id));
 
-        /// <summary>The Challenge button of a card: the centred card opens its Challenge, a side card first comes to the centre.</summary>
-        void OpenChallenge(int index)
-        {
-            if (index != _carousel.Target || !_carousel.Resting)
-            {
-                _carousel.MoveTo(index);
-                return;
-            }
-            ChallengeLauncher.Open(_ctx, _ctx.Games.FindModule(_cards[index].Game.Id), forceNew: false);
-        }
-
-        /// <summary>ErNa-008: the daily challenge of a card (a side card first comes to the centre).</summary>
-        void OpenDaily(int index)
-        {
-            if (index != _carousel.Target || !_carousel.Resting)
-            {
-                _carousel.MoveTo(index);
-                return;
-            }
-            ChallengeLauncher.OpenDaily(_ctx, _ctx.Games.FindModule(_cards[index].Game.Id));
-        }
-
-        /// <summary>Record and "Resume" of every card with a Challenge (after a run they change).</summary>
-        void RefreshChallenge()
+        /// <summary>ErNa-021: the records of every card with a Challenge (after a run or a daily challenge they change).</summary>
+        void RefreshRecords()
         {
             foreach (var c in _cards)
             {
-                if (c.Challenge == null) continue;
-                var record = _ctx.Data.challenge.Record(c.Game.Id);
-                c.Record.text = (record?.stars ?? 0).ToString();
-                bool running = _ctx.Data.challenge.ActiveRun(c.Game.Id) != null;
-                c.ChallengeLabel.Bind(_ctx.Loc, running ? LocKeys.HomeChallengeResume : LocKeys.HomeChallenge);
-                // ErNa-008: today's daily challenge and the current streak
-                var module = _ctx.Games.FindModule(c.Game.Id);
-                var state = ChallengeLauncher.DailyStatusOf(_ctx, module, out int stars);
-                c.DailyState.text = state == DailyStatus.ToDo ? _ctx.Loc.Get(LocKeys.DailyToDo)
-                    : state == DailyStatus.InProgress ? _ctx.Loc.Get(LocKeys.DailyInProgress)
-                    : string.Format(_ctx.Loc.Get(LocKeys.DailyDone), stars);
-                c.DailyStreak.text = DailyChallenge.CurrentStreak(_ctx.Data.challenge.Daily(c.Game.Id), _ctx.Today).ToString();
-                UiFactory.SetInteractable(c.Daily, state != DailyStatus.Done);
+                if (c.ChallengeValue == null) continue;
+                c.ChallengeValue.text = HomeRecords.Challenge(_ctx.Data.challenge, c.Game.Id);
+                c.ChallengeStar.enabled = c.ChallengeValue.text != HomeRecords.Missing;
+                c.StreakValue.text = HomeRecords.BestStreak(_ctx.Data.challenge, c.Game.Id);
             }
         }
+
+        /// <summary>Tests: the card (the only button) of a game, and the record texts it shows.</summary>
+        public Button CardOf(string gameId) => _cards.Find(c => c.Game.Id == gameId)?.Button;
+        public string ChallengeRecordText(string gameId) => _cards.Find(c => c.Game.Id == gameId)?.ChallengeValue?.text;
+        public string StreakRecordText(string gameId) => _cards.Find(c => c.Game.Id == gameId)?.StreakValue?.text;
 
         /// <summary>ErNa-010: an arrow: the previous or the next card (the finger still scrolls).</summary>
         void StepCard(int delta)
@@ -417,7 +373,7 @@ namespace ResolverMaster.Core.UI.Screens
 
         public override void OnShow()
         {
-            RefreshChallenge();
+            RefreshRecords();
             Refit();
         }
 

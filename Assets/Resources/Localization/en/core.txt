@@ -91,8 +91,8 @@ challenge.confirm_new = The run in progress will be lost.
 common.yes = Yes
 common.no = No
 mode.challenge.run = In progress: level {0} · {1} stars
-home.challenge = Challenge
-home.challenge.resume = Resume Challenge
+home.record.challenge = Challenge record
+home.record.streak = Best streak
 
 # ErNa-008: lifeline
 challenge.continue = Continue

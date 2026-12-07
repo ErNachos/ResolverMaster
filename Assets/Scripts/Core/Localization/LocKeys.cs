@@ -120,9 +120,9 @@ namespace ResolverMaster.Core.Localization
         public const string CommonNo = "common.no";
         /// <summary>"Run in progress: level {0} · {1} stars" (mode choice).</summary>
         public const string ModeChallengeRun = "mode.challenge.run";
-        /// <summary>Home card: "Challenge" / "Resume".</summary>
-        public const string HomeChallenge = "home.challenge";
-        public const string HomeChallengeResume = "home.challenge.resume";
+        /// <summary>ErNa-021: the record rows of a Home card ("Challenge record", "Best streak").</summary>
+        public const string HomeRecordChallenge = "home.record.challenge";
+        public const string HomeRecordStreak = "home.record.streak";
 
         // ErNa-008: lifeline, change level, daily challenge
         /// <summary>"Continue" (end of a run, rewarded ad).</summary>

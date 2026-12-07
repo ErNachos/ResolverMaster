@@ -91,8 +91,8 @@ challenge.confirm_new = La run in corso andrà persa.
 common.yes = Sì
 common.no = No
 mode.challenge.run = In corso: livello {0} · {1} stelle
-home.challenge = Challenge
-home.challenge.resume = Riprendi Challenge
+home.record.challenge = Record Challenge
+home.record.streak = Serie record
 
 # ErNa-008: lifeline
 challenge.continue = Continua
