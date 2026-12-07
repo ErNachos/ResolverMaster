@@ -9,11 +9,13 @@ using UnityEngine.UI;
 namespace ResolverMaster.Core.UI.Screens
 {
     /// <summary>
-    /// Story / Challenge choice for the selected minigame: the illustration of the game on top, then the Story as a cream Gemini window
-    /// (round icon, name, description) and, ErNa-017, the Challenge as a big bright card that gently pulses: trophy, big title, what it
-    /// is, the record (or an invitation when there is none) and the run to resume. Story opens the chapter list (if the game has Story
-    /// levels); Challenge (ErNa-007) resumes the run in progress or starts one (placeholder for games without a Challenge); "New run"
-    /// under it while a run is in progress. Everything fits without scrolling on 9:16 to 9:21.
+    /// Mode choice for the selected minigame: the illustration of the game on top, then the Story as a cream Gemini window (round icon,
+    /// name, description), the Challenge as the biggest card (ErNa-017): trophy, big title, what it is, the record (or an invitation when
+    /// there is none) and the run to resume; ErNa-021: in the color of the game (its Home card color, no more a color of its own) with a
+    /// very light pulse, and the daily challenge as a third cream window (today's state and the streak; disabled once today's is done).
+    /// Story opens the chapter list (if the game has Story levels); Challenge (ErNa-007) resumes the run in progress or starts one
+    /// (placeholder for games without a Challenge); "New run" under it while a run is in progress. Everything fits without scrolling on
+    /// 9:16 to 9:21 (the illustration gets smaller when a run in progress needs the room).
     /// </summary>
     public sealed class ModeSelectScreen : UiScreen
     {
@@ -31,6 +33,9 @@ namespace ResolverMaster.Core.UI.Screens
         TMPro.TextMeshProUGUI _challengeRecord, _challengeResume;
         GameObject _challengeResumeRow;
         Button _newRun;
+        // ErNa-021: the daily challenge card (today's state and the streak)
+        Button _daily;
+        TMPro.TextMeshProUGUI _dailyState;
         DialogPanel _confirm;
         Button _howTo;
         Coroutine _autoGuide;
@@ -56,7 +61,7 @@ namespace ResolverMaster.Core.UI.Screens
 
             // the game illustration (Home card image), or its icon when the image is missing
             var artRow = ui.Rect("GameArt", layout.Body);
-            UiFactory.Layout(artRow, preferredHeight: s.modeArtHeight);
+            UiFactory.Layout(artRow, preferredHeight: s.modeArtHeight).minHeight = s.modeArtMinHeight;   // ErNa-021: gives way first
             screen._gameArt = ui.Image("Illustration", artRow, null, Color.white);
             screen._gameArt.preserveAspect = true;
             UiFactory.Stretch(screen._gameArt.rectTransform);
@@ -66,11 +71,14 @@ namespace ResolverMaster.Core.UI.Screens
             ScreenLayout.Badge(ctx, layout.Body, "Choose", LocKeys.ModeTitle, s.bodySize, out var chooseBadge);
             UiFactory.Layout(chooseBadge, preferredHeight: 84);
 
-            CreateModeCard(ctx, layout.Body, "story", true, LocKeys.ModeStory, LocKeys.ModeStoryDesc).onClick.AddListener(screen.OpenStory);
+            CreateModeCard(ctx, layout.Body, "story", true, LocKeys.ModeStory, LocKeys.ModeStoryDesc, out _).onClick.AddListener(screen.OpenStory);
             screen.CreateChallengeCard(layout.Body);
             screen._newRun = ui.SecondaryButton("NewRun", layout.Body, LocKeys.ChallengeNewRun, out _);
             UiFactory.Layout(screen._newRun, preferredHeight: s.buttonHeight);
             screen._newRun.onClick.AddListener(screen.AskNewRun);
+            screen._daily = CreateModeCard(ctx, layout.Body, "icon_calendar", false, LocKeys.DailyTitle, null, out screen._dailyState);
+            screen._daily.name = "Mode_daily";
+            screen._daily.onClick.AddListener(screen.OpenDaily);
             screen._confirm = new DialogPanel(ctx, layout.Root, "ConfirmNewRun", LocKeys.ChallengeNewRun, 1, LocKeys.CommonNo, LocKeys.CommonYes);
 
             // placeholder message, hidden until a mode is tapped: over the bottom of the screen, outside the column (ErNa-017)
@@ -85,7 +93,8 @@ namespace ResolverMaster.Core.UI.Screens
             return screen;
         }
 
-        static Button CreateModeCard(AppServices ctx, Transform parent, string iconName, bool story, string titleKey, string descKey)
+        static Button CreateModeCard(AppServices ctx, Transform parent, string iconName, bool story, string titleKey, string descKey,
+            out TMPro.TextMeshProUGUI description)
         {
             var ui = ctx.Ui;
             var s = ctx.Style;
@@ -111,18 +120,21 @@ namespace ResolverMaster.Core.UI.Screens
             desc.rectTransform.anchorMax = new Vector2(1, 0.52f);
             desc.rectTransform.offsetMin = new Vector2(left, 44);
             desc.rectTransform.offsetMax = new Vector2(-pad, -8);
+            UiFactory.AutoSize(title, s.bodySize);
+            UiFactory.AutoSize(desc, s.smallSize * 0.8f);
+            description = desc;
             return card;
         }
 
         /// <summary>
-        /// ErNa-017: the Challenge card, bright and unlike every other element: the trophy in a round window, the big title, what it is
-        /// ("How far can you go?"), the record or an invitation, and (with a run in progress) the green "Resume: level n" row.
+        /// ErNa-017: the Challenge card, the biggest one: the trophy in a round window, the big title, what it is ("How far can you go?"),
+        /// the record or an invitation, and (with a run in progress) the green "Resume: level n" row. ErNa-021: in the color of the game.
         /// </summary>
         void CreateChallengeCard(Transform parent)
         {
             var ui = _ctx.Ui;
             var s = _ctx.Style;
-            var card = ui.CardButton("Mode_challenge", parent, s.challenge);
+            var card = ui.CardButton("Mode_challenge", parent, Color.white);   // ErNa-021: the color of the game, set by SetGame
             _challengeCard = card;
             _challengeSize = UiFactory.Layout(card, preferredHeight: s.challengeCardHeight);
             card.onClick.AddListener(OpenChallenge);
@@ -189,6 +201,7 @@ namespace ResolverMaster.Core.UI.Screens
             _gameArt.gameObject.SetActive(art != null);
             _gameIcon.sprite = _ctx.Icons.Get(game.IconName);
             _gameIcon.gameObject.SetActive(art == null);
+            ((Image)_challengeCard.targetGraphic).color = ChallengeColor(game);
             RefreshChallenge();
         }
 
@@ -232,7 +245,45 @@ namespace ResolverMaster.Core.UI.Screens
             var s = _ctx.Style;
             _challengeSize.preferredHeight = _challengeSize.minHeight = s.challengeCardHeight + (run != null ? s.challengeResumeHeight + 20 : 0);
             _newRun.gameObject.SetActive(run != null);
+            RefreshDaily(module, has);
         }
+
+        /// <summary>ErNa-021: the daily challenge card: today's state and the streak; disabled once today's challenge is over.</summary>
+        void RefreshDaily(MinigameModule module, bool has)
+        {
+            _daily.gameObject.SetActive(has);
+            if (!has) return;
+            var state = ChallengeLauncher.DailyStatusOf(_ctx, module, out int stars);
+            string today = state == DailyStatus.ToDo ? _ctx.Loc.Get(LocKeys.DailyToDo)
+                : state == DailyStatus.InProgress ? _ctx.Loc.Get(LocKeys.DailyInProgress)
+                : string.Format(_ctx.Loc.Get(LocKeys.DailyDone), stars);
+            var stats = _ctx.Data.challenge.Daily(module.Info.Id);
+            int streak = DailyChallenge.CurrentStreak(stats, _ctx.Today), best = stats != null ? Mathf.Max(stats.bestStreak, streak) : 0;
+            _dailyState.text = today + "\n" + string.Format(_ctx.Loc.Get(LocKeys.DailyStreak), streak, best);
+            UiFactory.SetInteractable(_daily, state != DailyStatus.Done);
+        }
+
+        /// <summary>ErNa-021: the daily challenge of the game (starts today's, or resumes the one in progress).</summary>
+        void OpenDaily()
+        {
+            var module = Game != null ? _ctx.Games.FindModule(Game.Id) : null;
+            if (!ChallengeLauncher.HasChallenge(module))
+            {
+                ShowPlaceholder();
+                return;
+            }
+            ChallengeLauncher.OpenDaily(_ctx, module);
+        }
+
+        /// <summary>
+        /// ErNa-021: the color of the Challenge card of a game = its Home card color (lilac, yellow, ice blue: the theme of the game);
+        /// a game without one gets the screen background.
+        /// </summary>
+        public static Color ChallengeColor(GameInfo game, Color fallback = default) =>
+            game != null && game.CardColor.a > 0f ? game.CardColor : fallback.a > 0f ? fallback : Color.white;
+
+        /// <summary>ErNa-021, previews and tests: the color now on the Challenge card.</summary>
+        public Color ChallengeCardColor => ((Image)_challengeCard.targetGraphic).color;
 
         /// <summary>Previews and tests: the Challenge card.</summary>
         public RectTransform ChallengeCardRect => (RectTransform)_challengeCard.transform;

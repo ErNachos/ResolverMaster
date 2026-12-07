@@ -82,6 +82,12 @@ namespace ResolverMaster.Editor
         {
             HomeShot(ScreenIds.Home, PlumberModule.Id),
             HomeShot("home_trafficjam", "trafficjam"),
+            // ErNa-021: the three cards with their records (and above, without), the mode choice of each game with and without a run,
+            // level 1 of the Challenge of each game
+            HomeRecordsShot(PlumberModule.Id), HomeRecordsShot(TrafficJamModule.Id), HomeRecordsShot(PenguinModule.Id),
+            ModeShot(PlumberModule.Id, false), ModeShot(TrafficJamModule.Id, false), ModeShot(PenguinModule.Id, false),
+            ModeShot(PlumberModule.Id, true), ModeShot(TrafficJamModule.Id, true), ModeShot(PenguinModule.Id, true),
+            FirstChallengeShot(PlumberModule.Id), FirstChallengeShot(TrafficJamModule.Id), FirstChallengeShot(PenguinModule.Id),
             new Shot
             {
                 Name = ScreenIds.ModeSelect,
@@ -475,6 +481,78 @@ namespace ResolverMaster.Editor
                     home.OnShow();
                     home.ShowCard(Math.Max(0, ctx.Games.Games.ToList().FindIndex(g => g.Id == PenguinModule.Id)));
                 },
+            },
+        };
+
+        // ------------------------------------------------------------------ ErNa-021: records in Home, mode choice, first Challenge level
+
+        /// <summary>ErNa-021: Home on a card with both records saved (a Challenge record and a best daily streak).</summary>
+        static Shot HomeRecordsShot(string gameId) => new Shot
+        {
+            Name = "home_records_" + gameId,
+            Setup = (ctx, m) =>
+            {
+                ctx.Data.challenge.SubmitScore(gameId, 128, 47);
+                var stats = ctx.Data.challenge.DailyFor(gameId);
+                stats.streak = 3;
+                stats.bestStreak = 12;
+            },
+            AfterLayout = (ctx, m) =>
+            {
+                var home = m.Get<HomeScreen>(ScreenIds.Home);
+                home.OnShow();
+                home.ShowCard(Math.Max(0, ctx.Games.Games.ToList().FindIndex(g => g.Id == gameId)));
+            },
+        };
+
+        /// <summary>
+        /// ErNa-021: the mode choice of a game; <paramref name="withRun"/>: a run in progress on level 5 (green "Resume" row, "New run"),
+        /// a record and today's daily challenge done (disabled card, streak).
+        /// </summary>
+        static Shot ModeShot(string gameId, bool withRun) => new Shot
+        {
+            Name = $"modes_{gameId}" + (withRun ? "_run" : ""),
+            Setup = (ctx, m) =>
+            {
+                if (withRun)
+                {
+                    var module = ctx.Games.FindModule(gameId);
+                    var run = ResolverMaster.Core.Challenge.ChallengeRunState.Start(gameId, 4242);
+                    run.SetLevel(ResolverMaster.Core.Challenge.ChallengeRules.Generate(module.Challenge, run.runSeed, 5, 0));
+                    run.stars = 12;
+                    run.levelsCleared = 4;
+                    ctx.Data.challenge.SetRun(run);
+                    ctx.Data.challenge.SubmitScore(gameId, 41, 17);
+                    var stats = ctx.Data.challenge.DailyFor(gameId);
+                    stats.lastStartedDay = stats.resultDay = stats.lastCompletedDay = ctx.Today;
+                    stats.resultStars = 12;
+                    stats.resultCompleted = true;
+                    stats.streak = 4;
+                    stats.bestStreak = 6;
+                }
+                m.Get<ModeSelectScreen>(ScreenIds.ModeSelect).SetGame(ctx.Games.Find(gameId));
+                m.PushImmediate(ScreenIds.ModeSelect);
+            },
+        };
+
+        /// <summary>ErNa-021: level 1 of a new Challenge run (the new curve: at least 8 moves).</summary>
+        static Shot FirstChallengeShot(string gameId) => new Shot
+        {
+            Name = "challenge_first_" + gameId,
+            Setup = (ctx, m) =>
+            {
+                var module = ctx.Games.FindModule(gameId);
+                var run = ResolverMaster.Core.Challenge.ChallengeRunState.Start(gameId, 4242);
+                run.SetLevel(ResolverMaster.Core.Challenge.ChallengeRules.Generate(module.Challenge, run.runSeed, 1, 0));
+                ctx.Data.challenge.SetRun(run);
+                m.Get<GameScreen>(ScreenIds.Game).StartChallenge(module, run);
+                m.PushImmediate(ScreenIds.Game);
+            },
+            AfterLayout = (ctx, m) =>
+            {
+                var game = m.Get<GameScreen>(ScreenIds.Game);
+                game.Board.Refit();
+                game.Board.SnapVisuals();
             },
         };
 

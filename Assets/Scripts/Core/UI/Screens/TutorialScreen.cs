@@ -258,9 +258,17 @@ namespace ResolverMaster.Core.UI.Screens
             }
         }
 
+        /// <summary>ErNa-021: the Challenge circle of a guide: the color of its game, or of the game chosen in Home (the introduction).</summary>
+        Color ChallengeCircleColor()
+        {
+            var info = _game?.Info ?? _ctx.Games.Find(_ctx.Data.home.selectedGame) ?? (_ctx.Games.Games.Count > 0 ? _ctx.Games.Games[0] : null);
+            return ModeSelectScreen.ChallengeColor(info, _ctx.Style.primary);
+        }
+
         Color ResolveColor(ArtPiece data)
         {
-            if (data.sprite != null && data.sprite.StartsWith("ui:challengeCircle")) return _ctx.Style.challenge;
+            // ErNa-021: the Challenge circle takes the color of the game (the game of the guide, or the card chosen in Home)
+            if (data.sprite != null && data.sprite.StartsWith("ui:challengeCircle")) return ChallengeCircleColor();
             if (string.IsNullOrEmpty(data.colorName)) return data.color;
             var f = typeof(UiKitStyle).GetField(data.colorName, BindingFlags.Public | BindingFlags.Instance);
             return f != null && f.FieldType == typeof(Color) ? (Color)f.GetValue(_ctx.Style) : data.color;
