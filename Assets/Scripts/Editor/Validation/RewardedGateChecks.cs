@@ -18,7 +18,7 @@ namespace ResolverMaster.Editor.Validation
         public string Name => "RewardedGate";
 
         /// <summary>A Show call on something named like an ad service (Ads, _ads, adService, adController...).</summary>
-        public static readonly Regex DirectShow = new Regex(@"\b\w*(?:ads|adservice|adcontroller)\s*\??\.\s*Show\s*\(", RegexOptions.IgnoreCase);
+        public static readonly Regex DirectShow = new Regex(@"\b\w*(?:ads|adservice|adcontroller|rewardedad|runtime\.controller)\s*\??\.\s*Show\s*\(", RegexOptions.IgnoreCase);
 
         const string ScriptsRoot = "Assets/Scripts";
         const string AdsFolder = "Assets/Scripts/Core/Ads/";
