@@ -4,17 +4,17 @@ Stato verificato sui sorgenti e sulla storia Git al 29/11/2026, baseline monorep
 
 ## Stato e architettura implementati
 
-- Raccolta puzzle Android verticale con tre moduli giocabili: **Idraulico**, **Traffic jam**, **Pino**. Storia, Challenge progressiva e Sfida del giorno; IT/EN, tutorial, annulla, suggerimenti, audio e impostazioni persistenti.
+- Raccolta puzzle Android verticale con quattro moduli giocabili: **Idraulico**, **Traffic jam**, **Pino**, **Cami** (CM-001). Storia, Challenge progressiva e Sfida del giorno; IT/EN, tutorial, annulla, suggerimenti, audio e impostazioni persistenti.
 - Una scena `Assets/Scenes/Main.unity`; `AppBootstrap`/`AppServices`, schermate a pila e UI uGUI/TMP. Assembly `Core` indipendente da `Games`, più `Editor` e `Tests.EditMode`; moduli scoperti da `GameRegistry` tramite reflection.
-- Regole/generatori/solver C# separati dalle viste: rotazione e flusso dell'acqua, trascinamento dei veicoli, scivolamento dei pinguini. Livelli Storia precalcolati in JSON; Challenge deterministiche con coda di generazione.
-- Implementati temi e grafica dei tre giochi, musica/SFX, correzioni di avvio audio, premi e ripresa delle sfide. Consolidamenti 04–06: policy nelle Impostazioni, consenso e revoca, salvataggi recuperabili, backup selettivo, ricevuta autonoma per ogni rewarded e callback tardive idempotenti.
+- Regole/generatori/solver C# separati dalle viste: rotazione e flusso dell'acqua, trascinamento dei veicoli, scivolamento dei pinguini, colore che si allarga (A* esatto). Livelli Storia precalcolati in JSON; Challenge deterministiche con coda di generazione.
+- Implementati temi e grafica dei giochi (Cami: disegni **segnaposto**), musica/SFX, correzioni di avvio audio, premi e ripresa delle sfide. Consolidamenti 04–06: policy nelle Impostazioni, consenso e revoca, salvataggi recuperabili, backup selettivo, ricevuta autonoma per ogni rewarded e callback tardive idempotenti.
 
 ## Parametri effettivi e vincoli
 
 | Ambito | Valori / fonte |
 |---|---|
 | Android | Unity 6000.0.85f1, IL2CPP ARM64, API 26–36; `com.eebbproduction.resolvermaster`, 1.0.0, code **3**; `ProjectSettings` |
-| Storia | **117** livelli Idraulico (13 capitoli), **63** Traffic jam e **63** Pino (7 capitoli ciascuno), 9 livelli/capitolo; `Assets/Resources/Games/*/*_story.json` |
+| Storia | **117** livelli Idraulico (13 capitoli), **63** Traffic jam, **63** Pino e **63** Cami (7 capitoli ciascuno), 9 livelli/capitolo; `Assets/Resources/Games/*/*_story.json` |
 | Stelle | 3 al minimo di mosse; 2 fino a minimo + max(30%, 2); altrimenti 1; con hint massimo 2; `StarRating.cs` e `PuzzleConfig.asset` |
 | Challenge | 3 annulla per run, un Continua rewarded; cambio livello solo prima di muovere, escluso dalla giornaliera; `ChallengeRun.cs`. ErNa-021: curva `challengeDifficulty` alzata (primo livello 8–10 mosse nei tre giochi, minimo dei gradini mai in discesa; Traffic jam 10–13 dal gradino 7 per i tempi di generazione); tabelle in `*Difficulty.Challenge()` e `*Config.asset` |
 | Giornaliera | 5 livelli, massimo 15 stelle, un tentativo/giorno per gioco, seed dalla data locale; nessun server/orologio affidabile; `DailyChallenge.cs`. ErNa-021: gradini dalla tabella separata `dailyDifficulty` (= vecchia tabella Challenge, invariata; `IChallengeSource.DailyTable`) |
@@ -25,6 +25,7 @@ Core non dipende dai singoli giochi; riusare i contratti esistenti. Preservare c
 
 ## Ultime verifiche e problemi aperti
 
+- CM-001 (29/12/2026, Cami): quarto gioco completo (regole `docs/chameleon-regole.md`), Challenge con primo livello a 8 mosse, generazione sul PC al massimo circa 50 ms per livello. **135 EditMode pass, 0 fail; validatore 23/23, 0 errori/warning**; anteprime `*_cm_*`, `*_chameleon*` controllate a vista. Da fare: disegni in `ArtSource/CM/` e `ArtSource/Cards/CM.png` (poi *Cami > Importa disegni*), musica `Music_Chameleon` (originale con "cami" nel nome in `ArtSource/Music/`, `make_music_loops.py`, *Audio > Importa suoni*; fino ad allora suona quella della Home). Da provare sul telefono: tocco sulle caselle 8x10 (circa 43 dp), difficoltà, animazioni e suoni.
 - ErNa-021 (07/12/2026): Home con le sole schede (record Challenge e serie record, «—» se mancano; la scheda e GIOCA aprono solo la scelta della modalità); schermata modalità con Storia, Challenge (colore della scheda del gioco, pulsazione leggera) e nuova scheda Sfida del giorno; Challenge più difficile dall'inizio. **130 EditMode pass, 0 fail; validatore 22/22, 0 errori/warning**; anteprime `home_*`, `modes_*`, `challenge_first_*`, `tutorial_modes_*` controllate a vista. Prove Challenge in `docs/*-challenge.md` (Traffic jam: media ≤ 1,9 s, massimo 3,3 s per livello sul PC). Da provare sul telefono: tempi di generazione Traffic jam 7x9 e difficoltà percepita dei primi livelli.
 - ErNa-020 (03/12/2026, popup di conferma prima dei rewarded): 125 EditMode pass, validatore 22/22; popup ancora da provare sul telefono.
 - [Report comune 06](../x-Comuni/Audit/06_Report_Rewarded.md), dopo il fix `1f2f4e3`: 102 EditMode pass e validatore 20/20; APK debug Android riuscito (ultima build documentata).
@@ -42,4 +43,4 @@ Core non dipende dai singoli giochi; riusare i contratti esistenti. Preservare c
 
 ## Approfondimenti
 
-[Architettura](docs/architettura.md), [linee tecniche](GUIDELINES.md), regole [Idraulico](docs/idraulico-regole.md), [Traffic jam](docs/trafficjam-regole.md), [Pino](docs/penguin-regole.md) e relative tabelle livelli/Challenge in `docs/`. [Mandati](Prompt/), [registro storico](PROGRESS.md), [checklist rewarded](../x-Comuni/Guide/06_Rewarded_Android.md). I report trasversali restano in x-Comuni; eventuali nuovi report specifici vanno in `Prompt/Report/`.
+[Architettura](docs/architettura.md), [linee tecniche](GUIDELINES.md), regole [Idraulico](docs/idraulico-regole.md), [Traffic jam](docs/trafficjam-regole.md), [Pino](docs/penguin-regole.md), [Cami](docs/chameleon-regole.md) e relative tabelle livelli/Challenge in `docs/`. [Mandati](Prompt/), [registro storico](PROGRESS.md), [checklist rewarded](../x-Comuni/Guide/06_Rewarded_Android.md). I report trasversali restano in x-Comuni; eventuali nuovi report specifici vanno in `Prompt/Report/`.

@@ -38,13 +38,16 @@ namespace ResolverMaster.Tests
         {
             // the Home (and the screens of no game) and every registered game, its Story and its Challenge alike
             var games = GameRegistry.Discover().Games.Select(g => g.Id).ToList();
-            CollectionAssert.IsSupersetOf(games, new[] { "plumber", "trafficjam", "penguin" });
+            CollectionAssert.IsSupersetOf(games, new[] { "plumber", "trafficjam", "penguin", "chameleon" });
             Assert.AreEqual(AudioCatalog.MusicHome, AudioCatalog.MusicFor(""));
             var pieces = games.Select(AudioCatalog.MusicFor).ToList();
             CollectionAssert.AllItemsAreUnique(pieces, "each game has its own music");
             CollectionAssert.DoesNotContain(pieces, AudioCatalog.MusicHome, "no game plays the Home music");
-            CollectionAssert.AreEquivalent(AudioCatalog.MusicKeys, pieces.Prepend(AudioCatalog.MusicHome).ToList(),
-                "every piece of the list is played by a screen, and only those");
+            CollectionAssert.AreEquivalent(AudioCatalog.MusicKeys.Concat(AudioCatalog.OptionalMusicKeys), pieces.Prepend(AudioCatalog.MusicHome).ToList(),
+                "every piece of the lists is played by a screen, and only those");
+            // CM-001: an optional piece not added yet: the Home music plays in its place, and its own as soon as the file is there
+            Assert.AreEqual(AudioCatalog.MusicHome, AudioCatalog.Available(AudioCatalog.MusicChameleon, _ => false));
+            Assert.AreEqual(AudioCatalog.MusicChameleon, AudioCatalog.Available(AudioCatalog.MusicChameleon, _ => true));
 
             // ErNa-015: the music about 10-12 dB under the effects (loops -18 LUFS, about -24 dB on a phone; effects -19 dB)
             var cfg = ScriptableObject.CreateInstance<AudioConfig>();

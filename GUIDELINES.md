@@ -27,6 +27,8 @@ Ingresso corrente: [WIP_Comuni](../x-Comuni/WIP_Comuni.md) e [WIP_ResolverMaster
 - Se un nuovo stile cambia molti valori predefiniti: `ConfigAssets.ResetVisualDefaultsBatch` riscrive `UiKitStyle`, `ThemeConfig` e `PlumberConfig` con i valori delle classi (controllare prima con git che non ci siano modifiche a mano).
 - Ogni sistema futuro (Storia, Challenge, ogni minigioco) avrà il suo unico file di parametri.
 
+- Cami (CM-001): **`ChameleonConfig`** (`Assets/Resources/Games/Chameleon/ChameleonConfig.asset`: 6 colori, misure, durate, limiti di risolutore e generatore, capitoli, tabelle della Storia e della Challenge).
+
 ## 5. Testi e lingue
 - **Nessun testo nel codice**: solo chiavi. Le chiavi del Core sono costanti in `LocKeys`; i nomi dei giochi sono in `GameInfo.NameKey`.
 - Tabelle: `Assets/Resources/Localization/<it|en>/*.txt`, formato `chiave = valore` (UTF-8, `#` commento, `\n` a capo). Il Core ha `core.txt`, ogni gioco il suo file.
@@ -84,6 +86,8 @@ Ingresso corrente: [WIP_Comuni](../x-Comuni/WIP_Comuni.md) e [WIP_ResolverMaster
 - **Temi dei capitoli (Core, ErNa-005)**: ogni capitolo nomina un tema di `ThemeConfig` (`ChapterTheme.theme`); senza tema o con id sconosciuto vale il tema predefinito (`ThemeCatalog`). La grafica del tema è generata da `ThemeArt` (seed del tema) finché non arrivano le immagini (`VisualTheme.*Image`). Nei terreni niente blu né arancione forti.
 - **Elementi bloccati (Core, ErNa-006)**: `CellLockSet` dice quali celle il giocatore non può cambiare (`Locked` dal livello, `Pinned` fissate durante il gioco). Un tocco su una cella che non può cambiare **non è una mossa**: solo una scossa (`ShakeMotion`). Vale anche per i pezzi uguali in ogni rotazione (croce, ponte).
 - **Animazioni che seguono un percorso** (es. l'acqua): i tempi (in che ordine e quando si raggiunge ogni punto) si calcolano nella logica pura; la vista disegna da quei tempi con il tempo reale (`Time.unscaledDeltaTime`), mai a passi per fotogramma.
+
+- **Cami (CM-001)**: colori distinti sempre anche dal motivo, mai rosso; regole in `docs/chameleon-regole.md`. Cami è a due strati (corpo grigio ricolorato dal codice + dettagli), preparati da `Tools/Art/make_chameleon_art.py`. Nel Core, senza effetti sugli altri giochi: `PuzzleBoard.PlayLoss()` (scena di sconfitta della board prima del pannello; 0 = nessuna) e brani musicali facoltativi (`AudioCatalog.OptionalMusicKeys`: se il file manca suona la Home).
 
 ## 8. Pooling
 - Gli oggetti creati spesso durante il gioco (pezzi, celle, effetti) si riusano da un pool (`ComponentPool<T>` del Core); niente `Instantiate`/`Destroy` per mossa. Le schermate sono create una volta all'avvio e poi attivate/disattivate.
@@ -178,6 +182,8 @@ Ingresso corrente: [WIP_Comuni](../x-Comuni/WIP_Comuni.md) e [WIP_ResolverMaster
 - ErNa-013: il plugin degli annunci crea `Assets/Plugins/Android/mainTemplate.gradle` e `gradleTemplate.properties` (EDM vi scrive le dipendenze): sono nel repository. Il build ha bisogno di rete (Gradle scarica le librerie di Google).
 
 ## Changelog
+
+- CM-001: quarto gioco Cami (§4, §7b); nel Core `PlayLoss` e musica facoltativa.
 - ErNa-019: tutorial nel Core (`TutorialScreen`, `GuideBook`, `TutorialRules`, `GuideNumbers`), blocco `tutorial` del salvataggio, "Come si gioca" in Home e scelta modalità, "Rivedi tutorial" nelle Impostazioni, controllo `Tutorial` (§9, §10, §11).
 - ErNa-018: Idraulico capitoli 14–18 rigenerati (36 → 79 mosse, 7x9 → 7x12, durezza nel gradino), griglia che scorre nel Core (`BoardFrame.EnableScrolling`), `PlumberSolution.Choices` (§7b, §10, §11).
 - TJ-003: 7 tinte per i veicoli, `ColorAssignment` e `ThemeArt.CalmSlab` nel Core (§9), anteprime `game_tj_level16`, `game_tj_redblue`, `game_tj_full7x9` (§11).

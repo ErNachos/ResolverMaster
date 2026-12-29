@@ -19,6 +19,7 @@ Dall'ErNa-005 le icone dell'interfaccia (indietro, impostazioni, annulla, ricomi
 - fonti e arrivi dell'Idraulico: `ArtSource/Plumber/Fonte_1..4.png`, `Arrivo_1..4.png` → `Assets/Art/Plumber/` con `Tools/Art/make_plumber_art.py`;
 - veicoli e ostacoli di Traffic jam (TJ-002): `ArtSource/TJ/1..4.png` → `Assets/Art/TrafficJam/` con `Tools/Art/make_trafficjam_art.py`;
 - Pino (PG-002, disegni forniti dall'utente): `ArtSource/PG/1..6.png` → `Assets/Art/Penguin/` con `Tools/Art/make_penguin_art.py`; scheda `ArtSource/Cards/PG.png` → `card_penguin.png`.
+- Cami (CM-001): per ora segnaposto disegnati dal codice; con i disegni dell'utente `ArtSource/CM/CM_Cami.png`, `CM_Bird.png` e `ArtSource/Cards/CM.png` → `Assets/Art/Chameleon/` con `Tools/Art/make_chameleon_art.py`.
 Riferimento di stile previsto in `ArtSource/Reference/` (non ancora presente).
 
 Generati dal progetto, nessuna licenza esterna: cornice delle schede della Home e pillole (`UiKitGenerator`, `Assets/Art/UI/Generated/`), tubi, acqua, ombre e gocce dell'Idraulico (`PipeSprites`, `WaterGraphic`), terreni e sfondi dei temi (`ThemeArt`), shader dei pulsanti disattivati (`Assets/Art/Shaders/UiDesaturate.shader`).
