@@ -40,6 +40,12 @@ namespace ResolverMaster.Core.App
         /// <summary>ErNa-013: the privacy consent (UMP); null in the Editor and in the previews ("Privacy options" hidden).</summary>
         public IConsentService Consent;
 
+        /// <summary>CM-002: the daily challenge reminder; null where there are no local notifications (Editor, previews).</summary>
+        public ResolverMaster.Core.Notifications.DailyReminder Reminder;
+
+        /// <summary>CM-002: the blocking screen of the forced update (above every screen).</summary>
+        public UpdateRequiredPanel UpdateRequired;
+
         /// <summary>An ad (test panel or real) is on screen: Back and taps are for the ad.</summary>
         public bool AdShowing => (Ads != null && Ads.IsShowing) || (TestAds != null && TestAds.Showing);
         /// <summary>ErNa-008: the phone's local date and time (the daily challenge); previews set a fixed date.</summary>

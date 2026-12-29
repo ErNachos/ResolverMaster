@@ -4,7 +4,11 @@
     "references": [
         "Unity.InputSystem",
         "UnityEngine.UI",
-        "Unity.TextMeshPro"
+        "Unity.TextMeshPro",
+        "Unity.Notifications.Android",
+        "Google.Play.AppUpdate",
+        "Google.Play.Common",
+        "Google.Play.Core"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
@@ -18,6 +22,16 @@
             "name": "com.google.ads.mobile",
             "expression": "",
             "define": "RESOLVERMASTER_ADMOB"
+        },
+        {
+            "name": "com.unity.mobile.notifications",
+            "expression": "",
+            "define": "RESOLVERMASTER_NOTIFICATIONS"
+        },
+        {
+            "name": "com.google.play.appupdate",
+            "expression": "",
+            "define": "RESOLVERMASTER_APPUPDATE"
         }
     ],
     "noEngineReferences": false

@@ -31,9 +31,10 @@ levels.subtitle = Capitolo {0}  ·  stelle {1}/{2}
 chapters.subtitle = Storia  ·  Capitoli
 chapters.stars = {0}/{1}
 game.level = Livello {0}
-game.moves = Mosse {0} · min {1}
+game.moves = Mosse {0}
 win.title = Completato!
 win.moves = Mosse: {0}   Minimo: {1}
+win.moves.story = Mosse: {0}
 win.retry = Ripeti
 win.next = Avanti
 win.levels = Livelli
@@ -154,7 +155,7 @@ tutorial.how_to_play = Come si gioca
 tutorial.review = Rivedi tutorial
 tutorial.welcome.title = Benvenuto!
 tutorial.welcome.text = Tre giochi, tre modi di giocare. Scegli un gioco e scopri le sue modalità.
-tutorial.story.text = Livelli a capitoli, sempre più difficili. Risolvi ogni livello con meno mosse che puoi: {0} stelle se arrivi alle mosse minime.
+tutorial.story.text = Livelli a capitoli, sempre più difficili. Meno mosse fai, più stelle prendi: fino a {0}.
 tutorial.story.hint = Sei bloccato? La lampadina ti aiuta di un passo, ma le sue mosse contano e con lei arrivi al massimo a {0} stelle.
 tutorial.challenge.text = Una corsa senza fine: i livelli diventano via via più difficili e hanno un limite di mosse. Se sbagli o finisci le mosse, la corsa finisce.
 tutorial.challenge.lives = Hai {0} annullamenti. Con "Continua" e un annuncio puoi salvarti una volta.
@@ -164,3 +165,32 @@ tutorial.daily.text = Ogni giorno {0} livelli, uguali per tutti. Un solo tentati
 tutorial.daily.score = Punteggio su {0} e serie di giorni di fila. Torna domani per continuare la serie.
 tutorial.ready.title = Pronto?
 tutorial.ready.text = Puoi rivedere queste istruzioni quando vuoi da "Come si gioca".
+
+# CM-002: daily challenge reminder
+reminder.title = Sfida del giorno
+reminder.text = I livelli di oggi ti aspettano!
+reminder.text.streak = Gioca oggi: la tua serie di {0} giorni ti aspetta!
+reminder.ask.title = Promemoria sfida
+reminder.ask.line1 = Vuoi un promemoria
+reminder.ask.line2 = per non perdere la serie?
+reminder.ask.yes = Sì
+reminder.ask.no = No, grazie
+settings.reminder = Promemoria sfida del giorno
+reminder.denied.title = Notifiche bloccate
+reminder.denied.line1 = Consenti le notifiche nelle
+reminder.denied.line2 = impostazioni del telefono.
+common.ok = OK
+
+# CM-002: forced update
+update.title = Aggiornamento
+update.line1 = È disponibile una nuova versione.
+update.line2 = Aggiorna per continuare a giocare.
+update.button = Aggiorna
+
+# CM-002: themes of the chapters 8-10
+theme.depot.name = Deposito
+theme.junction.name = Svincolo
+theme.night.name = Notte
+theme.iceberg.name = Iceberg
+theme.breakup.name = Ghiaccio rotto
+theme.deepwinter.name = Inverno

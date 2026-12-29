@@ -56,7 +56,18 @@ namespace ResolverMaster.Core.App
             var canvas = AppUi.CreateCanvas(style);
             canvas.transform.SetParent(transform, false);
             Context.AutoGuides = true;   // ErNa-019: the tutorials open by themselves (never in previews and tests)
+            // CM-002: local notifications and Play in-app updates exist only on the phone
+#if UNITY_ANDROID && !UNITY_EDITOR && RESOLVERMASTER_NOTIFICATIONS
+            var notifications = Notifications.AndroidReminderNotifications.Create(transform, Context.Loc.Get(Notifications.DailyReminder.TitleKey));
+            Context.Reminder = new Notifications.DailyReminder(notifications, data, () => Context.Loc, () => Context.Clock(), Context.Save);
+#endif
             AppUi.Build(Context, (RectTransform)canvas.transform);
+            Update.ForceUpdateGate update = null;
+#if UNITY_ANDROID && !UNITY_EDITOR && RESOLVERMASTER_APPUPDATE
+            update = new Update.ForceUpdateGate(Update.PlayAppUpdateService.Create(transform), () => AppLifecycle.CanPrompt(Context));
+            Context.UpdateRequired.Bind(update);
+#endif
+            AppLifecycle.Create(transform, Context, update);
             // ErNa-019: the introduction to the modes, once, above the Home (also for players who update the app); "Skip" always in view
             if (Guide.TutorialRules.ShouldShowIntro(Context.Data)) TutorialScreen.OpenIntro(Context, immediate: true);
         }

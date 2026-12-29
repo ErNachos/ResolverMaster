@@ -31,9 +31,10 @@ levels.subtitle = Chapter {0}  ·  stars {1}/{2}
 chapters.subtitle = Story  ·  Chapters
 chapters.stars = {0}/{1}
 game.level = Level {0}
-game.moves = Moves {0} · min {1}
+game.moves = Moves {0}
 win.title = Well done!
 win.moves = Moves: {0}   Minimum: {1}
+win.moves.story = Moves: {0}
 win.retry = Retry
 win.next = Next
 win.levels = Levels
@@ -154,7 +155,7 @@ tutorial.how_to_play = How to play
 tutorial.review = Replay tutorial
 tutorial.welcome.title = Welcome!
 tutorial.welcome.text = Three games, three ways to play. Pick a game and discover its modes.
-tutorial.story.text = Levels in chapters, harder and harder. Solve each level in as few moves as you can: {0} stars if you match the minimum.
+tutorial.story.text = Levels in chapters, harder and harder. The fewer moves you use, the more stars you get: up to {0}.
 tutorial.story.hint = Stuck? The light bulb helps you one step, but its moves count and with it you get at most {0} stars.
 tutorial.challenge.text = An endless run: the levels get harder and harder and have a move limit. Make a mistake or run out of moves and the run is over.
 tutorial.challenge.lives = You have {0} undos. With "Continue" and an ad you can save yourself once.
@@ -164,3 +165,32 @@ tutorial.daily.text = Every day {0} levels, the same for everyone. One try per d
 tutorial.daily.score = Score out of {0} and a streak of days in a row. Come back tomorrow to keep the streak going.
 tutorial.ready.title = Ready?
 tutorial.ready.text = You can read these instructions again any time from "How to play".
+
+# CM-002: daily challenge reminder
+reminder.title = Daily challenge
+reminder.text = Today's levels are waiting for you!
+reminder.text.streak = Play today: your {0}-day streak is waiting!
+reminder.ask.title = Challenge reminder
+reminder.ask.line1 = Would you like a reminder
+reminder.ask.line2 = so you keep your streak?
+reminder.ask.yes = Yes
+reminder.ask.no = No, thanks
+settings.reminder = Daily challenge reminder
+reminder.denied.title = Notifications blocked
+reminder.denied.line1 = Allow notifications in your
+reminder.denied.line2 = phone settings.
+common.ok = OK
+
+# CM-002: forced update
+update.title = Update required
+update.line1 = A new version is available.
+update.line2 = Update to keep playing.
+update.button = Update
+
+# CM-002: themes of the chapters 8-10
+theme.depot.name = Depot
+theme.junction.name = Interchange
+theme.night.name = Night
+theme.iceberg.name = Icebergs
+theme.breakup.name = Broken ice
+theme.deepwinter.name = Winter

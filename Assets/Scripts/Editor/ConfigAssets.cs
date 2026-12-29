@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using ResolverMaster.Core.Puzzle;
 using ResolverMaster.Core.UI;
@@ -53,7 +54,66 @@ namespace ResolverMaster.Editor
             Ensure<ResolverMaster.Core.Audio.AudioConfig>(AudioConfigPath);
             AddMissingThemes();
             AddMissingPlumberStory();
+            AddMissingStory<TrafficJamConfig>(TrafficJamConfigPath, c => c.chapters, c => c.storyDifficulty);
+            AddMissingStory<PenguinConfig>(PenguinConfigPath, c => c.chapters, c => c.storyDifficulty);
+            AddMissingStory<ChameleonConfig>(ChameleonConfigPath, c => c.chapters, c => c.storyDifficulty);
+            LinkBackdrops();
             AssetDatabase.SaveAssets();
+        }
+
+        /// <summary>
+        /// CM-002: appends to a game's asset the chapters and Story tiers of the class defaults that come after the ones it has; the
+        /// ones already there stay as they are.
+        /// </summary>
+        static void AddMissingStory<T>(string path, Func<T, List<ChapterTheme>> chaptersOf, Func<T, DifficultyTable> tableOf) where T : ScriptableObject
+        {
+            var asset = AssetDatabase.LoadAssetAtPath<T>(path);
+            if (asset == null) return;
+            var defaults = ScriptableObject.CreateInstance<T>();
+            int chapters = 0, tiers = 0;
+            var mine = chaptersOf(asset);
+            var theirs = chaptersOf(defaults);
+            for (int i = mine.Count; i < theirs.Count; i++, chapters++) mine.Add(theirs[i]);
+            var table = tableOf(asset);
+            int last = table.LastLevel;
+            foreach (var t in tableOf(defaults).tiers)
+                if (t.firstLevel > last)
+                {
+                    table.tiers.Add(t);
+                    tiers++;
+                }
+            Object.DestroyImmediate(defaults);
+            if (chapters == 0 && tiers == 0) return;
+            EditorUtility.SetDirty(asset);
+            Debug.Log($"ConfigAssets: {chapters} chapter(s) and {tiers} Story tier(s) added to {path}");
+        }
+
+        /// <summary>CM-002: the drawn backgrounds of the Cami themes (only the ones whose file is there).</summary>
+        public static readonly (string theme, string file)[] CamiBackdrops =
+        {
+            (ThemeConfig.CamiMeadow, "CM_bg_prato"), (ThemeConfig.CamiWoods, "CM_bg_bosco"), (ThemeConfig.CamiStream, "CM_bg_torrente"),
+            (ThemeConfig.CamiJungle, "CM_bg_giungla"), (ThemeConfig.CamiMarket, "CM_bg_mercato"), (ThemeConfig.CamiReef, "CM_bg_barriera"),
+            (ThemeConfig.CamiTemple, "CM_bg_tempio"),
+        };
+
+        public static string BackdropPath(string file) => ArtImportRules.BackdropDir + "Chameleon/" + file + ".png";
+
+        static void LinkBackdrops()
+        {
+            var asset = AssetDatabase.LoadAssetAtPath<ThemeConfig>(ThemeConfigPath);
+            if (asset == null) return;
+            bool changed = false;
+            foreach (var (id, file) in CamiBackdrops)
+            {
+                var theme = asset.themes.Find(t => t != null && t.id == id);
+                var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(BackdropPath(file));
+                if (theme == null || sprite == null || theme.backdropImage == sprite) continue;
+                theme.backdropImage = sprite;
+                changed = true;
+            }
+            if (!changed) return;
+            asset.Invalidate();
+            EditorUtility.SetDirty(asset);
         }
 
         /// <summary>

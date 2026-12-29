@@ -502,6 +502,58 @@ namespace ResolverMaster.Editor
             CmChallengeShot("challenge_cm_carried", 1, 0.95f),
             CmChallengeShot("challenge_cm_out_of_moves", 0, 0),
             AdConfirmShot(ChameleonModule.Id, ResolverMaster.Core.Ads.RewardedAdUse.Continue),
+
+            // CM-002: the new chapters (first level of 8 and 9, last level of 10), the ten chapters, the popups
+            TjGameShot("game_tj_c8_64", 63), TjGameShot("game_tj_c9_73", 72), TjGameShot("game_tj_c10_90", 89),
+            PgGameShot("game_pg_c8_64", 63), PgGameShot("game_pg_c9_73", 72), PgGameShot("game_pg_c10_90", 89),
+            CmGameShot("game_cm_c8_64", 63), CmGameShot("game_cm_c9_73", 72), CmGameShot("game_cm_c10_90", 89),
+            TjLevelsShot(10), PgLevelsShot(10), CmScreenShot("cm_levels_c10", 10),
+            ChaptersEndShot("tj_chapters_end", TrafficJamModule.Id), ChaptersEndShot("pg_chapters_end", PenguinModule.Id),
+            ChaptersEndShot("cm_chapters_end", ChameleonModule.Id),
+            new Shot
+            {
+                Name = "reminder_ask",
+                Setup = (ctx, m) =>
+                {
+                    var module = ctx.Games.FindModule(TrafficJamModule.Id);
+                    var run = ResolverMaster.Core.Challenge.DailyChallenge.Begin(ctx.Data.challenge, TrafficJamModule.Id, ctx.Today,
+                        ResolverMaster.Core.Challenge.DailyChallenge.Steps(module.Challenge));
+                    var game = m.Get<GameScreen>(ScreenIds.Game);
+                    game.StartChallenge(module, run);
+                    m.PushImmediate(ScreenIds.Game);
+                    game.ShowReminderAsk();
+                },
+                AfterLayout = (ctx, m) => m.Get<GameScreen>(ScreenIds.Game).Board.Refit(),
+            },
+            new Shot
+            {
+                Name = "reminder_denied",
+                Setup = (ctx, m) =>
+                {
+                    m.PushImmediate(ScreenIds.Settings);
+                    m.Get<SettingsScreen>(ScreenIds.Settings).ShowReminderDenied();
+                },
+            },
+            new Shot { Name = "update_required", AfterLayout = (ctx, m) => ctx.UpdateRequired.Show(() => { }) },
+        };
+
+        /// <summary>CM-002: the chapter list scrolled to its end, with every chapter but the last one complete.</summary>
+        static Shot ChaptersEndShot(string name, string gameId) => new Shot
+        {
+            Name = name,
+            Setup = (ctx, m) =>
+            {
+                var module = ctx.Games.FindModule(gameId);
+                var book = module.Story;
+                for (int i = 0; i < book.LevelCount - 9; i++) ctx.Data.progress.SetBest(StoryProgress.Mode, book.IdOf(i), 1 + (i * 5 % 3));
+                m.Get<ChapterSelectScreen>(ScreenIds.ChapterSelect).Open(module);
+                m.PushImmediate(ScreenIds.ChapterSelect);
+            },
+            AfterLayout = (ctx, m) =>
+            {
+                var scroll = m.Get<ChapterSelectScreen>(ScreenIds.ChapterSelect).GetComponentInChildren<ScrollRect>();
+                if (scroll != null) scroll.verticalNormalizedPosition = 0f;
+            },
         };
 
         // ------------------------------------------------------------------ Cami shots (CM-001)
@@ -526,7 +578,7 @@ namespace ResolverMaster.Editor
             },
         };
 
-        /// <summary>The chapter list (<paramref name="chapter"/> 0) or the levels of a chapter, with chapters 1-6 complete.</summary>
+        /// <summary>The chapter list (<paramref name="chapter"/> 0) or the levels of a chapter, with every chapter but the last complete.</summary>
         static Shot CmScreenShot(string name, int chapter) => new Shot
         {
             Name = name,
@@ -799,7 +851,7 @@ namespace ResolverMaster.Editor
             },
         };
 
-        /// <summary>Sample progress: chapters 1-6 complete with mixed stars (chapter 7 open).</summary>
+        /// <summary>Sample progress: every chapter but the last one complete with mixed stars.</summary>
         static void PgSampleProgress(AppServices ctx)
         {
             var book = ctx.Games.FindModule(PenguinModule.Id).Story;
@@ -877,7 +929,7 @@ namespace ResolverMaster.Editor
             },
         };
 
-        /// <summary>Sample progress: chapters 1-6 complete with mixed stars (chapter 7 open), so every chapter shows its levels.</summary>
+        /// <summary>Sample progress: every chapter but the last one complete with mixed stars, so every chapter shows its levels.</summary>
         static void TjSampleProgress(AppServices ctx)
         {
             var book = ctx.Games.FindModule(TrafficJamModule.Id).Story;

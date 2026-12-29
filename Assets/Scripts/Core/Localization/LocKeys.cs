@@ -69,6 +69,7 @@ namespace ResolverMaster.Core.Localization
         public const string WinTitle = "win.title";
         /// <summary>"Moves: {0}   Minimum: {1}".</summary>
         public const string WinMoves = "win.moves";
+        public const string WinMovesStory = "win.moves.story";
         public const string WinRetry = "win.retry";
         public const string WinNext = "win.next";
         public const string WinLevels = "win.levels";
@@ -161,6 +162,24 @@ namespace ResolverMaster.Core.Localization
         public const string GameStuckHint = "game.stuck.hint";
         public const string ChallengeStuckHint = "challenge.stuck.hint";
         public const string GameRestart = "game.restart";
+
+        // CM-002: daily challenge reminder
+        public const string ReminderAskTitle = "reminder.ask.title";
+        public const string ReminderAsk1 = "reminder.ask.line1";
+        public const string ReminderAsk2 = "reminder.ask.line2";
+        public const string ReminderYes = "reminder.ask.yes";
+        public const string ReminderNo = "reminder.ask.no";
+        public const string SettingsReminder = "settings.reminder";
+        public const string ReminderDeniedTitle = "reminder.denied.title";
+        public const string ReminderDenied1 = "reminder.denied.line1";
+        public const string ReminderDenied2 = "reminder.denied.line2";
+        public const string CommonOk = "common.ok";
+
+        // CM-002: forced update
+        public const string UpdateTitle = "update.title";
+        public const string UpdateLine1 = "update.line1";
+        public const string UpdateLine2 = "update.line2";
+        public const string UpdateButton = "update.button";
 
         /// <summary>Language display name key: "language.it", "language.en".</summary>
         public static string LanguageName(Language language) => "language." + LanguageCodes.ToCode(language);

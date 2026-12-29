@@ -49,7 +49,9 @@ namespace ResolverMaster.Core.App
             {
                 Diagnostic = message => Debug.Log($"{RewardedAdController.LogPrefix} {message}"),
             };
-            manager.BackOverride = ctx.AdConfirm.HandleBack;
+            ctx.UpdateRequired = new UpdateRequiredPanel(ctx, root);   // CM-002: last built = above every screen
+            // Back does nothing on the blocking screen of the update, otherwise it cancels the ad popup
+            manager.BackOverride = () => ctx.UpdateRequired.Visible || ctx.AdConfirm.HandleBack();
             manager.ShowRoot(ScreenIds.Home);
             return manager;
         }

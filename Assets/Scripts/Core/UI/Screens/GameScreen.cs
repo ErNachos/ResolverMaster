@@ -49,7 +49,7 @@ namespace ResolverMaster.Core.UI.Screens
         GameMode _mode = GameMode.Story;
         ChallengeRunState _run;
         readonly Dictionary<string, ChallengeQueue> _queues = new Dictionary<string, ChallengeQueue>();
-        DialogPanel _pause, _end, _dailyEnd, _outOfMoves, _stuck, _stuckChallenge;
+        DialogPanel _pause, _end, _dailyEnd, _outOfMoves, _stuck, _stuckChallenge, _reminderAsk;
         Image _undoBadge;
         TextMeshProUGUI _undoCount;
         bool _lastNewRecord;
@@ -175,6 +175,11 @@ namespace ResolverMaster.Core.UI.Screens
             // ErNa-008: end of the daily challenge (result, stars out of 15, streak), "Continue" while the lifeline is unused
             screen._dailyEnd = new DialogPanel(ctx, layout.Root, "DailyOver", LocKeys.DailyTitle, 3, null, LocKeys.ChallengeHome,
                 extraKey: LocKeys.ChallengeContinue, extraIcon: AdIcon);
+            // CM-002: after the first concluded daily challenge, once: "a reminder?"
+            screen._reminderAsk = new DialogPanel(ctx, layout.Root, "ReminderAsk", LocKeys.ReminderAskTitle, 2, LocKeys.ReminderNo,
+                LocKeys.ReminderYes);
+            screen._reminderAsk.SetLine(0, ctx.Loc.Get(LocKeys.ReminderAsk1));
+            screen._reminderAsk.SetLine(1, ctx.Loc.Get(LocKeys.ReminderAsk2));
             // TJ-001: out of moves in a game with no final check (Traffic jam): undo to free moves, or end the run
             screen._outOfMoves = new DialogPanel(ctx, layout.Root, "OutOfMoves", LocKeys.ChallengeOutOfMoves, 1, LocKeys.ChallengeEnd, LocKeys.ChallengeUndo);
             // PG-001: no solution left from here: undo or restart (Story), undo or end the run (Challenge)
@@ -220,6 +225,7 @@ namespace ResolverMaster.Core.UI.Screens
             _pause.Hide();
             _end.Hide();
             _dailyEnd.Hide();
+            _reminderAsk.Hide();
             _outOfMoves.Hide();
             _stuck.Hide();
             _stuckChallenge.Hide();
@@ -280,6 +286,27 @@ namespace ResolverMaster.Core.UI.Screens
             Refresh();
         }
 
+        /// <summary>CM-002: the Story only counts the moves made; minimum and maximum are shown in the Challenge (and daily).</summary>
+        public static string MovesLabel(Localizer loc, GameMode mode, int moves, int minMoves, int maxMoves) =>
+            mode == GameMode.Challenge
+                ? string.Format(loc.Get(LocKeys.GameMovesMax), moves, minMoves, maxMoves)
+                : string.Format(loc.Get(LocKeys.GameMoves), moves);
+
+        /// <summary>CM-002: the text of the win panel, with the same rule as <see cref="MovesLabel"/>.</summary>
+        public static string WinLabel(Localizer loc, GameMode mode, int moves, int minMoves) =>
+            mode == GameMode.Challenge
+                ? string.Format(loc.Get(LocKeys.WinMoves), moves, minMoves)
+                : string.Format(loc.Get(LocKeys.WinMovesStory), moves);
+
+        const float ChallengePillWidth = 440, StoryPillWidth = 300;
+
+        /// <summary>The cream pill stays centred and fits what it holds.</summary>
+        void SizeMovesPill(float width)
+        {
+            var pill = (RectTransform)_moves.transform.parent;
+            pill.sizeDelta = new Vector2(width, pill.sizeDelta.y);
+        }
+
         void Refresh()
         {
             if (Board == null) return;
@@ -291,7 +318,8 @@ namespace ResolverMaster.Core.UI.Screens
                 _title.text = _run.IsDaily
                     ? string.Format(_ctx.Loc.Get(LocKeys.DailyLevel), Mathf.Min(_run.level, _run.LevelCount), _run.LevelCount)
                     : string.Format(_ctx.Loc.Get(LocKeys.ChallengeLevel), _run.level);
-                _moves.text = string.Format(_ctx.Loc.Get(LocKeys.GameMovesMax), session.MovesMade, session.MinMoves, _run.maxMoves);
+                _moves.text = MovesLabel(_ctx.Loc, GameMode.Challenge, session.MovesMade, session.MinMoves, _run.maxMoves);
+                SizeMovesPill(ChallengePillWidth);
                 // 2 moves left or fewer: the counter turns red (never a water color)
                 _moves.color = _run.maxMoves - session.MovesMade <= 2 ? _ctx.Style.offMark : _ctx.Style.text;
                 _undoCount.text = _run.undosLeft.ToString();
@@ -308,7 +336,8 @@ namespace ResolverMaster.Core.UI.Screens
             }
             _moves.color = _ctx.Style.text;
             _title.text = string.Format(_ctx.Loc.Get(LocKeys.GameLevel), LevelIndex + 1);
-            _moves.text = string.Format(_ctx.Loc.Get(LocKeys.GameMoves), session.MovesMade, session.MinMoves);
+            _moves.text = MovesLabel(_ctx.Loc, GameMode.Story, session.MovesMade, session.MinMoves, 0);
+            SizeMovesPill(StoryPillWidth);
             UiFactory.SetInteractable(_undo, playing && session.CanUndo);
             UiFactory.SetInteractable(_restart, playing && session.MovesMade > 0);
             UiFactory.SetInteractable(_action, playing);
@@ -399,7 +428,7 @@ namespace ResolverMaster.Core.UI.Screens
                     QueueFor(Module, _run.IsDaily).Prefetch(_run.level, 0, _run.allowChange);
                 }
                 Refresh();
-                _win.Show(earned, moves, min, true, animate, showRetry: false);
+                _win.Show(earned, WinLabel(_ctx.Loc, GameMode.Challenge, moves, min), true, animate, showRetry: false);
                 return;
             }
             int stars = StarRating.Compute(session.MovesMade, session.MinMoves, _ctx.Puzzle.stars, Board.HintUsed);
@@ -413,7 +442,7 @@ namespace ResolverMaster.Core.UI.Screens
                 if (wasLocked && StoryProgress.IsChapterUnlocked(_ctx.Data.progress, Module.Story, nextChapter)) GameAudio.Play(AudioEvents.ChapterUnlocked);
             }
             Refresh();
-            _win.Show(stars, session.MovesMade, session.MinMoves, HasNext(), animate);
+            _win.Show(stars, WinLabel(_ctx.Loc, GameMode.Story, session.MovesMade, session.MinMoves), HasNext(), animate);
         }
 
         /// <summary>The next numbered level exists and is unlocked (the next chapter only once this one is complete).</summary>
@@ -446,6 +475,7 @@ namespace ResolverMaster.Core.UI.Screens
         void LoadChallengeLevel(bool resume)
         {
             var queue = QueueFor(Module, _run.IsDaily);
+            if (_run.IsDaily) _ctx.Reminder?.MarkPlayed();   // CM-002: no reminder today any more
             if (!_run.HasLevel)
             {
                 _run.SetLevel(queue.Get(_run.level, _run.changes));
@@ -590,6 +620,36 @@ namespace ResolverMaster.Core.UI.Screens
                 block.EndRun(Module.Info.Id);
             }
             _ctx.Save();
+            _ctx.Reminder?.Refresh();   // CM-002: the streak may have changed
+        }
+
+        /// <summary>
+        /// CM-002: leaving the end of a daily challenge. The first time the reminder is proposed; the system permission is asked only if
+        /// the player accepts, and the question never comes back on its own.
+        /// </summary>
+        void LeaveDaily()
+        {
+            var reminder = _ctx.Reminder;
+            if (reminder == null || !reminder.ShouldAsk)
+            {
+                GoHome();
+                return;
+            }
+            reminder.MarkAsked();
+            _dailyEnd.Hide();
+            ShowReminderAsk();
+        }
+
+        /// <summary>CM-002: the reminder popup (also used by the previews).</summary>
+        public void ShowReminderAsk()
+        {
+            _reminderAsk.SetLine(0, _ctx.Loc.Get(LocKeys.ReminderAsk1));
+            _reminderAsk.SetLine(1, _ctx.Loc.Get(LocKeys.ReminderAsk2));
+            _reminderAsk.Show(() =>
+            {
+                _ctx.Reminder?.Enable(null);
+                GoHome();
+            }, GoHome);
         }
 
         /// <summary>The end panel of the kind of run (endless Challenge or daily challenge).</summary>
@@ -614,7 +674,7 @@ namespace ResolverMaster.Core.UI.Screens
             _dailyEnd.SetLine(2, string.Format(loc.Get(LocKeys.DailyStreak), DailyChallenge.CurrentStreak(stats, _ctx.Today), stats?.bestStreak ?? 0));
             _dailyEnd.SetExtra(run.CanContinue, RewardedAds.CanOffer(_ctx.Ads, run.CanContinue), ContinueRun);
             Refresh();
-            _dailyEnd.Show(GoHome, null);
+            _dailyEnd.Show(LeaveDaily, null);
         }
 
         /// <summary>
@@ -714,6 +774,7 @@ namespace ResolverMaster.Core.UI.Screens
             _pause.Hide();
             _end.Hide();
             _dailyEnd.Hide();
+            _reminderAsk.Hide();
             _outOfMoves.Hide();
             _stuck.Hide();
             _stuckChallenge.Hide();
@@ -727,7 +788,9 @@ namespace ResolverMaster.Core.UI.Screens
             if (_ctx.AdShowing) return true;   // the ad answers with its own buttons (ErNa-013: and the real ad its own Back)
             if (_mode != GameMode.Challenge) return false;
             if (_endDelay >= 0f) return true;   // CM-001: the loss scene is playing, the end panel is about to open
-            if (_end.Visible || _dailyEnd.Visible) GoHome();
+            if (_reminderAsk.Visible) GoHome();   // CM-002: Back = "not now"
+            else if (_end.Visible) GoHome();
+            else if (_dailyEnd.Visible) LeaveDaily();
             else if (_pause.Visible) _pause.Hide();
             else ShowPause();
             return true;
@@ -882,12 +945,12 @@ namespace ResolverMaster.Core.UI.Screens
                 rt.offsetMax = new Vector2(-sidePad, -top);
             }
 
-            public void Show(int stars, int moves, int minMoves, bool hasNext, bool animate, bool showRetry = true)
+            public void Show(int stars, string movesText, bool hasNext, bool animate, bool showRetry = true)
             {
                 _retry.gameObject.SetActive(showRetry);
                 var s = _ctx.Style;
                 _earned = stars;
-                _moves.text = string.Format(_ctx.Loc.Get(LocKeys.WinMoves), moves, minMoves);
+                _moves.text = movesText;
                 _nextLabel.Bind(_ctx.Loc, hasNext ? LocKeys.WinNext : LocKeys.WinLevels);
                 for (int i = 0; i < _stars.Length; i++)
                 {
