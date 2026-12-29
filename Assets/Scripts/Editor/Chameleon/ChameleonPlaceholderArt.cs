@@ -43,6 +43,7 @@ namespace ResolverMaster.Editor.Chameleon
             AssetDatabase.Refresh();
             Ensure();
             UiKitAssets.RebuildSpriteLibraries();
+            ConfigAssets.EnsureAll();
         }
 
         /// <summary>Writes every missing drawing (batchmode safe).</summary>

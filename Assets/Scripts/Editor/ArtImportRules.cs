@@ -16,6 +16,9 @@ namespace ResolverMaster.Editor
         public static readonly string[] IllustrationDirs = { "Assets/Art/Plumber/", "Assets/Art/Cards/", "Assets/Art/TrafficJam/" };
         public static readonly string[] CrispIllustrationDirs = { "Assets/Art/Penguin/", "Assets/Art/Chameleon/" };
 
+        /// <summary>CM-002: full screen backgrounds (1080x2520): compressed, no mipmaps, never downscaled.</summary>
+        public const string BackdropDir = "Assets/Art/Backdrops/";
+
         static bool IsIcon(string path) => path.StartsWith("Assets/Art/Icons/");
         static bool IsAppIcon(string path) => path.StartsWith(AppIconSetup.Folder);
 
@@ -42,6 +45,15 @@ namespace ResolverMaster.Editor
             else if (IsIcon(assetPath)) ApplySpriteDefaults(imp);
             else if (IsUiArt(assetPath)) ApplyUiArtDefaults(imp);
             else if (IsIllustration(assetPath)) ApplyIllustrationDefaults(imp);
+            else if (assetPath.StartsWith(BackdropDir)) ApplyBackdropDefaults(imp);
+        }
+
+        public static void ApplyBackdropDefaults(TextureImporter imp)
+        {
+            ApplySpriteDefaults(imp);
+            imp.npotScale = TextureImporterNPOTScale.None;
+            imp.textureCompression = TextureImporterCompression.Compressed;
+            imp.maxTextureSize = 4096;
         }
 
         public static void ApplySpriteDefaults(TextureImporter imp)

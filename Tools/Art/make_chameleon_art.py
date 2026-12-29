@@ -7,7 +7,11 @@ Input (read only, never modified):
                                 bands at the top and bottom (CARD_KEEP) and gets rounded corners
 Output (same names as the placeholders drawn by Editor/Chameleon/ChameleonPlaceholderArt.cs, which they replace):
     Assets/Art/Chameleon/Cami_<Pose>_Body.png / _Details.png, Bird_<Pose>.png, Assets/Art/Cards/card_chameleon.png
-A file that is not there yet is skipped (its placeholders stay).
+CM-002:
+    ArtSource/CM/CM_Stone.png   one stone on white -> Assets/Art/Chameleon/Stone.png (192x192, transparent)
+    ArtSource/CM/CM_Bg_*.png    the 7 chapter backgrounds -> Assets/Art/Backdrops/Chameleon/ at 1080x2520: centre cut to the
+                                3:7 shape, then resized, never stretched
+A file that is not there yet is skipped (its placeholders stay, or the background drawn by code).
 
 Two cleanups on top of the common cutting (the sheets are anti-aliased on white):
     edges   the outer EDGE pixels of a silhouette are a mix of the black outline and the white sheet: they become black with the
@@ -43,6 +47,10 @@ BIRD_POSES = ["Fly", "Look", "Leave"]
 CAMI_CANVAS = (384, 384)        # keep in sync with ChameleonArt
 BIRD_CANVAS = (512, 384)
 CARD_MAX = 960
+STONE_SIZE = 192
+STONE_MARGIN = 3
+BACKDROP = (1080, 2520)
+BACKDROPS = ["Prato", "Bosco", "Torrente", "Giungla", "Mercato", "Barriera", "Tempio"]
 CARD_KEEP = (0.10, 0.89)        # an opaque card: the rows kept (share of the height), so it is about square like the other cards
 CARD_CORNER = 0.06              # corner radius of an opaque card, as a share of its shorter side
 EDGE = 2.0                      # pixels from the background that are outline fading into the sheet
@@ -187,6 +195,32 @@ def make_card(source, out_path):
     print(f"Card: {obj.shape[1]}x{obj.shape[0]}")
 
 
+def make_stone(source, out_path):
+    sheet, _ = load_sheet(source)
+    obj = soften_edges(np.array(crop(sheet, 0)))
+    scale = (STONE_SIZE - 2 * STONE_MARGIN) / max(obj.shape[0], obj.shape[1])
+    size = (round(obj.shape[1] * scale), round(obj.shape[0] * scale))
+    small = np.asarray(Image.fromarray(obj, "RGBA").convert("RGBa").resize(size, Image.LANCZOS).convert("RGBA"))
+    out = np.zeros((STONE_SIZE, STONE_SIZE, 4), dtype=np.uint8)
+    x, y = (STONE_SIZE - size[0]) // 2, (STONE_SIZE - size[1]) // 2
+    out[y:y + size[1], x:x + size[0]] = small
+    save_safe(out, out_path)
+    print(f"Stone: {STONE_SIZE}x{STONE_SIZE} from {obj.shape[1]}x{obj.shape[0]}")
+
+
+def make_backdrop(source, out_path):
+    image = Image.open(source).convert("RGB")
+    ratio = BACKDROP[0] / BACKDROP[1]
+    w, h = image.size
+    cut_w, cut_h = (round(h * ratio), h) if w / h > ratio else (w, round(w / ratio))
+    left, top = (w - cut_w) // 2, h - cut_h   # the ground (bottom) is the part that must stay
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    tmp = out_path + ".tmp"
+    image.crop((left, top, left + cut_w, top + cut_h)).resize(BACKDROP, Image.LANCZOS).save(tmp, format="PNG", optimize=True)
+    os.replace(tmp, out_path)
+    print(f"Backdrop {os.path.basename(out_path)}: {w}x{h} cut to {cut_w}x{cut_h}, resized to {BACKDROP[0]}x{BACKDROP[1]}")
+
+
 def main():
     args = argparse.ArgumentParser()
     args.add_argument("--source", default=os.path.join(ROOT, "ArtSource"), help="folder holding CM/ and Cards/")
@@ -200,7 +234,11 @@ def main():
         (os.path.join(a.source, "CM", "CM_Cami.png"), lambda s: make_cami(s, out)),
         (os.path.join(a.source, "CM", "CM_Bird.png"), lambda s: make_bird(s, out)),
         (card, lambda s: make_card(s, os.path.join(a.assets, "Cards", "card_chameleon.png"))),
+        (os.path.join(a.source, "CM", "CM_Stone.png"), lambda s: make_stone(s, os.path.join(out, "Stone.png"))),
     ]
+    for name in BACKDROPS:
+        target = os.path.join(a.assets, "Backdrops", "Chameleon", f"CM_bg_{name.lower()}.png")
+        jobs.append((os.path.join(a.source, "CM", f"CM_Bg_{name}.png"), lambda s, t=target: make_backdrop(s, t)))
     for source, job in jobs:
         if os.path.isfile(source):
             job(source)

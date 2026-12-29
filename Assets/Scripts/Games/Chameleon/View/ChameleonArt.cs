@@ -15,6 +15,8 @@ namespace ResolverMaster.Games.Chameleon.View
         public const string ResourcesPath = "Games/Chameleon/ChameleonArt";
         public const string AssetDir = "Assets/Art/Chameleon";
         public const string StoneName = "stone";
+        /// <summary>Assets/Art/Chameleon/Stone.png.</summary>
+        public const string DrawnStone = "Stone";
 
         public static readonly string[] CamiPoses = { "Normal", "Worried", "Happy", "Scared" };
         public static readonly string[] BirdPoses = { "Fly", "Look", "Leave" };
@@ -102,8 +104,11 @@ namespace ResolverMaster.Games.Chameleon.View
             }
         }
 
+        /// <summary>CM-002: the drawn stone; the one made by code while the drawing is missing.</summary>
         public Sprite Stone()
         {
+            var drawn = _library != null ? _library.Get(DrawnStone) : null;
+            if (drawn != null) return drawn;
             var body = _cfg.stone;
             var dark = Color.Lerp(body, Color.black, 0.22f);
             var light = Color.Lerp(body, Color.white, 0.3f);

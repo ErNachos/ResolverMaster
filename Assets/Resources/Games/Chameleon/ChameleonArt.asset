@@ -35,3 +35,5 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: 1c46770153ccd18408f5b2c11b305fb0, type: 3}
   - name: Cami_Worried_Details
     sprite: {fileID: 21300000, guid: 9d8a98142e91f794598c7e7d1a89e97d, type: 3}
+  - name: Stone
+    sprite: {fileID: 21300000, guid: 04a602ce10c35ed4686191b43e115142, type: 3}
