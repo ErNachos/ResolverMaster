@@ -1,16 +1,21 @@
 {
   "dependencies": {
     "com.google.ads.mobile": "11.7.0",
+    "com.google.play.appupdate": "1.8.5",
     "com.unity.ide.rider": "3.0.39",
     "com.unity.ide.visualstudio": "2.0.27",
     "com.unity.inputsystem": "1.20.0",
+    "com.unity.mobile.notifications": "2.4.3",
     "com.unity.modules.androidjni": "1.0.0",
+    "com.unity.modules.assetbundle": "1.0.0",
     "com.unity.modules.audio": "1.0.0",
     "com.unity.modules.imageconversion": "1.0.0",
     "com.unity.modules.imgui": "1.0.0",
     "com.unity.modules.jsonserialize": "1.0.0",
     "com.unity.modules.ui": "1.0.0",
     "com.unity.modules.uielements": "1.0.0",
+    "com.unity.modules.unitywebrequest": "1.0.0",
+    "com.unity.modules.unitywebrequestassetbundle": "1.0.0",
     "com.unity.test-framework": "1.6.0",
     "com.unity.ugui": "2.0.0"
   },
@@ -19,7 +24,9 @@
       "name": "package.openupm.com",
       "url": "https://package.openupm.com",
       "scopes": [
-        "com.google.ads.mobile"
+        "com.google.ads.mobile",
+        "com.google.play.appupdate",
+        "com.google.play.common"
       ]
     }
   ]
