@@ -159,6 +159,7 @@ namespace ResolverMaster.Editor.Validation
         {
             var lib = AssetDatabase.LoadAssetAtPath<IconLibrary>(UiKitAssets.ChameleonArtPath);
             if (lib == null) report.Error($"{UiKitAssets.ChameleonArtPath} missing: run Resolver Master > UI Kit > Rebuild Sprite Libraries");
+            var sizes = new Dictionary<bool, Vector2>();   // one canvas per family: Cami (false), the bird (true)
             foreach (var name in ChameleonArt.AllNames())
             {
                 string path = $"{ChameleonArt.AssetDir}/{name}.png";
@@ -170,8 +171,12 @@ namespace ResolverMaster.Editor.Validation
                 }
                 if (lib != null && lib.Get(name) != sprite) report.Error($"'{name}' not linked in the Cami sprite library: run Resolver Master > UI Kit > Rebuild Sprite Libraries");
                 bool bird = name.StartsWith("Bird_", StringComparison.Ordinal);
-                var size = bird ? new Vector2(ChameleonArt.BirdCanvasWidth, ChameleonArt.BirdCanvasHeight) : new Vector2(ChameleonArt.CamiCanvas, ChameleonArt.CamiCanvas);
-                if (sprite.rect.size != size) report.Error($"{path}: {sprite.rect.width}x{sprite.rect.height}, expected {size.x}x{size.y}");
+                float w = sprite.rect.width, h = sprite.rect.height;
+                int largest = bird ? ChameleonArt.BirdCanvasWidth : ChameleonArt.CamiCanvas;
+                float ratio = bird ? (float)ChameleonArt.BirdCanvasWidth / ChameleonArt.BirdCanvasHeight : 1f;
+                if (w > largest || Mathf.Abs(w - h * ratio) > 1f) report.Error($"{path}: {w}x{h}, expected width/height {ratio:0.00} and width at most {largest}");
+                if (!sizes.TryGetValue(bird, out var size)) sizes[bird] = sprite.rect.size;
+                else if (size != sprite.rect.size) report.Error($"{path}: {w}x{h}, the other drawings of the family are {size.x}x{size.y}");
                 if (AssetImporter.GetAtPath(path) is TextureImporter imp && imp.textureCompression != TextureImporterCompression.Uncompressed)
                     report.Error($"{path}: compressed import ({imp.textureCompression})");
             }

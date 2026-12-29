@@ -18,7 +18,7 @@ namespace ResolverMaster.Games.Chameleon.View
 
         public static readonly string[] CamiPoses = { "Normal", "Worried", "Happy", "Scared" };
         public static readonly string[] BirdPoses = { "Fly", "Look", "Leave" };
-        /// <summary>Canvas sizes of the drawings (kept in sync with make_chameleon_art.py).</summary>
+        /// <summary>Largest canvas of the drawings (the placeholders use it; make_chameleon_art.py fits the real ones into it).</summary>
         public const int CamiCanvas = 384, BirdCanvasWidth = 512, BirdCanvasHeight = 384;
 
         public static string CamiBody(string pose) => "Cami_" + pose + "_Body";

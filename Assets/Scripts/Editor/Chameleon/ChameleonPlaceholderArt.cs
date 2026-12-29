@@ -10,7 +10,7 @@ using Debug = UnityEngine.Debug;
 namespace ResolverMaster.Editor.Chameleon
 {
     /// <summary>
-    /// CM-001: the Cami drawings while the Gemini ones are not there yet, made with the SdfArt shapes, with the names and canvas sizes of
+    /// CM-001: the Cami drawings while the Gemini ones are not there yet, made with the SdfArt shapes, with the names of
     /// Tools/Art/make_chameleon_art.py (which overwrites them). Only missing files are written: a real drawing is never replaced here.
     /// </summary>
     public static class ChameleonPlaceholderArt

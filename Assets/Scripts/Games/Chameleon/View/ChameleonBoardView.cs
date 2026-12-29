@@ -395,10 +395,14 @@ namespace ResolverMaster.Games.Chameleon.View
 
             // the bird: slowly to and fro, looking down now and then; lower and bigger the closer the last move
             float sway = Mathf.Sin(_birdClock * 0.45f);
-            var bird = new Vector2(sway * (width / 2f - _bird.sizeDelta.x / 2f - 20f), skyY + 20f * (1f - _closeness) - 50f * _closeness + 8f * Mathf.Sin(_birdClock * 3f));
+            float birdScale = 0.85f + 0.25f * _closeness, half = _bird.sizeDelta.y * birdScale / 2f;
+            // from the top of the sky down to just over the grid: it never hides a square, the counter or a button
+            float high = height / 2f - half, low = Mathf.Min(high, transform.InverseTransformPoint(_board.Cells.TransformPoint(new Vector3(0f, _board.Cells.rect.yMax))).y + half);
+            float y = Mathf.Clamp(Mathf.Lerp(high, low, _closeness) + 8f * Mathf.Sin(_birdClock * 3f), low, high);
+            var bird = new Vector2(sway * (width / 2f - _bird.sizeDelta.x / 2f - 20f), y);
             bool look = Mathf.Repeat(_birdClock, 6f) > 4.2f;
             string birdPose = look ? "Look" : "Fly", camiPose = _closeness >= 0.7f ? "Worried" : "Normal";
-            float birdScale = 0.85f + 0.25f * _closeness, facing = Mathf.Cos(_birdClock * 0.45f) >= 0f ? 1f : -1f, alpha = 1f;
+            float facing = Mathf.Cos(_birdClock * 0.45f) >= 0f ? 1f : -1f, alpha = 1f;
             var cami = camiHome;
 
             if (_puzzle.IsSolved && _waveTime < 0f)
@@ -426,7 +430,8 @@ namespace ResolverMaster.Games.Chameleon.View
                 // the dive, then both fly away (a chase, nothing violent)
                 camiPose = "Scared";
                 var target = (Vector2)transform.InverseTransformPoint(_board.Cells.TransformPoint(new Vector3(_board.Cells.rect.xMin + cell / 2f, _board.Cells.rect.yMax - cell / 2f)));
-                var above = target + new Vector2(cell * 0.2f, _cfg.birdHeight * 0.3f);
+                // over Cami, the feet on him: Cami stays in sight under the bird
+                var above = target + new Vector2(_cfg.birdHeight * 0.3f, _cfg.birdHeight * 0.62f);
                 if (_lossTime < _cfg.lossDive)
                 {
                     float u = Ease(_lossTime / _cfg.lossDive);
