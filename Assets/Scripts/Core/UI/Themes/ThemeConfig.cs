@@ -31,6 +31,10 @@ namespace ResolverMaster.Core.UI.Themes
         public const string CamiMeadow = "camimeadow", CamiWoods = "camiwoods", CamiStream = "camistream", CamiJungle = "camijungle",
             CamiMarket = "camimarket", CamiReef = "camireef", CamiTemple = "camitemple";
 
+        /// <summary>CM-002 (chapters 8-10): Traffic jam truck depot, interchange, night; Pino icebergs, ice break-up, deep winter.</summary>
+        public const string Depot = "depot", Junction = "junction", Night = "night", Iceberg = "iceberg", BreakUp = "breakup",
+            DeepWinter = "deepwinter";
+
         /// <summary>Used by a chapter with no theme or an unknown one.</summary>
         public string defaultTheme = Garden;
 
@@ -319,6 +323,38 @@ namespace ResolverMaster.Core.UI.Themes
             Ice(Glacier, 2005, Icy(0xEEF2F4, 0xD2DDE3, 0xE4EEF2, 0xB7CCD6, 0x98B2BF), BackdropPattern.Mountains, 0xD3E2EA, 0xF1F5F7, 0xC9D6DC, 0xE8EEF0, 0xF7F9FA, 0x9DB7C4),
             Ice(Pole, 2006, Icy(0xF4F3F1, 0xDCDDDF, 0xEDF2F3, 0xC8D8DD, 0xA6BCC4), BackdropPattern.Icefield, 0xE8E1DA, 0xF6F3EF, 0xF1F2F2, 0xC9D8DE, 0x9DAAB0, 0xC4B8B0),
             Ice(NorthernLights, 2007, Icy(0xE6ECF0, 0xC8D3DB, 0xDDE8EE, 0xAFC4CF, 0x8DA5B2), BackdropPattern.Aurora, 0x1C2433, 0x2E3B52, 0xDCE4EA, 0xAEBFCB, 0x7FD8A6, 0x8FCBB0),
+            // CM-002, Traffic jam chapters 8-10
+            new VisualTheme
+            {
+                id = Depot, nameKey = "theme.depot.name", accent = C(0xA7A184), seed = 5101,
+                terrain = TerrainPattern.Pavement,
+                ground = C(0x746F62), groundDetail = C(0x625E52),
+                slab = C(0xDAD7CB), slabDetail = C(0xC2BEB0), slabEdge = C(0x9F9B8C),
+                backdrop = BackdropPattern.Harbor,
+                skyTop = C(0xE2E2D8), skyBottom = C(0xF5F5EE), landA = C(0x8F9A7C), landB = C(0x8D8676), landDetail = C(0x514D42),
+            },
+            new VisualTheme
+            {
+                id = Junction, nameKey = "theme.junction.name", accent = C(0x8FA08C), seed = 5202,
+                terrain = TerrainPattern.Pavement,
+                ground = C(0x626862), groundDetail = C(0x727871),
+                slab = C(0xD3D6CD), slabDetail = C(0xBBBFB4), slabEdge = C(0x989D91),
+                backdrop = BackdropPattern.Mountains,
+                skyTop = C(0xD8E2D8), skyBottom = C(0xF1F5EF), landA = C(0x93A58C), landB = C(0x667560), landDetail = C(0xEEF0E4),
+            },
+            new VisualTheme
+            {
+                id = Night, nameKey = "theme.night.name", accent = C(0x8E8FA8), seed = 5303,
+                terrain = TerrainPattern.Pavement,
+                ground = C(0x42454F), groundDetail = C(0x52556A),
+                slab = C(0xC3C3CA), slabDetail = C(0xABABB4), slabEdge = C(0x878793),
+                backdrop = BackdropPattern.Skyline,
+                skyTop = C(0x303448), skyBottom = C(0x5E5B72), landA = C(0x44475C), landB = C(0x2C2F40), landDetail = C(0xF2DC94),
+            },
+            // CM-002, Pino chapters 8-10
+            Ice(Iceberg, 2008, Icy(0xEDF3F3, 0xCFE0E1, 0xE2EEEF, 0xB4CFD1, 0x94B6B9), BackdropPattern.Mountains, 0xCBE1E4, 0xEFF6F6, 0xB9D3D6, 0xDCEAEB, 0xF8FBFB, 0x93C0C2),
+            Ice(BreakUp, 2009, Icy(0xEBF0EE, 0xCBD9D4, 0xDEEBE9, 0xAECBC7, 0x8DB0AB), BackdropPattern.Icefield, 0xC9D8D6, 0xE9F1EF, 0xDFE9E7, 0x8FB3AF, 0x6F9490, 0x8DB8AE),
+            Ice(DeepWinter, 2010, Icy(0xECEEF0, 0xD0D6DC, 0xE1E8ED, 0xBCCAD3, 0x9BADBA), BackdropPattern.Aurora, 0x252C3A, 0x3B475C, 0xE4E9ED, 0xB6C4CF, 0xC3D2DC, 0xB4C4CF),
         };
 
         /// <summary>PG-001: the snow ground and the ice tiles of a Pino theme (ground, ground detail, slab, slab detail, slab rim).</summary>

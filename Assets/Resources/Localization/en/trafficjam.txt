@@ -8,6 +8,9 @@ trafficjam.chapter4.name = Road works
 trafficjam.chapter5.name = Airport
 trafficjam.chapter6.name = Crossroads
 trafficjam.chapter7.name = Rush hour
+trafficjam.chapter8.name = Truck depot
+trafficjam.chapter9.name = Interchange
+trafficjam.chapter10.name = Downtown at night
 
 # ErNa-019: "How to play"
 trafficjam.guide.play = Drag cars and trucks along their own direction. Every slide is a move.

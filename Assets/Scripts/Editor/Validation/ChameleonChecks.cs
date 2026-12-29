@@ -15,7 +15,7 @@ using UnityEngine;
 namespace ResolverMaster.Editor.Validation
 {
     /// <summary>
-    /// CM-001, Cami: palette (6 colors far apart, never red), chapters with icon, theme and texts in every language; 63 Story levels,
+    /// CM-001, Cami: palette (6 colors far apart, never red), chapters with icon, theme and texts in every language; the Story levels,
     /// 9 per chapter, numbered in order, readable, different from each other, inside their tier, saved minimum = the exact solver, a
     /// saved solution of that length that solves them; no chapter easier than the one before; the first Challenge level needs at least
     /// 8 moves and the Challenge never goes down; every drawing present and in the sprite library.
@@ -67,6 +67,25 @@ namespace ResolverMaster.Editor.Validation
                     report.Error($"chapter {chapters[i].Key} is easier than chapter {chapters[i - 1].Key}");
 
             CheckArt(report);
+            CheckDrawnScenery(report);
+        }
+
+        /// <summary>CM-002: the drawn stone in the library, the 7 backgrounds linked to their themes at 1080x2520.</summary>
+        static void CheckDrawnScenery(ValidationReport report)
+        {
+            var lib = AssetDatabase.LoadAssetAtPath<IconLibrary>(UiKitAssets.ChameleonArtPath);
+            if (lib == null || !lib.Has(ChameleonArt.DrawnStone))
+                report.Error("the drawn stone is not in the Cami sprite library: run Resolver Master > Cami > Importa disegni");
+            var themes = AssetDatabase.LoadAssetAtPath<ThemeConfig>(ConfigAssets.ThemeConfigPath);
+            if (themes == null) return;
+            foreach (var (id, file) in ConfigAssets.CamiBackdrops)
+            {
+                var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(ConfigAssets.BackdropPath(file));
+                var theme = themes.themes.Find(t => t != null && t.id == id);
+                if (sprite == null) report.Error($"{ConfigAssets.BackdropPath(file)} missing: run Resolver Master > Cami > Importa disegni");
+                else if (sprite.rect.width != 1080 || sprite.rect.height != 2520) report.Error($"{file}: {sprite.rect.width}x{sprite.rect.height}, expected 1080x2520");
+                else if (theme == null || theme.backdropImage != sprite) report.Error($"theme '{id}' does not use {file}: run Resolver Master > Setup > Ensure Config Assets");
+            }
         }
 
         static void CheckConfig(ChameleonConfig cfg, ValidationReport report)

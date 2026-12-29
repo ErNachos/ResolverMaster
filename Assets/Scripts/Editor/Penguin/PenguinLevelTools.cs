@@ -76,17 +76,20 @@ namespace ResolverMaster.Editor.Penguin
             public string Stats;
         }
 
-        public static PenguinGenerator.Settings StorySettings(PenguinConfig cfg, DifficultyTier tier) =>
-            PenguinGenerator.Settings.FromTier(tier, cfg.storyMaxAttempts, cfg.storyMaxStates, cfg.maxMinMoves, cfg.climbSteps);
+        /// <summary>Generator limits of Story level <paramref name="n"/> (the added chapters have their own, much larger).</summary>
+        public static PenguinGenerator.Settings StorySettings(PenguinConfig cfg, DifficultyTier tier, int n) => LongStory.IsLong(n)
+            ? PenguinGenerator.Settings.FromTier(tier, cfg.longStoryMaxAttempts, cfg.longStoryMaxStates, cfg.maxMinMoves, cfg.longClimbSteps)
+            : PenguinGenerator.Settings.FromTier(tier, cfg.storyMaxAttempts, cfg.storyMaxStates, cfg.maxMinMoves, cfg.climbSteps);
 
         /// <summary>One Story level from its fixed seed, or the next fixed ones (pure: runs on any thread).</summary>
         public static PenguinLevel GenerateStoryLevel(PenguinConfig cfg, DifficultyTier tier, int n, out int attempts, out int seedTries,
             PenguinGenerator.Stats stats = null)
         {
-            var settings = StorySettings(cfg, tier);
+            var settings = StorySettings(cfg, tier, n);
             settings.Counters = stats;
+            int retries = LongStory.IsLong(n) ? LongStory.SeedRetries : SeedRetries;
             attempts = 0;
-            for (int k = 0; k <= SeedRetries; k++)
+            for (int k = 0; k <= retries; k++)
             {
                 try
                 {
@@ -97,7 +100,7 @@ namespace ResolverMaster.Editor.Penguin
                 }
                 catch (InvalidOperationException) { attempts += settings.MaxAttempts; }
             }
-            throw new InvalidOperationException($"Pino: no Story level {n} (tier {tier.id}) from {SeedRetries + 1} seeds");
+            throw new InvalidOperationException($"Pino: no Story level {n} (tier {tier.id}) from {retries + 1} seeds");
         }
 
         static string Run()
@@ -112,11 +115,21 @@ namespace ResolverMaster.Editor.Penguin
             if (cfg.chapters.Count < chapters) throw new InvalidOperationException($"PenguinConfig: {chapters} chapters needed, {cfg.chapters.Count} defined");
 
             var total = Stopwatch.StartNew();
+            var text = AssetDatabase.LoadAssetAtPath<TextAsset>(ConfigAssets.PenguinStoryPath);
+            var saved = (text != null ? JsonUtility.FromJson<PenguinLevelSet>(text.text)?.levels : null)?.ToDictionary(l => l.number)
+                        ?? new Dictionary<int, PenguinLevel>();
             var tasks = new List<Task<Generated>>();
             for (int n = 1; n <= last; n++)
             {
                 int level = n;
                 var tier = table.ForLevel(n) ?? throw new InvalidOperationException($"PenguinConfig: no difficulty tier covers level {n}");
+                // published levels are never made again; added ones only when missing or out of their tier
+                if (saved.TryGetValue(n, out var keep) && (!LongStory.IsLong(n) || (keep.tier == tier.id
+                    && keep.minMoves >= tier.Get(PenguinDifficulty.MinMoves).min && keep.minMoves <= tier.Get(PenguinDifficulty.MinMoves).max)))
+                {
+                    tasks.Add(Task.FromResult(new Generated { Number = n, Level = keep, Stats = "kept" }));
+                    continue;
+                }
                 tasks.Add(Task.Run(() =>
                 {
                     var sw = Stopwatch.StartNew();
@@ -154,7 +167,8 @@ namespace ResolverMaster.Editor.Penguin
                 var b = ok[i].Level;
                 if (b.number != a.number + 1) continue;
                 if (a.chapter == b.chapter && b.minMoves < a.minMoves) problems.Add($"level {b.number} ({b.minMoves} moves) is easier than level {a.number} ({a.minMoves})");
-                if (a.chapter != b.chapter && b.minMoves >= a.minMoves) problems.Add($"chapter {b.chapter} starts at {b.minMoves} moves, not easier than the end of chapter {a.chapter} ({a.minMoves})");
+                if (a.chapter != b.chapter && !LongStory.ChapterStartOk(b.number, a.minMoves, b.minMoves))
+                    problems.Add($"chapter {b.chapter} starts at {b.minMoves} moves, wrong against the end of chapter {a.chapter} ({a.minMoves})");
             }
 
             var log = new StringBuilder($"PenguinLevelTools: {ok.Count} of {last} Story levels in {total.Elapsed.TotalSeconds:0.0} s (parallel)\n");

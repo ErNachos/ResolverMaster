@@ -8,6 +8,9 @@ chameleon.chapter4.name = Jungle
 chameleon.chapter5.name = Market
 chameleon.chapter6.name = Coral reef
 chameleon.chapter7.name = Temple
+chameleon.chapter8.name = Scree
+chameleon.chapter9.name = Gorge
+chameleon.chapter10.name = Fortress
 
 # "How to play"
 chameleon.guide.play = Tap a square next to Cami: Cami takes its color and spreads. Every tap is one move.

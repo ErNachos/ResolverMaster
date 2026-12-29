@@ -12,6 +12,9 @@ Dati del gioco: `Assets/Resources/Games/Penguin/penguin_story.json`. Seed del li
 | 5 `penguin.chapter5.name` | 37–45 | 6x8 | 3, 5, 5, 6, 8, 9, 10, 10, 11 |
 | 6 `penguin.chapter6.name` | 46–54 | 6x8 → 7x9 | 3, 5, 5, 6, 7, 8, 8, 10, 12 |
 | 7 `penguin.chapter7.name` | 55–63 | 7x9 | 7, 9, 9, 9, 10, 11, 13, 13, 15 |
+| 8 `penguin.chapter8.name` | 64–72 | 7x9 | 15, 16, 16, 16, 17, 17, 17, 18, 18 |
+| 9 `penguin.chapter9.name` | 73–81 | 7x9 | 18, 18, 19, 19, 19, 19, 20, 20, 20 |
+| 10 `penguin.chapter10.name` | 82–90 | 7x9 | 20, 20, 21, 21, 21, 21, 22, 22, 22 |
 
 Controllo: la difficoltà non scende mai dentro un capitolo e ogni capitolo parte più facile della fine del precedente.
 
@@ -230,3 +233,37 @@ Pino timing (Editor, Mono; exact minimum, no estimate)
   Challenge generator ch-15 (7x9, 2 penguin(s), blocks 1), 20 seeds: average 7 ms, max 21 ms, minimum moves 8-11
   Challenge generator ch-16 (7x9, 2 penguin(s), blocks 1), 20 seeds: average 6 ms, max 26 ms, minimum moves 9-12
 ```
+
+## Capitoli 8–10 (CM-002)
+
+Generati con le impostazioni dei livelli lunghi (stessi generatori; seed = seed base + n + 1000·k). Mosse minime esatte.
+
+| Livello | Gradino | Mosse minime | Seed | Tentativi | Griglia |
+|---:|---|---:|---:|---:|---|
+| 64 | c8-1 | 15 | 5101064 | 50 | `7x9:..#c..f/P....../..#.#../J..#.../....I../......./Q....#./......c/...#...` |
+| 65 | c8-2 | 16 | 5101065 | 24 | `7x9:....c../......#/.....#J/..##.../....##./...P..c/#I#..../......./......Q` |
+| 66 | c8-3 | 16 | 5101066 | 10 | `7x9:.....I./......./#...#../.....#c/......./.#..#JQ/....f../#..c..#/..P....` |
+| 67 | c8-4 | 16 | 5101067 | 311 | `7x9:......#/.#.I.../...#.../..J..../.Pc..../......#/....Q#./#...c../..#.#..` |
+| 68 | c8-5 | 17 | 5101068 | 81 | `7x9:cP..#../.#...../I#...../..c...#/.#J##.Q/..#..../......./......./.......` |
+| 69 | c8-6 | 17 | 5101069 | 155 | `7x9:.#Q..../......./.I.##../...#.../P....#./......J/...#c../.....#./.....c#` |
+| 70 | c8-7 | 17 | 5101070 | 37 | `7x9:......./.#...../..#.c../P..Q.../..#..../...#J../.c...../....f../.#..I#.` |
+| 71 | c8-8 | 18 | 5101071 | 102 | `7x9:.#....#/.....c./.....c./...Q.#./.....J./......#/....P../..I#..#/.......` |
+| 72 | c8-9 | 18 | 5101072 | 108 | `7x9:...#.P./.#c..../.....#./..J.#../..#..../.Qc..#./..I..../....#../.....#.` |
+| 73 | c9-1 | 18 | 5101073 | 46 | `7x9:......./....J.w/..#...#/......#/P..#.s./..Q#w.f/wI...../..#..../..s....:mmmmmmmmmmmmwwwmmmmmmmmmmmmmmmmm` |
+| 74 | c9-2 | 18 | 5101074 | 148 | `7x9:.Pw..../..J..s#/#..Q..#/.#...../...w.../....I#./....s../##.w.../...#...:mmmmmmmmmmmmmwwmmmwwmmmmmmmmmmmm` |
+| 75 | c9-3 | 19 | 5101075 | 60 | `7x9:P.w..../s....#./.#....J/...#..#/......./.....I./......./.Q.w#.#/.#w....:mmmmmmmmmmmmmmmmmmmmmwmmmmwwmmmm` |
+| 76 | c9-4 | 19 | 5101076 | 59 | `7x9:...#.../......./..I.#../Q.#.#.s/...wsff/#....../....#.P/.....w./....J..:mmmmmmmwwwmmmmmmmmmmmmmmmmmmmmmm` |
+| 77 | c9-5 | 19 | 5101077 | 327 | `7x9:......w/#....../..#...s/......./....Q../P#..f.w/...#.#./...fI#./.#...J#:mmmmmmmmwwmmmmmmmmmwwmmmmmmmmmmm` |
+| 78 | c9-6 | 19 | 5101078 | 40 | `7x9:wJ...f./.#...../#.#..../...#w.P/.#.I#Q./.s#..../.s...##/......./.f.....:wwmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm` |
+| 79 | c9-7 | 20 | 5101079 | 88 | `7x9:..s..#./#...#../ww...../.#...../..s..../...PJ../#....I./.....Q./..#..#.:mmmmmmmmmmmmmmmmmwwmmmmmmmmmmmmm` |
+| 80 | c9-8 | 20 | 5101080 | 57 | `7x9:#....../...s.w./.w..P#./..#.Q../..I.w../..#..../#....#./..#...J/..#..s.:mmmmmmmmmmwwwmmmmwmmmmmmmmmmmmmm` |
+| 81 | c9-9 | 20 | 5101081 | 375 | `7x9:....w#f/Jf.#.../...##Q./#..I.#P/...#.../......./......#/w.s...#/....w..:mmmmmmmmmmmmmmmmmmwwmmmmmmmmmmmm` |
+| 82 | c10-1 | 20 | 5101082 | 69 | `7x9:......./.J..ws./.....#f/....c../.#P.Q../.If...#/....##c/s....../.....#.:mmmmmmmmmmmwmmmmmwwmmmmmmmmmmmmm` |
+| 83 | c10-2 | 20 | 5101083 | 24 | `7x9:..#..f./.c...../...Qs../J#...#./f#.P.../.s..w../#.cw.../....I.w/...#.#.:mmmmmmmmmmmwmmmmmmmmmmmmmmmmmmmm` |
+| 84 | c10-3 | 21 | 5101084 | 13 | `7x9:..Q...s/..w.##./#c#.#.#/#J#..../.....#./.s...../.If..../..f#s../..Pc...:mmmmmmmwmmmmmmmmmmmmmmmmmmmmwwmm` |
+| 85 | c10-4 | 21 | 5101085 | 45 | `7x9:.#Q..../.J#..P./...w.#./.#...../sf.#.../.#...w./.#...w./.#cf..c/I#.....:mmmmmmmmmwwwmmmmmmmmmmmmmmmmmmmm` |
+| 86 | c10-5 | 21 | 5101086 | 121 | `7x9:#.Qw.#./J...#../f..#f../....#.c/.#...#./s.c...I/w..##.f/......./...Pw.#:mmmmmmmmmmmmmmmmmmmmmmmmwwmmmmmm` |
+| 87 | c10-6 | 21 | 5101087 | 33 | `7x9:......./#.P..../J..c..w/..c...s/...#I../..ffQ../.....f./....#../##.##.w:mmmmmmmmmmwwmwmmmmmmmmmmmmmmmmmm` |
+| 88 | c10-7 | 22 | 5101088 | 14 | `7x9:#....#f/....w../#....#./.P...../.#.##../.Ic..f./......Q/..Js.../c.w.fw.:mmmmmmmmmmmmmmmmmmmmmwwmmmmmmmmm` |
+| 89 | c10-8 | 22 | 5101089 | 34 | `7x9:......c/..#.c../JI...../.#....s/....#../...##.w/Q...#.#/.f#..../...f#P.:mmmmmmmmmmmmmmmmmwwmmmmmmmmmwwmm` |
+| 90 | c10-9 | 22 | 5101090 | 85 | `7x9:#...Q../#..w#.w/c..P###/..#..../.#...../..#c.If/.....J./.#...../.s..f..:mmmmmmmmmmmmmmmmmwwwmmwmmmmmmmmm` |

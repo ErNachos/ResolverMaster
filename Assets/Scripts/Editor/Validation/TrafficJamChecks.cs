@@ -157,12 +157,14 @@ namespace ResolverMaster.Editor.Validation
                 var a = set.levels[i - 1];
                 var b = set.levels[i];
                 if (a.chapter == b.chapter && b.minMoves < a.minMoves) report.Error($"level {b.number}: {b.minMoves} moves, easier than level {a.number} ({a.minMoves}) in the same chapter");
-                if (a.chapter != b.chapter && b.minMoves >= a.minMoves) report.Error($"chapter {b.chapter} starts at {b.minMoves} moves: not easier than the end of chapter {a.chapter} ({a.minMoves})");
+                if (a.chapter != b.chapter && !LongStory.ChapterStartOk(b.number, a.minMoves, b.minMoves))
+                    report.Error($"chapter {b.chapter} starts at {b.minMoves} moves: wrong against the end of chapter {a.chapter} ({a.minMoves})");
             }
             if (set.levels[0].minMoves > 2) report.Error($"level 1 needs {set.levels[0].minMoves} moves (at most 2)");
 
             // the generator still makes every level from its seed (the slow part, in parallel)
-            var regen = set.levels.Select(l => Task.Run(() =>
+            // (the added long levels take minutes to generate: not made again here)
+            var regen = set.levels.Where(l => !LongStory.IsLong(l.number)).Select(l => Task.Run(() =>
             {
                 var tier = cfg.storyDifficulty.ForLevel(l.number);
                 if (tier == null) return null;

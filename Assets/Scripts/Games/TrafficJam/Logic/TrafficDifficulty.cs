@@ -38,7 +38,38 @@ namespace ResolverMaster.Games.TrafficJam
         /// 1 parking (cars only, exit on top, 4x6 then 5x7); 2 market (trucks, 5x7); 3 city centre (6x8); 4 road works (obstacles, 6x8);
         /// 5 airport (red and blue target cars, 6x8); 6 crossroads (exits on other sides, 6x8 then 7x9); 7 rush hour (everything, 7x9).
         /// </summary>
-        public static DifficultyTable Story() => new DifficultyTable
+        public static DifficultyTable Story()
+        {
+            var table = BaseStory();
+            AddLongChapters(table);
+            return table;
+        }
+
+        /// <summary>
+        /// CM-002: chapters 8-10 (levels 64-90, all 7x9). One exact minimum per level, never lower than the level before, from the end of
+        /// chapter 7 (21) to 32. 8 truck depot (more trucks than ever), 9 junction (two target cars, both with a side exit), 10 night in
+        /// the centre (two target cars, the most vehicles and barriers).
+        /// </summary>
+        static void AddLongChapters(DifficultyTable table)
+        {
+            int[][] moves =
+            {
+                new[] { 21, 22, 22, 23, 23, 24, 24, 25, 25 },
+                new[] { 25, 26, 26, 27, 27, 27, 28, 28, 28 },
+                new[] { 28, 29, 29, 30, 30, 31, 31, 32, 32 },
+            };
+            for (int c = 0; c < moves.Length; c++)
+            for (int i = 0; i < 9; i++)
+            {
+                int level = 64 + c * 9 + i, m = moves[c][i];
+                string id = "c" + (8 + c) + "-" + (i + 1);
+                if (c == 0) table.tiers.Add(L(id, level, 7, m, m, 7, 8, 7, 7, 3, 5, 1, 0, 1));
+                else if (c == 1) table.tiers.Add(L(id, level, 7, m, m, 10, 11, 5, 5, 5, 7, 2, 2, 2));
+                else table.tiers.Add(L(id, level, 7, m, m, 10, 11, 5, 6, 6, 8, 2, 0, 1));
+            }
+        }
+
+        static DifficultyTable BaseStory() => new DifficultyTable
         {
             tiers =
             {

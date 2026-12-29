@@ -9,6 +9,9 @@ penguin.chapter4.name = Disgelo
 penguin.chapter5.name = Ghiacciaio
 penguin.chapter6.name = Polo
 penguin.chapter7.name = Aurora
+penguin.chapter8.name = Iceberg
+penguin.chapter9.name = Ghiaccio in frantumi
+penguin.chapter10.name = Pieno inverno
 
 penguin.splash = Splash! In acqua!
 

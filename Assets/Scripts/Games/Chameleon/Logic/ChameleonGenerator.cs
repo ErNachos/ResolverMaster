@@ -17,6 +17,8 @@ namespace ResolverMaster.Games.Chameleon
             public bool Walls;
             public int MinMoves = 3, MaxMoves = 3;
             public int MaxAttempts = 400, MaxStates = 200000;
+            /// <summary>CM-002: also reject a level that "always take the most squares" solves almost in the minimum (new Story chapters).</summary>
+            public bool RejectGreedy;
 
             public static Settings FromTier(DifficultyTier tier, int maxAttempts, int maxStates)
             {
@@ -83,6 +85,7 @@ namespace ResolverMaster.Games.Chameleon
                     continue;
                 }
                 if (ChameleonSolver.InTurn(graph) < solution.Count + TrivialMargin(solution.Count)) continue;
+                if (s.RejectGreedy && ChameleonSolver.Quick(graph, graph.Start, 1) is { } greedy && greedy.Count < solution.Count + 2) continue;
                 return new Result { Layout = layout, Solution = solution, Attempts = attempt };
             }
             throw new InvalidOperationException($"Cami: no level within {s.MaxAttempts} attempts (seed {seed})");

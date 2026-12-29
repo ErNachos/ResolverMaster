@@ -8,6 +8,9 @@ trafficjam.chapter4.name = Lavori in corso
 trafficjam.chapter5.name = Aeroporto
 trafficjam.chapter6.name = Incrocio
 trafficjam.chapter7.name = Ora di punta
+trafficjam.chapter8.name = Deposito camion
+trafficjam.chapter9.name = Svincolo
+trafficjam.chapter10.name = Notte in centro
 
 # ErNa-019: "Come si gioca"
 trafficjam.guide.play = Trascina auto e camion nel loro verso. Ogni spostamento è una mossa.

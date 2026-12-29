@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: PenguinConfig
   m_EditorClassIdentifier: 
   scarfColors:
-  - {r: 0.89411764, g: 0.49019607, b: 0.28627450, a: 1}
-  - {r: 0.54117647, g: 0.20784313, b: 0.45882352, a: 1}
+  - {r: 0.89411765, g: 0.49019608, b: 0.2862745, a: 1}
+  - {r: 0.5411765, g: 0.20784312, b: 0.45882353, a: 1}
   topPenguinHeight: 1.08
   frontPenguinHeight: 1.3
   frontPenguinFeet: 0.08
@@ -50,6 +50,9 @@ MonoBehaviour:
   climbSteps: 40
   maxMinMoves: 30
   storySeedBase: 5101000
+  longStoryMaxStates: 200000
+  longStoryMaxAttempts: 4000
+  longClimbSteps: 300
   chapters:
   - nameKey: penguin.chapter1.name
     icon: ice_skating
@@ -79,6 +82,18 @@ MonoBehaviour:
     icon: auto_awesome
     color: {r: 0.56078434, g: 0.79607844, b: 0.6901961, a: 1}
     theme: aurora
+  - nameKey: penguin.chapter8.name
+    icon: landscape
+    color: {r: 0.5764706, g: 0.7529412, b: 0.7607843, a: 1}
+    theme: iceberg
+  - nameKey: penguin.chapter9.name
+    icon: waves
+    color: {r: 0.5529412, g: 0.72156864, b: 0.68235296, a: 1}
+    theme: breakup
+  - nameKey: penguin.chapter10.name
+    icon: weather_snowy
+    color: {r: 0.7058824, g: 0.76862746, b: 0.8117647, a: 1}
+    theme: deepwinter
   storyDifficulty:
     tiers:
     - id: c1-1
@@ -3357,6 +3372,1410 @@ MonoBehaviour:
       - key: useless
         min: 2
         max: 2
+    - id: c8-1
+      firstLevel: 64
+      lastLevel: 64
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 15
+        max: 15
+      - key: rocks
+        min: 6
+        max: 9
+      - key: snow
+        min: 0
+        max: 0
+      - key: holes
+        min: 0
+        max: 0
+      - key: waterEdges
+        min: 0
+        max: 0
+      - key: fish
+        min: 0
+        max: 1
+      - key: blocks
+        min: 2
+        max: 2
+      - key: penguins
+        min: 2
+        max: 2
+      - key: needSnow
+        min: 0
+        max: 0
+      - key: danger
+        min: 0
+        max: 0
+      - key: needPush
+        min: 1
+        max: 1
+      - key: needFill
+        min: 0
+        max: 0
+      - key: fishOnPath
+        min: 0
+        max: 0
+      - key: useless
+        min: 3
+        max: 3
+    - id: c8-2
+      firstLevel: 65
+      lastLevel: 65
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 16
+        max: 16
+      - key: rocks
+        min: 6
+        max: 9
+      - key: snow
+        min: 0
+        max: 0
+      - key: holes
+        min: 0
+        max: 0
+      - key: waterEdges
+        min: 0
+        max: 0
+      - key: fish
+        min: 0
+        max: 1
+      - key: blocks
+        min: 2
+        max: 2
+      - key: penguins
+        min: 2
+        max: 2
+      - key: needSnow
+        min: 0
+        max: 0
+      - key: danger
+        min: 0
+        max: 0
+      - key: needPush
+        min: 1
+        max: 1
+      - key: needFill
+        min: 0
+        max: 0
+      - key: fishOnPath
+        min: 0
+        max: 0
+      - key: useless
+        min: 3
+        max: 3
+    - id: c8-3
+      firstLevel: 66
+      lastLevel: 66
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 16
+        max: 16
+      - key: rocks
+        min: 6
+        max: 9
+      - key: snow
+        min: 0
+        max: 0
+      - key: holes
+        min: 0
+        max: 0
+      - key: waterEdges
+        min: 0
+        max: 0
+      - key: fish
+        min: 0
+        max: 1
+      - key: blocks
+        min: 2
+        max: 2
+      - key: penguins
+        min: 2
+        max: 2
+      - key: needSnow
+        min: 0
+        max: 0
+      - key: danger
+        min: 0
+        max: 0
+      - key: needPush
+        min: 1
+        max: 1
+      - key: needFill
+        min: 0
+        max: 0
+      - key: fishOnPath
+        min: 0
+        max: 0
+      - key: useless
+        min: 3
+        max: 3
+    - id: c8-4
+      firstLevel: 67
+      lastLevel: 67
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 16
+        max: 16
+      - key: rocks
+        min: 6
+        max: 9
+      - key: snow
+        min: 0
+        max: 0
+      - key: holes
+        min: 0
+        max: 0
+      - key: waterEdges
+        min: 0
+        max: 0
+      - key: fish
+        min: 0
+        max: 1
+      - key: blocks
+        min: 2
+        max: 2
+      - key: penguins
+        min: 2
+        max: 2
+      - key: needSnow
+        min: 0
+        max: 0
+      - key: danger
+        min: 0
+        max: 0
+      - key: needPush
+        min: 1
+        max: 1
+      - key: needFill
+        min: 0
+        max: 0
+      - key: fishOnPath
+        min: 0
+        max: 0
+      - key: useless
+        min: 3
+        max: 3
+    - id: c8-5
+      firstLevel: 68
+      lastLevel: 68
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 17
+        max: 17
+      - key: rocks
+        min: 6
+        max: 9
+      - key: snow
+        min: 0
+        max: 0
+      - key: holes
+        min: 0
+        max: 0
+      - key: waterEdges
+        min: 0
+        max: 0
+      - key: fish
+        min: 0
+        max: 1
+      - key: blocks
+        min: 2
+        max: 2
+      - key: penguins
+        min: 2
+        max: 2
+      - key: needSnow
+        min: 0
+        max: 0
+      - key: danger
+        min: 0
+        max: 0
+      - key: needPush
+        min: 1
+        max: 1
+      - key: needFill
+        min: 0
+        max: 0
+      - key: fishOnPath
+        min: 0
+        max: 0
+      - key: useless
+        min: 3
+        max: 3
+    - id: c8-6
+      firstLevel: 69
+      lastLevel: 69
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 17
+        max: 17
+      - key: rocks
+        min: 6
+        max: 9
+      - key: snow
+        min: 0
+        max: 0
+      - key: holes
+        min: 0
+        max: 0
+      - key: waterEdges
+        min: 0
+        max: 0
+      - key: fish
+        min: 0
+        max: 1
+      - key: blocks
+        min: 2
+        max: 2
+      - key: penguins
+        min: 2
+        max: 2
+      - key: needSnow
+        min: 0
+        max: 0
+      - key: danger
+        min: 0
+        max: 0
+      - key: needPush
+        min: 1
+        max: 1
+      - key: needFill
+        min: 0
+        max: 0
+      - key: fishOnPath
+        min: 0
+        max: 0
+      - key: useless
+        min: 3
+        max: 3
+    - id: c8-7
+      firstLevel: 70
+      lastLevel: 70
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 17
+        max: 17
+      - key: rocks
+        min: 6
+        max: 9
+      - key: snow
+        min: 0
+        max: 0
+      - key: holes
+        min: 0
+        max: 0
+      - key: waterEdges
+        min: 0
+        max: 0
+      - key: fish
+        min: 0
+        max: 1
+      - key: blocks
+        min: 2
+        max: 2
+      - key: penguins
+        min: 2
+        max: 2
+      - key: needSnow
+        min: 0
+        max: 0
+      - key: danger
+        min: 0
+        max: 0
+      - key: needPush
+        min: 1
+        max: 1
+      - key: needFill
+        min: 0
+        max: 0
+      - key: fishOnPath
+        min: 0
+        max: 0
+      - key: useless
+        min: 3
+        max: 3
+    - id: c8-8
+      firstLevel: 71
+      lastLevel: 71
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 18
+        max: 18
+      - key: rocks
+        min: 6
+        max: 9
+      - key: snow
+        min: 0
+        max: 0
+      - key: holes
+        min: 0
+        max: 0
+      - key: waterEdges
+        min: 0
+        max: 0
+      - key: fish
+        min: 0
+        max: 1
+      - key: blocks
+        min: 2
+        max: 2
+      - key: penguins
+        min: 2
+        max: 2
+      - key: needSnow
+        min: 0
+        max: 0
+      - key: danger
+        min: 0
+        max: 0
+      - key: needPush
+        min: 1
+        max: 1
+      - key: needFill
+        min: 0
+        max: 0
+      - key: fishOnPath
+        min: 0
+        max: 0
+      - key: useless
+        min: 3
+        max: 3
+    - id: c8-9
+      firstLevel: 72
+      lastLevel: 72
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 18
+        max: 18
+      - key: rocks
+        min: 6
+        max: 9
+      - key: snow
+        min: 0
+        max: 0
+      - key: holes
+        min: 0
+        max: 0
+      - key: waterEdges
+        min: 0
+        max: 0
+      - key: fish
+        min: 0
+        max: 1
+      - key: blocks
+        min: 2
+        max: 2
+      - key: penguins
+        min: 2
+        max: 2
+      - key: needSnow
+        min: 0
+        max: 0
+      - key: danger
+        min: 0
+        max: 0
+      - key: needPush
+        min: 1
+        max: 1
+      - key: needFill
+        min: 0
+        max: 0
+      - key: fishOnPath
+        min: 0
+        max: 0
+      - key: useless
+        min: 3
+        max: 3
+    - id: c9-1
+      firstLevel: 73
+      lastLevel: 73
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 18
+        max: 18
+      - key: rocks
+        min: 6
+        max: 9
+      - key: snow
+        min: 1
+        max: 2
+      - key: holes
+        min: 2
+        max: 3
+      - key: waterEdges
+        min: 1
+        max: 2
+      - key: fish
+        min: 0
+        max: 2
+      - key: blocks
+        min: 0
+        max: 0
+      - key: penguins
+        min: 2
+        max: 2
+      - key: needSnow
+        min: 0
+        max: 0
+      - key: danger
+        min: 1
+        max: 1
+      - key: needPush
+        min: 0
+        max: 0
+      - key: needFill
+        min: 0
+        max: 0
+      - key: fishOnPath
+        min: 0
+        max: 0
+      - key: useless
+        min: 3
+        max: 3
+    - id: c9-2
+      firstLevel: 74
+      lastLevel: 74
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 18
+        max: 18
+      - key: rocks
+        min: 6
+        max: 9
+      - key: snow
+        min: 1
+        max: 2
+      - key: holes
+        min: 2
+        max: 3
+      - key: waterEdges
+        min: 1
+        max: 2
+      - key: fish
+        min: 0
+        max: 2
+      - key: blocks
+        min: 0
+        max: 0
+      - key: penguins
+        min: 2
+        max: 2
+      - key: needSnow
+        min: 0
+        max: 0
+      - key: danger
+        min: 1
+        max: 1
+      - key: needPush
+        min: 0
+        max: 0
+      - key: needFill
+        min: 0
+        max: 0
+      - key: fishOnPath
+        min: 0
+        max: 0
+      - key: useless
+        min: 3
+        max: 3
+    - id: c9-3
+      firstLevel: 75
+      lastLevel: 75
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 19
+        max: 19
+      - key: rocks
+        min: 6
+        max: 9
+      - key: snow
+        min: 1
+        max: 2
+      - key: holes
+        min: 2
+        max: 3
+      - key: waterEdges
+        min: 1
+        max: 2
+      - key: fish
+        min: 0
+        max: 2
+      - key: blocks
+        min: 0
+        max: 0
+      - key: penguins
+        min: 2
+        max: 2
+      - key: needSnow
+        min: 0
+        max: 0
+      - key: danger
+        min: 1
+        max: 1
+      - key: needPush
+        min: 0
+        max: 0
+      - key: needFill
+        min: 0
+        max: 0
+      - key: fishOnPath
+        min: 0
+        max: 0
+      - key: useless
+        min: 3
+        max: 3
+    - id: c9-4
+      firstLevel: 76
+      lastLevel: 76
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 19
+        max: 19
+      - key: rocks
+        min: 6
+        max: 9
+      - key: snow
+        min: 1
+        max: 2
+      - key: holes
+        min: 2
+        max: 3
+      - key: waterEdges
+        min: 1
+        max: 2
+      - key: fish
+        min: 0
+        max: 2
+      - key: blocks
+        min: 0
+        max: 0
+      - key: penguins
+        min: 2
+        max: 2
+      - key: needSnow
+        min: 0
+        max: 0
+      - key: danger
+        min: 1
+        max: 1
+      - key: needPush
+        min: 0
+        max: 0
+      - key: needFill
+        min: 0
+        max: 0
+      - key: fishOnPath
+        min: 0
+        max: 0
+      - key: useless
+        min: 3
+        max: 3
+    - id: c9-5
+      firstLevel: 77
+      lastLevel: 77
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 19
+        max: 19
+      - key: rocks
+        min: 6
+        max: 9
+      - key: snow
+        min: 1
+        max: 2
+      - key: holes
+        min: 2
+        max: 3
+      - key: waterEdges
+        min: 1
+        max: 2
+      - key: fish
+        min: 0
+        max: 2
+      - key: blocks
+        min: 0
+        max: 0
+      - key: penguins
+        min: 2
+        max: 2
+      - key: needSnow
+        min: 0
+        max: 0
+      - key: danger
+        min: 1
+        max: 1
+      - key: needPush
+        min: 0
+        max: 0
+      - key: needFill
+        min: 0
+        max: 0
+      - key: fishOnPath
+        min: 0
+        max: 0
+      - key: useless
+        min: 3
+        max: 3
+    - id: c9-6
+      firstLevel: 78
+      lastLevel: 78
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 19
+        max: 19
+      - key: rocks
+        min: 6
+        max: 9
+      - key: snow
+        min: 1
+        max: 2
+      - key: holes
+        min: 2
+        max: 3
+      - key: waterEdges
+        min: 1
+        max: 2
+      - key: fish
+        min: 0
+        max: 2
+      - key: blocks
+        min: 0
+        max: 0
+      - key: penguins
+        min: 2
+        max: 2
+      - key: needSnow
+        min: 0
+        max: 0
+      - key: danger
+        min: 1
+        max: 1
+      - key: needPush
+        min: 0
+        max: 0
+      - key: needFill
+        min: 0
+        max: 0
+      - key: fishOnPath
+        min: 0
+        max: 0
+      - key: useless
+        min: 3
+        max: 3
+    - id: c9-7
+      firstLevel: 79
+      lastLevel: 79
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 20
+        max: 20
+      - key: rocks
+        min: 6
+        max: 9
+      - key: snow
+        min: 1
+        max: 2
+      - key: holes
+        min: 2
+        max: 3
+      - key: waterEdges
+        min: 1
+        max: 2
+      - key: fish
+        min: 0
+        max: 2
+      - key: blocks
+        min: 0
+        max: 0
+      - key: penguins
+        min: 2
+        max: 2
+      - key: needSnow
+        min: 0
+        max: 0
+      - key: danger
+        min: 1
+        max: 1
+      - key: needPush
+        min: 0
+        max: 0
+      - key: needFill
+        min: 0
+        max: 0
+      - key: fishOnPath
+        min: 0
+        max: 0
+      - key: useless
+        min: 3
+        max: 3
+    - id: c9-8
+      firstLevel: 80
+      lastLevel: 80
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 20
+        max: 20
+      - key: rocks
+        min: 6
+        max: 9
+      - key: snow
+        min: 1
+        max: 2
+      - key: holes
+        min: 2
+        max: 3
+      - key: waterEdges
+        min: 1
+        max: 2
+      - key: fish
+        min: 0
+        max: 2
+      - key: blocks
+        min: 0
+        max: 0
+      - key: penguins
+        min: 2
+        max: 2
+      - key: needSnow
+        min: 0
+        max: 0
+      - key: danger
+        min: 1
+        max: 1
+      - key: needPush
+        min: 0
+        max: 0
+      - key: needFill
+        min: 0
+        max: 0
+      - key: fishOnPath
+        min: 0
+        max: 0
+      - key: useless
+        min: 3
+        max: 3
+    - id: c9-9
+      firstLevel: 81
+      lastLevel: 81
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 20
+        max: 20
+      - key: rocks
+        min: 6
+        max: 9
+      - key: snow
+        min: 1
+        max: 2
+      - key: holes
+        min: 2
+        max: 3
+      - key: waterEdges
+        min: 1
+        max: 2
+      - key: fish
+        min: 0
+        max: 2
+      - key: blocks
+        min: 0
+        max: 0
+      - key: penguins
+        min: 2
+        max: 2
+      - key: needSnow
+        min: 0
+        max: 0
+      - key: danger
+        min: 1
+        max: 1
+      - key: needPush
+        min: 0
+        max: 0
+      - key: needFill
+        min: 0
+        max: 0
+      - key: fishOnPath
+        min: 0
+        max: 0
+      - key: useless
+        min: 3
+        max: 3
+    - id: c10-1
+      firstLevel: 82
+      lastLevel: 82
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 20
+        max: 20
+      - key: rocks
+        min: 6
+        max: 10
+      - key: snow
+        min: 1
+        max: 3
+      - key: holes
+        min: 1
+        max: 3
+      - key: waterEdges
+        min: 1
+        max: 2
+      - key: fish
+        min: 2
+        max: 3
+      - key: blocks
+        min: 2
+        max: 2
+      - key: penguins
+        min: 2
+        max: 2
+      - key: needSnow
+        min: 0
+        max: 0
+      - key: danger
+        min: 1
+        max: 1
+      - key: needPush
+        min: 1
+        max: 1
+      - key: needFill
+        min: 0
+        max: 0
+      - key: fishOnPath
+        min: 0
+        max: 0
+      - key: useless
+        min: 3
+        max: 3
+    - id: c10-2
+      firstLevel: 83
+      lastLevel: 83
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 20
+        max: 20
+      - key: rocks
+        min: 6
+        max: 10
+      - key: snow
+        min: 1
+        max: 3
+      - key: holes
+        min: 1
+        max: 3
+      - key: waterEdges
+        min: 1
+        max: 2
+      - key: fish
+        min: 2
+        max: 3
+      - key: blocks
+        min: 2
+        max: 2
+      - key: penguins
+        min: 2
+        max: 2
+      - key: needSnow
+        min: 0
+        max: 0
+      - key: danger
+        min: 1
+        max: 1
+      - key: needPush
+        min: 1
+        max: 1
+      - key: needFill
+        min: 0
+        max: 0
+      - key: fishOnPath
+        min: 0
+        max: 0
+      - key: useless
+        min: 3
+        max: 3
+    - id: c10-3
+      firstLevel: 84
+      lastLevel: 84
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 21
+        max: 21
+      - key: rocks
+        min: 6
+        max: 10
+      - key: snow
+        min: 1
+        max: 3
+      - key: holes
+        min: 1
+        max: 3
+      - key: waterEdges
+        min: 1
+        max: 2
+      - key: fish
+        min: 2
+        max: 3
+      - key: blocks
+        min: 2
+        max: 2
+      - key: penguins
+        min: 2
+        max: 2
+      - key: needSnow
+        min: 0
+        max: 0
+      - key: danger
+        min: 1
+        max: 1
+      - key: needPush
+        min: 1
+        max: 1
+      - key: needFill
+        min: 0
+        max: 0
+      - key: fishOnPath
+        min: 0
+        max: 0
+      - key: useless
+        min: 3
+        max: 3
+    - id: c10-4
+      firstLevel: 85
+      lastLevel: 85
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 21
+        max: 21
+      - key: rocks
+        min: 6
+        max: 10
+      - key: snow
+        min: 1
+        max: 3
+      - key: holes
+        min: 1
+        max: 3
+      - key: waterEdges
+        min: 1
+        max: 2
+      - key: fish
+        min: 2
+        max: 3
+      - key: blocks
+        min: 2
+        max: 2
+      - key: penguins
+        min: 2
+        max: 2
+      - key: needSnow
+        min: 0
+        max: 0
+      - key: danger
+        min: 1
+        max: 1
+      - key: needPush
+        min: 1
+        max: 1
+      - key: needFill
+        min: 0
+        max: 0
+      - key: fishOnPath
+        min: 0
+        max: 0
+      - key: useless
+        min: 3
+        max: 3
+    - id: c10-5
+      firstLevel: 86
+      lastLevel: 86
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 21
+        max: 21
+      - key: rocks
+        min: 6
+        max: 10
+      - key: snow
+        min: 1
+        max: 3
+      - key: holes
+        min: 1
+        max: 3
+      - key: waterEdges
+        min: 1
+        max: 2
+      - key: fish
+        min: 2
+        max: 3
+      - key: blocks
+        min: 2
+        max: 2
+      - key: penguins
+        min: 2
+        max: 2
+      - key: needSnow
+        min: 0
+        max: 0
+      - key: danger
+        min: 1
+        max: 1
+      - key: needPush
+        min: 1
+        max: 1
+      - key: needFill
+        min: 0
+        max: 0
+      - key: fishOnPath
+        min: 0
+        max: 0
+      - key: useless
+        min: 3
+        max: 3
+    - id: c10-6
+      firstLevel: 87
+      lastLevel: 87
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 21
+        max: 21
+      - key: rocks
+        min: 6
+        max: 10
+      - key: snow
+        min: 1
+        max: 3
+      - key: holes
+        min: 1
+        max: 3
+      - key: waterEdges
+        min: 1
+        max: 2
+      - key: fish
+        min: 2
+        max: 3
+      - key: blocks
+        min: 2
+        max: 2
+      - key: penguins
+        min: 2
+        max: 2
+      - key: needSnow
+        min: 0
+        max: 0
+      - key: danger
+        min: 1
+        max: 1
+      - key: needPush
+        min: 1
+        max: 1
+      - key: needFill
+        min: 0
+        max: 0
+      - key: fishOnPath
+        min: 0
+        max: 0
+      - key: useless
+        min: 3
+        max: 3
+    - id: c10-7
+      firstLevel: 88
+      lastLevel: 88
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 22
+        max: 22
+      - key: rocks
+        min: 6
+        max: 10
+      - key: snow
+        min: 1
+        max: 3
+      - key: holes
+        min: 1
+        max: 3
+      - key: waterEdges
+        min: 1
+        max: 2
+      - key: fish
+        min: 2
+        max: 3
+      - key: blocks
+        min: 2
+        max: 2
+      - key: penguins
+        min: 2
+        max: 2
+      - key: needSnow
+        min: 0
+        max: 0
+      - key: danger
+        min: 1
+        max: 1
+      - key: needPush
+        min: 1
+        max: 1
+      - key: needFill
+        min: 0
+        max: 0
+      - key: fishOnPath
+        min: 0
+        max: 0
+      - key: useless
+        min: 3
+        max: 3
+    - id: c10-8
+      firstLevel: 89
+      lastLevel: 89
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 22
+        max: 22
+      - key: rocks
+        min: 6
+        max: 10
+      - key: snow
+        min: 1
+        max: 3
+      - key: holes
+        min: 1
+        max: 3
+      - key: waterEdges
+        min: 1
+        max: 2
+      - key: fish
+        min: 2
+        max: 3
+      - key: blocks
+        min: 2
+        max: 2
+      - key: penguins
+        min: 2
+        max: 2
+      - key: needSnow
+        min: 0
+        max: 0
+      - key: danger
+        min: 1
+        max: 1
+      - key: needPush
+        min: 1
+        max: 1
+      - key: needFill
+        min: 0
+        max: 0
+      - key: fishOnPath
+        min: 0
+        max: 0
+      - key: useless
+        min: 3
+        max: 3
+    - id: c10-9
+      firstLevel: 90
+      lastLevel: 90
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: minMoves
+        min: 22
+        max: 22
+      - key: rocks
+        min: 6
+        max: 10
+      - key: snow
+        min: 1
+        max: 3
+      - key: holes
+        min: 1
+        max: 3
+      - key: waterEdges
+        min: 1
+        max: 2
+      - key: fish
+        min: 2
+        max: 3
+      - key: blocks
+        min: 2
+        max: 2
+      - key: penguins
+        min: 2
+        max: 2
+      - key: needSnow
+        min: 0
+        max: 0
+      - key: danger
+        min: 1
+        max: 1
+      - key: needPush
+        min: 1
+        max: 1
+      - key: needFill
+        min: 0
+        max: 0
+      - key: fishOnPath
+        min: 0
+        max: 0
+      - key: useless
+        min: 3
+        max: 3
   challengeDifficulty:
     tiers:
     - id: ch-1

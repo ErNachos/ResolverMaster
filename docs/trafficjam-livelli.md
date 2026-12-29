@@ -12,6 +12,9 @@ Dati del gioco: `Assets/Resources/Games/TrafficJam/trafficjam_story.json`. Seed 
 | 5 `trafficjam.chapter5.name` | 37–45 | 6x8 | 10, 12, 12, 13, 15, 15, 16, 17, 19 |
 | 6 `trafficjam.chapter6.name` | 46–54 | 6x8 → 7x9 | 11, 12, 14, 15, 16, 16, 17, 18, 19 |
 | 7 `trafficjam.chapter7.name` | 55–63 | 7x9 | 14, 15, 16, 16, 18, 18, 19, 20, 21 |
+| 8 `trafficjam.chapter8.name` | 64–72 | 7x9 | 21, 22, 22, 23, 23, 24, 24, 25, 25 |
+| 9 `trafficjam.chapter9.name` | 73–81 | 7x9 | 25, 26, 26, 27, 27, 27, 28, 28, 28 |
+| 10 `trafficjam.chapter10.name` | 82–90 | 7x9 | 28, 29, 29, 30, 30, 31, 31, 32, 32 |
 
 Controllo: la difficoltà non scende mai dentro un capitolo e ogni capitolo parte più facile della fine del precedente.
 
@@ -230,3 +233,37 @@ Traffic jam timing (Editor, Mono; exact minimum, no estimate)
   Challenge generator ch-15 (7x9, 2 target car(s)), 20 seeds: average 1172 ms, max 3834 ms, minimum moves 9-12
   Challenge generator ch-16 (7x9, 2 target car(s)), 20 seeds: average 1224 ms, max 4288 ms, minimum moves 10-13
 ```
+
+## Capitoli 8–10 (CM-002)
+
+Generati con le impostazioni dei livelli lunghi (stessi generatori; seed = seed base + n + 1000·k). Mosse minime esatte.
+
+| Livello | Gradino | Mosse minime | Seed | Tentativi | Griglia |
+|---:|---|---:|---:|---:|---|
+| 64 | c8-1 | 21 | 3611064 | 1448 | `7x9 R2.0hL T3.2v T2.1v T1.0v T4.1v T5.0v T4.6v T1.6v C4.4v C5.3h C0.6v C0.5h C2.4v C1.3v C0.2v C0.0v #3.1 #6.1 #2.6` |
+| 65 | c8-2 | 22 | 3611065 | 938 | `7x9 R2.0hL T0.4h T3.7h T3.4v T0.5v T0.8h T6.6v T4.5h C1.0v C2.6v C4.2h C0.2h C3.1v C4.0v C6.2v #6.1 #5.3 #4.4 #1.6` |
+| 66 | c8-3 | 22 | 3611066 | 1360 | `7x9 R6.7vU T3.1v T4.3v T4.2h T0.2v T1.0h T1.5h T3.6h C0.1h C4.1h C2.4h C1.3v C5.5h C0.5v C1.6h C4.0h #2.3 #0.7 #4.7 #2.8` |
+| 67 | c8-4 | 23 | 3611067 | 588 | `7x9 R1.1hR T4.6v T2.2v T1.0h T6.2v T1.5v T3.4h T2.5h C5.7h C6.0v C3.2h C6.5v C0.3h C4.0v C3.3h #0.5 #2.6 #0.8` |
+| 68 | c8-5 | 23 | 3611068 | 83 | `7x9 R0.6vU T4.1v T5.6v T2.1v T2.0h T2.4v T2.8h T3.4v C1.6v C0.5h C0.3h C1.1v C5.3v C4.5h C0.4h C0.0h #3.3 #6.3 #6.5 #4.7` |
+| 69 | c8-6 | 24 | 3611069 | 425 | `7x9 R1.7hR T2.1v T4.3h T1.8h T2.4v T6.5v T3.4h T0.6v C4.1h C3.6h C3.1v C5.8h C5.5v C1.0v C0.1v C4.7v #2.0 #6.1 #0.3 #1.3` |
+| 70 | c8-7 | 24 | 3611070 | 208 | `7x9 R3.3vD T0.3h T0.0v T3.1h T0.4h T5.4v T4.5v T0.7h C4.3v C1.2h C3.0h C2.8h C2.5h C5.3h C1.5v #4.2 #6.5 #5.7 #1.8` |
+| 71 | c8-8 | 25 | 3611071 | 975 | `7x9 R5.6hL T2.1v T4.5v T3.3h T2.4h T6.2v T0.0v T4.0h C2.6v C0.3v C0.5h C4.2h C3.8h C2.5h C4.1h #3.0 #6.1 #2.8 #5.8` |
+| 72 | c8-9 | 25 | 3611072 | 610 | `7x9 R1.0hR T0.2h T3.0v T1.5v T4.2v T5.2v T4.8h T6.3v C4.5v C4.7h C5.5v C3.4v C3.7v C2.3h C4.0v #2.1 #1.3 #0.5 #0.6 #0.8` |
+| 73 | c9-1 | 25 | 3611073 | 1709 | `7x9 R4.2hL B4.3hR T0.2v T2.3v T0.1h T6.6v T5.6v C5.5h C2.6h C4.1h C5.4h C4.6v C6.0v C4.4v C6.2v C0.6h C3.8h #0.0 #1.0 #4.0 #3.1 #0.7 #1.8` |
+| 74 | c9-2 | 26 | 3611074 | 3622 | `7x9 R0.3hR B4.6hR T0.2h T3.7h T0.4h T4.5h T4.2v C0.0v C5.3v C6.7v C2.6v C5.1h C1.1h C3.5v C1.6v C0.7v C6.3v C3.1h #1.0 #2.0 #5.0 #5.2 #3.4 #1.8 #2.8` |
+| 75 | c9-3 | 26 | 3611075 | 373 | `7x9 R5.2hR B5.3vD T1.6v T2.5v T4.7h T3.1h T2.3h C1.4h C1.1h C0.1v C0.7v C3.6v C4.5h C0.3v C1.2v C3.4v C5.6h #1.0 #6.1 #4.4 #0.6 #3.8` |
+| 76 | c9-4 | 27 | 3611076 | 2875 | `7x9 R5.7hL B3.5hL T4.0h T6.4v T1.6h T2.3h T0.2h C0.7v C6.2v C4.7v C5.5v C4.2h C3.1v C3.4h C0.3h C5.3v C0.5v C2.7v #3.0 #0.1 #1.4 #2.4 #3.8 #6.8` |
+| 77 | c9-5 | 27 | 3611077 | 1198 | `7x9 R4.1hL B6.3vD T4.5h T0.5v T1.4h T4.8h T5.2v C1.2v C4.3v C3.7v C2.2v C0.3v C5.0h C2.5h C2.7v C3.0v C3.2h C5.7h #1.0 #4.0 #0.2 #1.6 #0.8 #1.8` |
+| 78 | c9-6 | 27 | 3611078 | 298 | `7x9 R2.6hL B0.8hR T5.6v T4.6v T0.2h T5.1v T4.3v C2.3h C5.4v C5.0h C2.7v C0.0v C3.1v C1.0v C4.1v C2.0h C1.3v C1.5v #6.3 #0.4 #6.4 #6.5 #6.7` |
+| 79 | c9-7 | 28 | 3611079 | 2196 | `7x9 R4.3hL B1.1hL T0.1v T2.3v T0.7h T6.6v T3.4h C1.2h C0.4h C2.6h C3.0v C0.5h C3.2h C4.6h C6.4v C5.2h C3.7v #0.0 #5.0 #5.5 #0.8 #4.8` |
+| 80 | c9-8 | 28 | 3611080 | 5523 | `7x9 R0.5hR B1.7hL T6.6v T0.6v T3.3h T2.1v T3.6h C5.2h C1.4h C0.3v C4.4v C3.7v C0.0v C6.4v C2.5v C3.4v C4.0v C2.0h #5.0 #3.1 #4.2 #5.4 #2.8` |
+| 81 | c9-9 | 28 | 3611081 | 3619 | `7x9 R3.5vD B0.1hL T4.2h T3.0h T2.3v T3.3h T3.4h C4.6v C5.6v C6.3v C6.6v C5.5h C0.7v C1.7v C2.0v C0.5h C2.7h C1.6h #0.0 #1.0 #6.0 #2.2 #0.6 #2.8 #6.8` |
+| 82 | c10-1 | 28 | 3611082 | 2220 | `7x9 R6.5vU B3.3vU T2.2h T3.0h T4.3v T2.6v T3.1h C3.8h C1.0h C2.5h C5.7h C3.7h C5.8h C4.6h C5.2h C1.1v C1.4h C0.1v #2.1 #0.3 #5.3 #0.5 #1.5 #5.5 #1.6 #1.8` |
+| 83 | c10-2 | 29 | 3611083 | 3733 | `7x9 R0.2vU B2.3vU T3.5h T6.2v T1.1v T5.0v T0.6h C5.3v C2.0h C2.2h C5.8h C4.6v C5.7h C4.0v C1.4v C3.6v C6.5v C0.0h #6.0 #6.1 #3.3 #4.3 #4.4 #1.8 #3.8 #4.8` |
+| 84 | c10-3 | 29 | 3611084 | 2970 | `7x9 R6.7vU B4.8hL T3.0h T4.3v T5.1v T3.6h T0.0h T1.3v C0.3v C3.1h C3.7v C1.1h C1.2h C5.5h C2.4h C0.1v C2.5v C0.7v #4.2 #2.3 #3.3 #0.5 #1.7 #2.7 #5.7` |
+| 85 | c10-4 | 30 | 3611085 | 4837 | `7x9 R4.3vU B3.1hL T2.3v T0.2h T4.5h T3.8h T0.3v C3.2v C4.2h C0.0v C6.6v C5.0h C2.6h C6.1v C5.3h C4.6h C1.0v #3.0 #1.4 #5.4 #1.6 #0.7 #3.7 #2.8 #6.8` |
+| 86 | c10-5 | 30 | 3611086 | 418 | `7x9 R0.4hR B0.5vU T3.1h T0.7h T2.0h T2.1v T5.5v C3.5h C0.1h C3.2v C4.6v C2.4v C1.6h C2.8h C5.2v C5.0h C0.2h C4.8h #6.1 #6.2 #1.5 #3.6 #6.6 #1.8 #6.8` |
+| 87 | c10-6 | 31 | 3611087 | 4903 | `7x9 R1.3vU B5.7vD T1.7h T6.4v T1.6h T4.1h T2.0v T0.6v C2.3h C3.5h C0.2h C5.3h C1.8h C4.6h C4.2v C3.0h C1.5h C3.1v C6.7v #6.0 #3.4 #4.4 #0.5 #4.7 #3.8 #4.8` |
+| 88 | c10-7 | 31 | 3611088 | 4772 | `7x9 R3.4hR B6.3vU T3.5v T1.8h T1.3h T4.2h T5.4v T0.4v C2.4v C2.0h C1.6h C5.1h C3.1v C0.1v C4.0v C5.7h C5.0h C0.0h C4.5v #1.1 #2.1 #0.3 #0.7 #0.8 #4.8 #5.8` |
+| 89 | c10-8 | 32 | 3611089 | 224 | `7x9 R1.5vU B5.5vU T0.5v T2.5h T6.4v T1.1h T3.2v C3.7h C1.7h C6.2v C3.6h C4.3h C0.4h C0.3h C3.0h C6.0v C5.7h #0.0 #2.0 #0.1 #0.2 #4.4 #2.6 #2.8` |
+| 90 | c10-9 | 32 | 3611090 | 5071 | `7x9 R5.6vU B3.6hR T2.6v T2.3v T3.2v T4.1v T3.5h C3.8h C1.3v C0.1v C5.8h C5.3h C1.7v C2.0h C4.0h C1.5v C1.1v #0.0 #2.1 #3.1 #6.2 #0.3 #6.4 #6.7` |

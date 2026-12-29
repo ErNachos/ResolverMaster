@@ -81,8 +81,11 @@ namespace ResolverMaster.Editor.Chameleon
         static Generated GenerateStoryLevel(ChameleonConfig cfg, DifficultyTier tier, int n)
         {
             var sw = Stopwatch.StartNew();
-            var settings = ChameleonGenerator.Settings.FromTier(tier, cfg.storyMaxAttempts, cfg.storyMaxStates);
-            for (int k = 0; k <= SeedRetries; k++)
+            bool isLong = LongStory.IsLong(n);
+            var settings = ChameleonGenerator.Settings.FromTier(tier, isLong ? cfg.longStoryMaxAttempts : cfg.storyMaxAttempts, cfg.storyMaxStates);
+            settings.RejectGreedy = isLong;
+            int retries = isLong ? LongStory.SeedRetries : SeedRetries;
+            for (int k = 0; k <= retries; k++)
             {
                 try
                 {
@@ -98,7 +101,7 @@ namespace ResolverMaster.Editor.Chameleon
                 }
                 catch (InvalidOperationException) { }
             }
-            throw new InvalidOperationException($"Cami: no Story level {n} (tier {tier.id}) from {SeedRetries + 1} seeds");
+            throw new InvalidOperationException($"Cami: no Story level {n} (tier {tier.id}) from {retries + 1} seeds");
         }
 
         static string Run()
@@ -108,9 +111,16 @@ namespace ResolverMaster.Editor.Chameleon
             int last = table.LastLevel;
             if (last <= 0 || last % StoryBook.LevelsPerChapter != 0) throw new InvalidOperationException("ChameleonConfig: bad Story difficulty table");
             var total = Stopwatch.StartNew();
+            var text = AssetDatabase.LoadAssetAtPath<TextAsset>(ConfigAssets.ChameleonStoryPath);
+            var saved = (text != null ? JsonUtility.FromJson<ChameleonLevelSet>(text.text)?.levels : null)?.ToDictionary(l => l.number)
+                        ?? new Dictionary<int, ChameleonLevel>();
             var tasks = Enumerable.Range(1, last).Select(n =>
             {
                 var tier = table.ForLevel(n) ?? throw new InvalidOperationException($"ChameleonConfig: no difficulty tier covers level {n}");
+                // published levels are never made again; added ones only when missing or out of their tier
+                if (saved.TryGetValue(n, out var keep) && (!LongStory.IsLong(n) || (keep.tier == tier.id
+                    && keep.minMoves >= tier.Get(ChameleonDifficulty.MinMoves).min && keep.minMoves <= tier.Get(ChameleonDifficulty.MinMoves).max)))
+                    return Task.FromResult(new Generated { Level = keep });
                 return Task.Run(() => GenerateStoryLevel(cfg, tier, n));
             }).ToArray();
             Task.WaitAll(tasks);

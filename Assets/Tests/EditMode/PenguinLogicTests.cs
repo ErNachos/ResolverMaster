@@ -217,13 +217,13 @@ namespace ResolverMaster.Tests
         }
 
         [Test]
-        public void Story_63LevelsInSevenChapters_NumberedInOrder_SavedMinimumIsExact()
+        public void Story_90LevelsInTenChapters_NumberedInOrder_SavedMinimumIsExact()
         {
             var module = new PenguinModule();
             var levels = module.StoryLevels;
-            Assert.AreEqual(63, levels.Count);
+            Assert.AreEqual(90, levels.Count);
             var book = module.Story;
-            Assert.AreEqual(7, book.Chapters.Count);
+            Assert.AreEqual(10, book.Chapters.Count);
             Assert.IsTrue(book.Chapters.All(c => c.LevelCount == StoryBook.LevelsPerChapter));
             Assert.LessOrEqual(levels[0].minMoves, 2, "level 1: one or two moves");
             for (int i = 0; i < levels.Count; i++)
@@ -235,8 +235,8 @@ namespace ResolverMaster.Tests
                 var layout = l.CreateLayout();
                 Assert.AreEqual(l.minMoves, PenguinSpace.Explore(layout, layout.Start).MinMoves, $"level {l.number}");
             }
-            for (int c = 1; c < 7; c++)
-                Assert.Less(levels[c * 9].minMoves, levels[c * 9 - 1].minMoves, $"chapter {c + 1} starts easier");
+            for (int c = 1; c < 10; c++)
+                Assert.IsTrue(LongStory.ChapterStartOk(c * 9 + 1, levels[c * 9 - 1].minMoves, levels[c * 9].minMoves), $"chapter {c + 1} start");
             Assert.IsTrue(levels.Skip(9).Take(9).All(l => l.CreateLayout().FishCount > 0), "chapter 2: fish");
             Assert.IsTrue(levels.Skip(36).Take(9).All(l => l.CreateLayout().BlockCount > 0), "chapter 5: ice blocks");
             Assert.IsTrue(levels.Skip(45).Take(9).All(l => l.CreateLayout().PenguinCount == 2), "chapter 6: two penguins");

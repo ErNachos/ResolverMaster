@@ -117,6 +117,14 @@ namespace ResolverMaster.Games.TrafficJam
         /// <summary>Story level n is generated from seed storySeedBase + n.</summary>
         public int storySeedBase = 3611000;
 
+        [Header("Long Story levels (CM-002: chapters 8-10, levels after LongStory.PublishedLevels)")]
+        /// <summary>Positions per explored layout and explorations per level (a generation takes minutes: Editor only).</summary>
+        public int longStoryMaxStates = 80000;
+        public int longStoryMaxAttempts = 8000;
+        public int longClimbSteps = 400;
+        /// <summary>Vehicles that must move at least twice along a shortest solution (hard, not just long).</summary>
+        public int longMinRepeats = 3;
+
         [Header("Story chapters (9 levels each, in order)")]
         public List<ChapterTheme> chapters = new List<ChapterTheme>
         {
@@ -128,6 +136,10 @@ namespace ResolverMaster.Games.TrafficJam
             new ChapterTheme(TrafficJamKeys.Chapter5, "flight", new Color32(0x9D, 0xB0, 0xA3, 0xFF), ThemeConfig.Airport),
             new ChapterTheme(TrafficJamKeys.Chapter6, "traffic", new Color32(0xA8, 0x9C, 0x8A, 0xFF), ThemeConfig.Crossroads),
             new ChapterTheme(TrafficJamKeys.Chapter7, "schedule", new Color32(0x9C, 0x93, 0xAE, 0xFF), ThemeConfig.RushHour),
+            // CM-002
+            new ChapterTheme(TrafficJamKeys.Chapter8, "factory", new Color32(0xA7, 0xA1, 0x84, 0xFF), ThemeConfig.Depot),
+            new ChapterTheme(TrafficJamKeys.Chapter9, "fork", new Color32(0x8F, 0xA0, 0x8C, 0xFF), ThemeConfig.Junction),
+            new ChapterTheme(TrafficJamKeys.Chapter10, "auto_awesome", new Color32(0x8E, 0x8F, 0xA8, 0xFF), ThemeConfig.Night),
         };
 
         [Header("Story difficulty (one tier per level, numbered across chapters)")]

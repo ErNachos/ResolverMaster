@@ -11,5 +11,8 @@ namespace ResolverMaster.Games.Chameleon
         public const string Chapter5 = "chameleon.chapter5.name";
         public const string Chapter6 = "chameleon.chapter6.name";
         public const string Chapter7 = "chameleon.chapter7.name";
+        public const string Chapter8 = "chameleon.chapter8.name";
+        public const string Chapter9 = "chameleon.chapter9.name";
+        public const string Chapter10 = "chameleon.chapter10.name";
     }
 }

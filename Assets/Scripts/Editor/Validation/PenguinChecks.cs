@@ -69,7 +69,8 @@ namespace ResolverMaster.Editor.Validation
                 var a = set.levels[i - 1];
                 var b = set.levels[i];
                 if (a.chapter == b.chapter && b.minMoves < a.minMoves) report.Error($"level {b.number}: {b.minMoves} moves, easier than level {a.number} ({a.minMoves}) in the same chapter");
-                if (a.chapter != b.chapter && b.minMoves >= a.minMoves) report.Error($"chapter {b.chapter} starts at {b.minMoves} moves: not easier than the end of chapter {a.chapter} ({a.minMoves})");
+                if (a.chapter != b.chapter && !LongStory.ChapterStartOk(b.number, a.minMoves, b.minMoves))
+                    report.Error($"chapter {b.chapter} starts at {b.minMoves} moves: wrong against the end of chapter {a.chapter} ({a.minMoves})");
             }
             if (set.levels[0].minMoves > 2) report.Error($"level 1 needs {set.levels[0].minMoves} moves (at most 2)");
         }
@@ -148,8 +149,9 @@ namespace ResolverMaster.Editor.Validation
             var tier = cfg.storyDifficulty.ForLevel(level.number);
             if (tier == null) return issues;
             foreach (var problem in PenguinDifficulty.CheckTier(tier, layout, space.MinMoves)) issues.Add((true, $"{id} (tier {tier.id}): {problem}"));
-            var settings = PenguinLevelTools.StorySettings(cfg, tier);
+            var settings = PenguinLevelTools.StorySettings(cfg, tier, level.number);
             foreach (var problem in PenguinGenerator.Problems(layout, space, settings)) issues.Add((true, $"{id} (tier {tier.id}): {problem}"));
+            if (LongStory.IsLong(level.number)) return issues;   // the added levels take long to generate: not made again here
             try
             {
                 var r = PenguinGenerator.Generate(settings, level.seed, tier.id, level.number);

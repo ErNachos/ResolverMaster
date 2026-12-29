@@ -9,6 +9,9 @@ penguin.chapter4.name = Thaw
 penguin.chapter5.name = Glacier
 penguin.chapter6.name = Pole
 penguin.chapter7.name = Aurora
+penguin.chapter8.name = Icebergs
+penguin.chapter9.name = Ice break-up
+penguin.chapter10.name = Deep winter
 
 penguin.splash = Splash! Into the water!
 

@@ -3,7 +3,7 @@ using ResolverMaster.Core.Puzzle;
 namespace ResolverMaster.Games.Chameleon
 {
     /// <summary>
-    /// Default difficulty tables of Cami. Story: one tier per level (7 chapters of 9), a saw tooth inside a chapter; no chapter is
+    /// Default difficulty tables of Cami. Story: one tier per level (10 chapters of 9), a saw tooth inside a chapter; no chapter is
     /// easier than the one before (neither its easiest nor its hardest level). Challenge: two or three levels per step, each step with one exact
     /// minimum (so it never goes down), starting at 8 moves; the daily challenge takes its 5 steps from the same table.
     /// </summary>
@@ -20,6 +20,10 @@ namespace ResolverMaster.Games.Chameleon
             new[] { 13, 14, 15, 15, 16, 17, 16, 17, 18 },
             new[] { 16, 17, 18, 19, 20, 19, 20, 21, 22 },
             new[] { 20, 21, 22, 23, 24, 25, 26, 27, 28 },
+            // CM-002: scree (dense scattered stones), gorge (walls), fortress (the thickest walls), up to 35 moves
+            new[] { 28, 29, 29, 30, 30, 30, 31, 31, 31 },
+            new[] { 31, 31, 32, 32, 32, 32, 33, 33, 33 },
+            new[] { 33, 33, 34, 34, 34, 34, 35, 35, 35 },
         };
 
         public static DifficultyTable Story()
@@ -37,7 +41,10 @@ namespace ResolverMaster.Games.Chameleon
                     case 3: cols = i < 4 ? 7 : 8; rows = i < 4 ? 9 : 10; colors = 5; break;
                     case 4: cols = 8; rows = 10; colors = 5; stones = 14 + i / 2; walls = 1; break;
                     case 5: cols = 8; rows = 10; colors = 6; stones = 8 + i; walls = i >= 4 ? 1 : 0; break;
-                    default: cols = 8; rows = 10; colors = 6; stones = 18 + i; walls = 1; break;
+                    case 6: cols = 8; rows = 10; colors = 6; stones = 18 + i; walls = 1; break;
+                    case 7: cols = 8; rows = 10; colors = 6; stones = 24; break;
+                    case 8: cols = 8; rows = 10; colors = 6; stones = 26; walls = 1; break;
+                    default: cols = 8; rows = 10; colors = 6; stones = 28; walls = 1; break;
                 }
                 int moves = s_moves[chapter][i];
                 table.tiers.Add(Step("st-" + n, n, n, cols, rows, colors, stones, walls, moves, moves));

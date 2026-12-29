@@ -88,6 +88,12 @@ namespace ResolverMaster.Games.Penguin
         /// <summary>Story level n is generated from seed storySeedBase + n.</summary>
         public int storySeedBase = 5101000;
 
+        [Header("Long Story levels (CM-002: chapters 8-10, levels after LongStory.PublishedLevels)")]
+        /// <summary>Positions per explored layout and explorations per level.</summary>
+        public int longStoryMaxStates = 200000;
+        public int longStoryMaxAttempts = 4000;
+        public int longClimbSteps = 300;
+
         [Header("Story chapters (9 levels each, in order)")]
         public List<ChapterTheme> chapters = new List<ChapterTheme>
         {
@@ -98,6 +104,10 @@ namespace ResolverMaster.Games.Penguin
             new ChapterTheme(PenguinKeys.Chapter5, "terrain", new Color32(0x9D, 0xB7, 0xC4, 0xFF), ThemeConfig.Glacier),
             new ChapterTheme(PenguinKeys.Chapter6, "diversity_1", new Color32(0xC4, 0xB8, 0xB0, 0xFF), ThemeConfig.Pole),
             new ChapterTheme(PenguinKeys.Chapter7, "auto_awesome", new Color32(0x8F, 0xCB, 0xB0, 0xFF), ThemeConfig.NorthernLights),
+            // CM-002
+            new ChapterTheme(PenguinKeys.Chapter8, "landscape", new Color32(0x93, 0xC0, 0xC2, 0xFF), ThemeConfig.Iceberg),
+            new ChapterTheme(PenguinKeys.Chapter9, "waves", new Color32(0x8D, 0xB8, 0xAE, 0xFF), ThemeConfig.BreakUp),
+            new ChapterTheme(PenguinKeys.Chapter10, "weather_snowy", new Color32(0xB4, 0xC4, 0xCF, 0xFF), ThemeConfig.DeepWinter),
         };
 
         [Header("Story difficulty (one tier per level, numbered across chapters)")]

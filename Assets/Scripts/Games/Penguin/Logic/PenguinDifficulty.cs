@@ -83,7 +83,38 @@ namespace ResolverMaster.Games.Penguin
         /// 4 thaw (water holes and water on the border, 6x8); 5 glacier (ice blocks, also to fill holes, 6x8); 6 pole (two penguins,
         /// 6x8 then 7x9); 7 aurora (everything, 7x9).
         /// </summary>
-        public static DifficultyTable Story() => new DifficultyTable
+        public static DifficultyTable Story()
+        {
+            var table = BaseStory();
+            AddLongChapters(table);
+            return table;
+        }
+
+        /// <summary>
+        /// CM-002: chapters 8-10 (levels 64-90, all 7x9, two penguins). One exact minimum per level, never lower than the level before,
+        /// from the end of chapter 7 (15) to 22. 8 iceberg (ice blocks to push with two penguins), 9 breaking ice (water and snow with two
+        /// penguins), 10 deep winter (blocks, water, snow and fish together).
+        /// </summary>
+        static void AddLongChapters(DifficultyTable table)
+        {
+            int[][] moves =
+            {
+                new[] { 15, 16, 16, 16, 17, 17, 17, 18, 18 },
+                new[] { 18, 18, 19, 19, 19, 19, 20, 20, 20 },
+                new[] { 20, 20, 21, 21, 21, 21, 22, 22, 22 },
+            };
+            for (int c = 0; c < moves.Length; c++)
+            for (int i = 0; i < 9; i++)
+            {
+                int level = 64 + c * 9 + i, m = moves[c][i];
+                string id = "c" + (8 + c) + "-" + (i + 1);
+                if (c == 0) table.tiers.Add(L(id, level, 7, m, m, 6, 9, 0, 0, 0, 0, 0, 0, 0, 1, 2, 2, needPush: 1, useless: 3));
+                else if (c == 1) table.tiers.Add(L(id, level, 7, m, m, 6, 9, 1, 2, 2, 3, 1, 2, 0, 2, 0, 2, danger: 1, useless: 3));
+                else table.tiers.Add(L(id, level, 7, m, m, 6, 10, 1, 3, 1, 3, 1, 2, 2, 3, 2, 2, danger: 1, needPush: 1, useless: 3));
+            }
+        }
+
+        static DifficultyTable BaseStory() => new DifficultyTable
         {
             tiers =
             {

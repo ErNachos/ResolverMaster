@@ -14,6 +14,9 @@ namespace ResolverMaster.Games.Penguin
         public const string Chapter5 = "penguin.chapter5.name";
         public const string Chapter6 = "penguin.chapter6.name";
         public const string Chapter7 = "penguin.chapter7.name";
+        public const string Chapter8 = "penguin.chapter8.name";
+        public const string Chapter9 = "penguin.chapter9.name";
+        public const string Chapter10 = "penguin.chapter10.name";
         /// <summary>A penguin fell into the water (short message, then the level starts again).</summary>
         public const string Splash = "penguin.splash";
     }

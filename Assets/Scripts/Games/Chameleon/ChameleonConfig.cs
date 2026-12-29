@@ -57,6 +57,10 @@ namespace ResolverMaster.Games.Chameleon
         public int challengeMaxAttempts = 1500;
         public int challengeMaxStates = 200000;
 
+        [Header("Long Story levels (CM-002: chapters 8-10, levels after LongStory.PublishedLevels)")]
+        /// <summary>Boards tried per seed; a long level is also refused when the greedy way almost solves it.</summary>
+        public int longStoryMaxAttempts = 1500000;
+
         [Header("Story chapters (9 levels each, in order)")]
         public List<ChapterTheme> chapters = new List<ChapterTheme>
         {
@@ -67,6 +71,10 @@ namespace ResolverMaster.Games.Chameleon
             new ChapterTheme(ChameleonKeys.Chapter5, "storefront", new Color32(0xC9, 0xB0, 0x8C, 0xFF), ThemeConfig.CamiMarket),
             new ChapterTheme(ChameleonKeys.Chapter6, "waves", new Color32(0xB6, 0xC9, 0xB8, 0xFF), ThemeConfig.CamiReef),
             new ChapterTheme(ChameleonKeys.Chapter7, "castle", new Color32(0xBF, 0xB2, 0x93, 0xFF), ThemeConfig.CamiTemple),
+            // CM-002
+            new ChapterTheme(ChameleonKeys.Chapter8, "terrain", new Color32(0x9F, 0xC3, 0xBC, 0xFF), ThemeConfig.CamiStream),
+            new ChapterTheme(ChameleonKeys.Chapter9, "landscape", new Color32(0x8F, 0xB0, 0x86, 0xFF), ThemeConfig.CamiWoods),
+            new ChapterTheme(ChameleonKeys.Chapter10, "crown", new Color32(0xBF, 0xB2, 0x93, 0xFF), ThemeConfig.CamiTemple),
         };
 
         [Header("Difficulty")]

@@ -73,11 +73,22 @@ namespace ResolverMaster.Editor.TrafficJam
             public double Ms;
         }
 
+        /// <summary>Generator limits of Story level <paramref name="n"/> (the added chapters have their own, much larger).</summary>
+        public static TrafficGenerator.Settings StorySettings(TrafficJamConfig cfg, DifficultyTier tier, int n)
+        {
+            if (!LongStory.IsLong(n))
+                return TrafficGenerator.Settings.FromTier(tier, cfg.storyMaxAttempts, cfg.storyMaxStates, cfg.maxMinMoves, cfg.climbSteps);
+            var settings = TrafficGenerator.Settings.FromTier(tier, cfg.longStoryMaxAttempts, cfg.longStoryMaxStates, cfg.maxMinMoves, cfg.longClimbSteps);
+            settings.MinRepeats = cfg.longMinRepeats;
+            return settings;
+        }
+
         /// <summary>One Story level from its fixed seed, or the next fixed ones (pure: runs on any thread).</summary>
         public static TrafficLevel GenerateStoryLevel(TrafficJamConfig cfg, DifficultyTier tier, int n, out int attempts, out int seedTries)
         {
-            var settings = TrafficGenerator.Settings.FromTier(tier, cfg.storyMaxAttempts, cfg.storyMaxStates, cfg.maxMinMoves, cfg.climbSteps);
-            for (int k = 0; k <= SeedRetries; k++)
+            var settings = StorySettings(cfg, tier, n);
+            int retries = LongStory.IsLong(n) ? LongStory.SeedRetries : SeedRetries;
+            for (int k = 0; k <= retries; k++)
             {
                 try
                 {
@@ -88,7 +99,14 @@ namespace ResolverMaster.Editor.TrafficJam
                 }
                 catch (InvalidOperationException) { }
             }
-            throw new InvalidOperationException($"Traffic jam: no Story level {n} (tier {tier.id}) from {SeedRetries + 1} seeds");
+            throw new InvalidOperationException($"Traffic jam: no Story level {n} (tier {tier.id}) from {retries + 1} seeds");
+        }
+
+        static Dictionary<int, TrafficLevel> SavedLevels()
+        {
+            var text = AssetDatabase.LoadAssetAtPath<TextAsset>(ConfigAssets.TrafficJamStoryPath);
+            var set = text != null ? JsonUtility.FromJson<TrafficLevelSet>(text.text) : null;
+            return set?.levels?.ToDictionary(l => l.number) ?? new Dictionary<int, TrafficLevel>();
         }
 
         static string Run()
@@ -103,11 +121,19 @@ namespace ResolverMaster.Editor.TrafficJam
             if (cfg.chapters.Count < chapters) throw new InvalidOperationException($"TrafficJamConfig: {chapters} chapters needed, {cfg.chapters.Count} defined");
 
             var total = Stopwatch.StartNew();
+            var saved = SavedLevels();
             var tasks = new List<Task<Generated>>();
             for (int n = 1; n <= last; n++)
             {
                 int level = n;
                 var tier = table.ForLevel(n) ?? throw new InvalidOperationException($"TrafficJamConfig: no difficulty tier covers level {n}");
+                // published levels are never made again; added ones only when missing or out of their tier
+                if (saved.TryGetValue(n, out var keep) && (!LongStory.IsLong(n) || (keep.tier == tier.id && keep.minMoves >= tier.Get(TrafficDifficulty.MinMoves).min
+                    && keep.minMoves <= tier.Get(TrafficDifficulty.MinMoves).max)))
+                {
+                    tasks.Add(Task.FromResult(new Generated { Level = keep }));
+                    continue;
+                }
                 tasks.Add(Task.Run(() =>
                 {
                     var sw = Stopwatch.StartNew();
@@ -137,7 +163,8 @@ namespace ResolverMaster.Editor.TrafficJam
                 var a = generated[i - 1].Level;
                 var b = generated[i].Level;
                 if (a.chapter == b.chapter && b.minMoves < a.minMoves) problems.Add($"level {b.number} ({b.minMoves} moves) is easier than level {a.number} ({a.minMoves})");
-                if (a.chapter != b.chapter && b.minMoves >= a.minMoves) problems.Add($"chapter {b.chapter} starts at {b.minMoves} moves, not easier than the end of chapter {a.chapter} ({a.minMoves})");
+                if (a.chapter != b.chapter && !LongStory.ChapterStartOk(b.number, a.minMoves, b.minMoves))
+                    problems.Add($"chapter {b.chapter} starts at {b.minMoves} moves, wrong against the end of chapter {a.chapter} ({a.minMoves})");
             }
 
             var set = new TrafficLevelSet { levels = generated.Select(g => g.Level).ToList() };

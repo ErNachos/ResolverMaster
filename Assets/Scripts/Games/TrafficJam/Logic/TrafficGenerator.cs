@@ -40,6 +40,8 @@ namespace ResolverMaster.Games.TrafficJam
             public int MaxMinMoves = 40;
             /// <summary>Changes tried on one random layout before starting again from a new one.</summary>
             public int ClimbSteps = 60;
+            /// <summary>CM-002: vehicles that the shortest way must move at least twice (0 = no check; the new Story chapters ask it).</summary>
+            public int MinRepeats;
             /// <summary>Optional: counts why the explored layouts were discarded (Editor tools, measurements).</summary>
             public Stats Counters;
 
@@ -115,6 +117,7 @@ namespace ResolverMaster.Games.TrafficJam
                     if (s.Counters != null) s.Counters.Kept++;
                 }
                 if (best == null || best.Level.minMoves < lo) continue;
+                if (s.MinRepeats > 0 && Repeats(best.Layout, best.Start, s.MaxStates) < s.MinRepeats) continue;
                 best.Attempts = attempts;
                 best.Level.number = number;
                 best.Level.tier = tierId;
@@ -122,6 +125,23 @@ namespace ResolverMaster.Games.TrafficJam
                 return best;
             }
             throw new InvalidOperationException($"Traffic jam generator: no level {s.Width}x{s.Height} with minimum {lo}..{hi} from seed {seed} in {s.MaxAttempts} attempts");
+        }
+
+        /// <summary>How many vehicles one shortest way moves twice or more.</summary>
+        public static int Repeats(TrafficLayout layout, ulong start, int maxStates)
+        {
+            var space = TrafficSpace.Explore(layout, start, maxStates);
+            var times = new int[layout.VehicleCount];
+            ulong state = start;
+            while (space.TryNextMove(state, out var move))
+            {
+                times[move.Vehicle]++;
+                state = layout.Apply(state, move);
+            }
+            int repeats = 0;
+            foreach (int t in times)
+                if (t >= 2) repeats++;
+            return repeats;
         }
 
         /// <summary>
