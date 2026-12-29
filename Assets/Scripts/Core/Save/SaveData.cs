@@ -41,5 +41,11 @@ namespace ResolverMaster.Core.Save
         /// <summary>ErNa-010: the music, switched on and off apart from the effects. Missing in older files: on.</summary>
         public bool music = true;
         public bool vibration = true;
+        /// <summary>CM-002: the daily challenge reminder, switched on by the player. Missing in older files: off.</summary>
+        public bool reminder;
+        /// <summary>CM-002: the reminder popup was already shown (never asked again on its own).</summary>
+        public bool reminderAsked;
+        /// <summary>CM-002: the last day (YYYYMMDD) a daily challenge was played.</summary>
+        public int dailyPlayedDay;
     }
 }

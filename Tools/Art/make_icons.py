@@ -46,6 +46,8 @@ ICONS = {
     "ad_video": "smart_display",
     "change_level": "shuffle",
     "streak": "local_fire_department",
+    # CM-002: daily challenge reminder (Settings switch and small notification icon)
+    "notifications": "notifications",
     # TJ-001: Traffic jam chapter themes (construction is shared with the Plumber)
     "parking": "local_parking",
     "storefront": "storefront",

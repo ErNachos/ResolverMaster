@@ -21,6 +21,7 @@ namespace ResolverMaster.Core.UI.Screens
         readonly (Language lang, Button button, TextMeshProUGUI label)[] _languages = new (Language, Button, TextMeshProUGUI)[LanguageCodes.All.Length];
         Action _refreshToggles;
         Button _privacy;
+        DialogPanel _denied;
 
         public static SettingsScreen Create(AppServices ctx, Transform parent)
         {
@@ -36,8 +37,8 @@ namespace ResolverMaster.Core.UI.Screens
             const int padX = 56, padTop = 48, padBottom = 56;
             var card = ui.Panel("SettingsCard", layout.Body);
             ui.Column(card.rectTransform, 24, new RectOffset(padX, padX, padTop, padBottom));
-            // header row, pills, gap, music row, effects row, vibration row: 6 spacings of 24
-            UiFactory.Layout(card, preferredHeight: padTop + s.rowHeight * 4 + s.buttonHeight + 24 + 6 * 24 + padBottom);
+            // header row, pills, gap, music row, effects row, vibration row, reminder row: 7 spacings of 24
+            UiFactory.Layout(card, preferredHeight: padTop + s.rowHeight * 5 + s.buttonHeight + 24 + 7 * 24 + padBottom);
 
             // ---- language: globe + label, then the two pills ----
             CreateRowHeader(ctx, card.transform, "icon_language", LocKeys.SettingsLanguage);
@@ -61,7 +62,11 @@ namespace ResolverMaster.Core.UI.Screens
                 () => ctx.Data.settings.sound, v => ctx.Data.settings.sound = v, "icon_sound_on", "icon_sound_off", false);
             var vibration = CreateToggleRow(ctx, card.transform, "Vibration", LocKeys.SettingsVibration,
                 () => ctx.Data.settings.vibration, v => ctx.Data.settings.vibration = v, "icon_vibration", "icon_vibration", true);
-            screen._refreshToggles = () => { music(); sound(); vibration(); };
+            // CM-002: the daily challenge reminder (off until the player agrees; the system permission is asked when switched on)
+            var reminder = CreateToggleRow(ctx, card.transform, "Reminder", LocKeys.SettingsReminder,
+                () => ctx.Reminder?.IsOn ?? ctx.Data.settings.reminder, screen.SetReminder, "notifications", "notifications", true,
+                s.icon);
+            screen._refreshToggles = () => { music(); sound(); vibration(); reminder(); };
 
             // ErNa-019: the introduction to the modes again (it never resets the games' data)
             var review = ui.SecondaryButton("ReviewTutorial", layout.Body, LocKeys.TutorialReview, out _);
@@ -78,6 +83,7 @@ namespace ResolverMaster.Core.UI.Screens
             screen._privacy.onClick.AddListener(screen.OpenPrivacyOptions);
             if (ctx.Consent != null) ctx.Consent.Changed += () => { if (screen != null) screen.RefreshPrivacy(); };
             screen.RefreshPrivacy();
+            screen._denied = new DialogPanel(ctx, layout.Root, "ReminderDenied", LocKeys.ReminderDeniedTitle, 2, null, LocKeys.CommonOk);
             return screen;
         }
 
@@ -99,12 +105,13 @@ namespace ResolverMaster.Core.UI.Screens
 
         /// <returns>The refresh action of the row (icon from the save data).</returns>
         static Action CreateToggleRow(AppServices ctx, Transform parent, string name, string key, Func<bool> get, Action<bool> set,
-            string onIcon, string offIcon, bool crossWhenOff)
+            string onIcon, string offIcon, bool crossWhenOff, Color? tint = null)
         {
             var ui = ctx.Ui;
             var s = ctx.Style;
             var row = CreateRowHeader(ctx, parent, null, key);
             ((RectTransform)row.Find("Label")).offsetMax = new Vector2(-(s.rowHeight + 24), 0);   // leave room for the round button
+            UiFactory.AutoSize(row.Find("Label").GetComponent<TextMeshProUGUI>(), s.bodySize);
             var toggle = ui.IconButton("Toggle", row, onIcon, s.rowHeight, s.rowHeight * 0.58f);
             toggle.name = name + "Toggle";
             UiFactory.Place((RectTransform)toggle.transform, 1, 0.5f, new Vector2(s.rowHeight, s.rowHeight), Vector2.zero);
@@ -131,7 +138,9 @@ namespace ResolverMaster.Core.UI.Screens
             {
                 bool on = get();
                 icon.sprite = ctx.Icons.Get(on ? onIcon : offIcon);
-                icon.color = on || !crossWhenOff ? Color.white : new Color(1f, 1f, 1f, 0.45f);
+                var color = tint ?? Color.white;
+                if (!on && crossWhenOff) color.a *= 0.45f;
+                icon.color = color;
                 if (cross != null) cross.gameObject.SetActive(!on);
             }
             toggle.onClick.AddListener(() =>
@@ -144,11 +153,40 @@ namespace ResolverMaster.Core.UI.Screens
             return Refresh;
         }
 
+        /// <summary>CM-002: the reminder switch. On = the system permission first; refused = a short explanation.</summary>
+        void SetReminder(bool on)
+        {
+            if (_ctx.Reminder == null) return;
+            if (!on) _ctx.Reminder.Disable();
+            else _ctx.Reminder.Enable(granted =>
+            {
+                if (this == null) return;
+                _refreshToggles?.Invoke();
+                if (!granted) ShowReminderDenied();
+            });
+        }
+
+        /// <summary>CM-002: notifications refused in Android (also used by the previews).</summary>
+        public void ShowReminderDenied()
+        {
+            _denied.SetLine(0, _ctx.Loc.Get(LocKeys.ReminderDenied1));
+            _denied.SetLine(1, _ctx.Loc.Get(LocKeys.ReminderDenied2));
+            _denied.Show(_denied.Hide, null);
+        }
+
+        public override bool HandleBack()
+        {
+            if (!_denied.Visible) return false;
+            _denied.Hide();
+            return true;
+        }
+
         void SelectLanguage(Language language)
         {
             _ctx.Data.settings.language = LanguageCodes.ToCode(language);
             _ctx.Loc.SetLanguage(language);
             _ctx.Save();
+            _ctx.Reminder?.Refresh();   // CM-002: the scheduled texts follow the language
             RefreshLanguages();
         }
 
@@ -177,6 +215,7 @@ namespace ResolverMaster.Core.UI.Screens
 
         public override void OnShow()
         {
+            _denied.Hide();
             RefreshLanguages();
             _refreshToggles?.Invoke();
             RefreshPrivacy();

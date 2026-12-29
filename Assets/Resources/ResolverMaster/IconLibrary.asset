@@ -91,6 +91,8 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: 343c3dbae3ab26648b337d9c309236de, type: 3}
   - name: location_city
     sprite: {fileID: 21300000, guid: 5f81ee9fa62573f44a820c648ca6542e, type: 3}
+  - name: notifications
+    sprite: {fileID: 21300000, guid: daa727879e3c7874790e1597c9eb8240, type: 3}
   - name: palette
     sprite: {fileID: 21300000, guid: 3e1b10703c64ff54e8c5fcf3a77ff21a, type: 3}
   - name: parking
