@@ -27,6 +27,9 @@ namespace ResolverMaster.Core.UI.Themes
         /// <summary>PG-001 (Pino chapters): frozen lake, pack ice, blizzard, thaw, glacier, pole, northern lights.</summary>
         public const string Lake = "lake", PackIce = "packice", Blizzard = "blizzard", Thaw = "thaw", Glacier = "glacier", Pole = "pole",
             NorthernLights = "aurora";
+        /// <summary>CM-001 (Cami chapters): meadow, woods, stream, jungle, market, coral reef, temple.</summary>
+        public const string CamiMeadow = "camimeadow", CamiWoods = "camiwoods", CamiStream = "camistream", CamiJungle = "camijungle",
+            CamiMarket = "camimarket", CamiReef = "camireef", CamiTemple = "camitemple";
 
         /// <summary>Used by a chapter with no theme or an unknown one.</summary>
         public string defaultTheme = Garden;
@@ -243,6 +246,70 @@ namespace ResolverMaster.Core.UI.Themes
                 slab = C(0xEDE5D0), slabDetail = C(0xD6CBAE), slabEdge = C(0xB2A585),
                 backdrop = BackdropPattern.Castle,
                 skyTop = C(0xEAE3D6), skyBottom = C(0xF8F5EE), landA = C(0xC9BA94), landB = C(0x8A7F68), landDetail = C(0xA89A78),
+            },
+            // CM-001, Cami: quiet grounds, so the colored squares stand out
+            new VisualTheme
+            {
+                id = CamiMeadow, nameKey = "theme." + CamiMeadow + ".name", accent = C(0xA9C97E), seed = 4001,
+                terrain = TerrainPattern.Grass,
+                ground = C(0x7E9E5C), groundDetail = C(0x66854A),
+                slab = C(0xE6E2D2), slabDetail = C(0xCDC8B4), slabEdge = C(0xADA893),
+                backdrop = BackdropPattern.Meadow,
+                skyTop = C(0xDCEDF0), skyBottom = C(0xF5F8EE), landA = C(0xAFC98A), landB = C(0x88A866), landDetail = C(0xF6EFD2),
+            },
+            new VisualTheme
+            {
+                id = CamiWoods, nameKey = "theme." + CamiWoods + ".name", accent = C(0x8FB086), seed = 4002,
+                terrain = TerrainPattern.Grass,
+                ground = C(0x55704A), groundDetail = C(0x42593A),
+                slab = C(0xDAD5C4), slabDetail = C(0xC0BAA6), slabEdge = C(0x9D9783),
+                backdrop = BackdropPattern.Mountains,
+                skyTop = C(0xD5E2DC), skyBottom = C(0xEFF3EC), landA = C(0x8FA886), landB = C(0x55704A), landDetail = C(0xEAEFE4),
+            },
+            new VisualTheme
+            {
+                id = CamiStream, nameKey = "theme." + CamiStream + ".name", accent = C(0x9FC3BC), seed = 4003,
+                terrain = TerrainPattern.Pavement,
+                ground = C(0x7F8F84), groundDetail = C(0x6D7D73),
+                slab = C(0xE0E2DA), slabDetail = C(0xC7CBC0), slabEdge = C(0xA5AA9E),
+                backdrop = BackdropPattern.Harbor,
+                skyTop = C(0xD6E6E4), skyBottom = C(0xF0F5F2), landA = C(0x6F958C), landB = C(0x8E9482), landDetail = C(0x565E52),
+            },
+            new VisualTheme
+            {
+                id = CamiJungle, nameKey = "theme." + CamiJungle + ".name", accent = C(0x86B06E), seed = 4004,
+                terrain = TerrainPattern.Grass,
+                ground = C(0x3F6342), groundDetail = C(0x2F5034),
+                slab = C(0xD6D6BE), slabDetail = C(0xBCBD9F), slabEdge = C(0x969878),
+                backdrop = BackdropPattern.Meadow,
+                skyTop = C(0xCFE3D2), skyBottom = C(0xEDF4E6), landA = C(0x6F9A5C), landB = C(0x4C7544), landDetail = C(0xE9E2B8),
+            },
+            new VisualTheme
+            {
+                id = CamiMarket, nameKey = "theme." + CamiMarket + ".name", accent = C(0xC9B08C), seed = 4005,
+                terrain = TerrainPattern.Dirt,
+                ground = C(0x96795C), groundDetail = C(0xBFA480),
+                slab = C(0xE6D8C0), slabDetail = C(0xD1C0A2), slabEdge = C(0xAB9576),
+                backdrop = BackdropPattern.Skyline,
+                skyTop = C(0xF0E6D6), skyBottom = C(0xFAF6EE), landA = C(0xCDB08A), landB = C(0x9E8062), landDetail = C(0xF1E4C4),
+            },
+            new VisualTheme
+            {
+                id = CamiReef, nameKey = "theme." + CamiReef + ".name", accent = C(0xB6C9B8), seed = 4006,
+                terrain = TerrainPattern.Dirt,
+                ground = C(0xC4B291), groundDetail = C(0xDCCDB0),
+                slab = C(0xEFE7D6), slabDetail = C(0xDBD0BA), slabEdge = C(0xB7AA90),
+                backdrop = BackdropPattern.Harbor,
+                skyTop = C(0xD3E8E6), skyBottom = C(0xEFF6F3), landA = C(0x5F8E88), landB = C(0xB9A886), landDetail = C(0x7C6E56),
+            },
+            new VisualTheme
+            {
+                id = CamiTemple, nameKey = "theme." + CamiTemple + ".name", accent = C(0xBFB293), seed = 4007,
+                terrain = TerrainPattern.Pavement,
+                ground = C(0x827C68), groundDetail = C(0x6F6A58),
+                slab = C(0xE2DCC8), slabDetail = C(0xCBC3AA), slabEdge = C(0xA79E83),
+                backdrop = BackdropPattern.Castle,
+                skyTop = C(0xE4E4D4), skyBottom = C(0xF5F4EB), landA = C(0xB3A98B), landB = C(0x56704A), landDetail = C(0x625C4A),
             },
             // PG-001, Pino: pale ice and snow, never close to the water colors nor to the Traffic jam target cars (checked by the validators)
             Ice(Lake, 2001, Icy(0xF2F5F7, 0xD9E4EA, 0xE8F1F3, 0xBFD3DA, 0xA9C6CF), BackdropPattern.Icefield, 0xCFE3EC, 0xF2F7F8, 0xE9F0F2, 0xBFD3DA, 0x8FA9B3, 0xA9C9D2),

@@ -91,14 +91,14 @@ namespace ResolverMaster.Editor.Validation
             {
                 string key = AudioCatalog.MusicFor(id);
                 string who = id == "" ? "Home" : $"game '{id}'";
-                if (!AudioCatalog.MusicKeys.Contains(key)) report.Error($"{who}: music '{key}' is not in AudioCatalog.MusicKeys");
+                if (!AudioCatalog.MusicKeys.Contains(key) && !AudioCatalog.OptionalMusicKeys.Contains(key)) report.Error($"{who}: music '{key}' is not in AudioCatalog.MusicKeys");
                 else if (id != "" && key == AudioCatalog.MusicHome) report.Error($"{who}: no music of its own (it plays the Home one)");
                 else if (!used.Add(key)) report.Error($"{who}: music '{key}' is already the music of another screen");
             }
             foreach (var key in AudioCatalog.MusicKeys)
                 if (!used.Contains(key)) report.Error($"music '{key}': no screen plays it");
 
-            foreach (var key in AudioCatalog.MusicKeys)
+            foreach (var key in AudioCatalog.MusicKeys.Concat(AudioCatalog.OptionalMusicKeys.Where(k => File.Exists(AudioTools.MusicPath(k)))))
             {
                 string path = AudioTools.MusicPath(key);
                 if (!File.Exists(path))

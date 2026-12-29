@@ -53,6 +53,8 @@ namespace ResolverMaster.Core.UI.Screens
         Image _undoBadge;
         TextMeshProUGUI _undoCount;
         bool _lastNewRecord;
+        /// <summary>CM-001: seconds left of the board's loss scene before the end panel (below 0 = none).</summary>
+        float _endDelay = -1f;
 
         public MinigameModule Module { get; private set; }
         public PuzzleBoard Board { get; private set; }
@@ -214,6 +216,7 @@ namespace ResolverMaster.Core.UI.Screens
                 _run = null;
                 Board.SetMoveLimit(0);
             }
+            _endDelay = -1f;
             _pause.Hide();
             _end.Hide();
             _dailyEnd.Hide();
@@ -561,7 +564,13 @@ namespace ResolverMaster.Core.UI.Screens
             GameAudio.Vibrate();
             if (_run.over) FinishRun();
             else _ctx.Save();
-            ShowEnd(_run);
+            float scene = Board.PlayLoss();
+            if (scene > 0f)
+            {
+                _endDelay = scene;
+                Refresh();
+            }
+            else ShowEnd(_run);
         }
 
         /// <summary>
@@ -586,6 +595,7 @@ namespace ResolverMaster.Core.UI.Screens
         /// <summary>The end panel of the kind of run (endless Challenge or daily challenge).</summary>
         void ShowEnd(ChallengeRunState run)
         {
+            _endDelay = -1f;
             if (run.IsDaily) ShowDailyOver(run);
             else ShowRunOver(run, _lastNewRecord);
         }
@@ -716,6 +726,7 @@ namespace ResolverMaster.Core.UI.Screens
         {
             if (_ctx.AdShowing) return true;   // the ad answers with its own buttons (ErNa-013: and the real ad its own Back)
             if (_mode != GameMode.Challenge) return false;
+            if (_endDelay >= 0f) return true;   // CM-001: the loss scene is playing, the end panel is about to open
             if (_end.Visible || _dailyEnd.Visible) GoHome();
             else if (_pause.Visible) _pause.Hide();
             else ShowPause();
@@ -786,6 +797,7 @@ namespace ResolverMaster.Core.UI.Screens
             float dt = Time.unscaledDeltaTime;
             _win.Tick(dt);
             TickMessage(dt);
+            if (_endDelay >= 0f && (_endDelay -= dt) < 0f && _run != null) ShowEnd(_run);
             if (Board != null && (Board.IsBusy != _lastBusy || (_ctx.Ads != null && _ctx.Ads.IsAvailable) != _lastAds)) Refresh();   // animations and ads start and end without a move
         }
 

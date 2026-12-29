@@ -77,6 +77,15 @@ SOUNDS = {
     "splash":         dict(kind="splash", dur=0.60, seed=43),
     "sink":           dict(kind="bubbles", dur=0.70, count=7, f_low=220, f_high=420, rise=0.6, flow=0.15, seed=44,
                            glide=(440, 230)),
+    # --- Cami ---
+    "paint_splash":   dict(kind="splash", dur=0.34, seed=51),
+    "tap_no":         dict(kind="thump", f0=360, f1=300, dur=0.11, tau=0.03, noise=0.1, noise_hz=900, seed=52, level_db=-3),
+    "hide":           dict(kind="notes", timbre="bell", tau=0.14, sparkle="C6",
+                           notes=[("C5", 0.00, 0.3), ("G4", 0.10, 0.3), ("E5", 0.20, 0.45)]),
+    "bird_come":      dict(kind="notes", timbre="soft", tau=0.07, vibrato=0.02,
+                           notes=[("A5", 0.00, 0.12), ("F5", 0.11, 0.12), ("A5", 0.26, 0.12), ("F5", 0.37, 0.20)]),
+    "bird_leave":     dict(kind="notes", timbre="soft", tau=0.12, vibrato=0.012,
+                           notes=[("E5", 0.00, 0.18), ("D5", 0.15, 0.18), ("B4", 0.30, 0.42)]),
     # --- common ---
     "hint":           dict(kind="notes", timbre="bell", tau=0.16,
                            notes=[("E5", 0.00, 0.3), ("G#5", 0.07, 0.3), ("B5", 0.14, 0.45)]),

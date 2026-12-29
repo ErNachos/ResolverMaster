@@ -44,7 +44,10 @@ TRACKS = [
     ("Music_Plumber", ["plumber", "idraulico", "pipes"]),
     ("Music_TrafficJam", ["tj", "traffic", "trafficjam"]),
     ("Music_Penguin", ["pino", "penguin"]),
+    ("Music_Chameleon", ["cami", "chameleon", "camaleonte"]),
 ]
+# CM-001: tracks whose original may still be missing (the game plays the Home music in their place)
+OPTIONAL_TRACKS = ["Music_Chameleon"]
 
 SR = 44100                    # output sample rate
 SILENCE_DB = -50.0            # below this (dBFS, peak of 10 ms) the ends are silence
@@ -398,12 +401,14 @@ def fmt_time(s):
 
 def main():
     found = find_sources()
-    missing = [k for k, _ in TRACKS if k not in found]
+    missing = [k for k, _ in TRACKS if k not in found and k not in OPTIONAL_TRACKS]
     if missing:
         sys.exit(f"originals not found for {', '.join(missing)} (looked in {', '.join(SOURCES)})")
     os.makedirs(OUT, exist_ok=True)
     loops = {}
     for key, _ in TRACKS:
+        if key not in found:
+            continue
         src = found[key]
         x = read_wav(src)
         a, b = trim_ends(x)

@@ -13,6 +13,10 @@ MonoBehaviour:
   m_Name: SfxLibrary
   m_EditorClassIdentifier: 
   entries:
+  - name: bird_come
+    clip: {fileID: 8300000, guid: 19631374c0ee49d4caf017df547aab99, type: 3}
+  - name: bird_leave
+    clip: {fileID: 8300000, guid: 4c626513e58f9bd41a4f43d6f5afec69, type: 3}
   - name: bonk
     clip: {fileID: 8300000, guid: be26e91cf712b0744aa3f18bbb5828fe, type: 3}
   - name: car_grab
@@ -25,6 +29,8 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 03b27dec586174345a7d49bcdcac5f39, type: 3}
   - name: happy_hop
     clip: {fileID: 8300000, guid: 532eb48da6516b943837f6a6c7ba1af8, type: 3}
+  - name: hide
+    clip: {fileID: 8300000, guid: 3594f1faa0f8af14aa4af796864807d5, type: 3}
   - name: hint
     clip: {fileID: 8300000, guid: bfecca25f4a88514685598e78a12aac2, type: 3}
   - name: ice_slide
@@ -37,6 +43,8 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 8f3881605ce7dc443a9bf831793947ba, type: 3}
   - name: jingle_win
     clip: {fileID: 8300000, guid: 2341f9f202152224c9379e0dab50264b, type: 3}
+  - name: paint_splash
+    clip: {fileID: 8300000, guid: 44155a9db3f0f09418349f22a5f36845, type: 3}
   - name: pipe_rotate
     clip: {fileID: 8300000, guid: a8f530c299e2fc94cb7035f411a70dc0, type: 3}
   - name: sink
@@ -47,6 +55,8 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: fbae64c92ad962d489891a1f73b72b57, type: 3}
   - name: star
     clip: {fileID: 8300000, guid: f0ebfe8abbbac1a48a7357bfcb477dd6, type: 3}
+  - name: tap_no
+    clip: {fileID: 8300000, guid: 64caae25b9bca6a4cbda88fa477cd98c, type: 3}
   - name: uh_oh
     clip: {fileID: 8300000, guid: 608836b7b6cb9f8488f5050fd83db43b, type: 3}
   - name: ui_click

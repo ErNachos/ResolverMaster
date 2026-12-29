@@ -42,6 +42,13 @@ namespace ResolverMaster.Core.Audio
         public const string PenguinPush = "penguin_push";
         public const string PenguinSink = "penguin_sink";
         public const string PenguinWin = "penguin_win";
+        // Cami
+        public const string ChameleonSpread = "chameleon_spread";
+        public const string ChameleonInvalid = "chameleon_invalid";
+        public const string ChameleonHide = "chameleon_hide";
+        public const string ChameleonBirdCome = "chameleon_bird_come";
+        public const string ChameleonBirdLeave = "chameleon_bird_leave";
+        public const string ChameleonWin = "chameleon_win";
         // common
         public const string Hint = "common_hint";
         public const string Undo = "common_undo";
@@ -77,6 +84,20 @@ namespace ResolverMaster.Core.Audio
         public const string MusicPlumber = "Music_Plumber";
         public const string MusicTrafficJam = "Music_TrafficJam";
         public const string MusicPenguin = "Music_Penguin";
+
+        /// <summary>CM-001: the music of Cami, used only when its file is there (otherwise the Home one).</summary>
+        public const string MusicChameleon = "Music_Chameleon";
+
+        /// <summary>Pieces that may be missing: the Home music plays in their place until their file is added.</summary>
+        public static readonly IReadOnlyList<string> OptionalMusicKeys = new[] { MusicChameleon };
+
+        /// <summary>The piece to play for <paramref name="key"/>, given which files exist.</summary>
+        public static string Available(string key, Func<string, bool> exists)
+        {
+            foreach (var k in OptionalMusicKeys)
+                if (k == key && !exists(k)) return MusicHome;
+            return key;
+        }
 
         /// <summary>ErNa-015: every piece of music of the app (each is a file of Resources/Audio/Music).</summary>
         public static readonly IReadOnlyList<string> MusicKeys = new[] { MusicHome, MusicPlumber, MusicTrafficJam, MusicPenguin };
@@ -116,6 +137,13 @@ namespace ResolverMaster.Core.Audio
             [AudioEvents.PenguinPush] = new SfxSound("ice_slide", 0.8f),
             [AudioEvents.PenguinSink] = new SfxSound("sink"),
             [AudioEvents.PenguinWin] = new SfxSound("jingle_win", 0.944f),
+            // Cami: a soft splash of color, a little "no", hiding, the bird coming and leaving
+            [AudioEvents.ChameleonSpread] = new SfxSound("paint_splash"),
+            [AudioEvents.ChameleonInvalid] = new SfxSound("tap_no"),
+            [AudioEvents.ChameleonHide] = new SfxSound("hide"),
+            [AudioEvents.ChameleonBirdCome] = new SfxSound("bird_come"),
+            [AudioEvents.ChameleonBirdLeave] = new SfxSound("bird_leave"),
+            [AudioEvents.ChameleonWin] = new SfxSound("jingle_win", 1.12f),
             // common
             [AudioEvents.Hint] = new SfxSound("hint"),
             [AudioEvents.Undo] = new SfxSound("undo"),
@@ -151,7 +179,7 @@ namespace ResolverMaster.Core.Audio
 
         /// <summary>The win jingle of a game (<c>GameInfo.Id</c>); unknown games: the Plumber one.</summary>
         public static string WinFor(string gameId) =>
-            gameId == "trafficjam" ? AudioEvents.TrafficWin : gameId == "penguin" ? AudioEvents.PenguinWin : AudioEvents.PlumberWin;
+            gameId == "trafficjam" ? AudioEvents.TrafficWin : gameId == "penguin" ? AudioEvents.PenguinWin : gameId == "chameleon" ? AudioEvents.ChameleonWin : AudioEvents.PlumberWin;
 
         /// <summary>
         /// The music of a screen: "" = Home (also the screens of no game), otherwise the game's own (its Story and its Challenge alike).
@@ -163,6 +191,7 @@ namespace ResolverMaster.Core.Audio
                 case "plumber": return MusicPlumber;
                 case "trafficjam": return MusicTrafficJam;
                 case "penguin": return MusicPenguin;
+                case "chameleon": return MusicChameleon;
                 default: return MusicHome;
             }
         }

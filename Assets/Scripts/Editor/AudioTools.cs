@@ -51,7 +51,10 @@ namespace ResolverMaster.Editor
             var log = new StringBuilder("AudioTools:\n");
             AssetDatabase.Refresh();
             var missing = RebuildLibrary(log);
-            foreach (var key in AudioCatalog.MusicKeys)
+            var music = new List<string>(AudioCatalog.MusicKeys);
+            foreach (var key in AudioCatalog.OptionalMusicKeys)
+                if (File.Exists(MusicPath(key))) music.Add(key);
+            foreach (var key in music)
             {
                 string path = MusicPath(key);
                 if (!File.Exists(path))

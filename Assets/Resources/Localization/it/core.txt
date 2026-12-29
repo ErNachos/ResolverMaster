@@ -137,6 +137,13 @@ theme.thaw.name = Disgelo
 theme.glacier.name = Ghiacciaio
 theme.pole.name = Polo
 theme.aurora.name = Aurora
+theme.camimeadow.name = Prato
+theme.camiwoods.name = Bosco
+theme.camistream.name = Torrente
+theme.camijungle.name = Giungla
+theme.camimarket.name = Mercato
+theme.camireef.name = Barriera corallina
+theme.camitemple.name = Tempio
 
 settings.privacy_policy = Informativa sulla privacy
 

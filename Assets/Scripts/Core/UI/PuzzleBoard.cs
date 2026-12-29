@@ -67,6 +67,12 @@ namespace ResolverMaster.Core.UI
         /// </summary>
         public virtual bool IsStuck => false;
 
+        /// <summary>
+        /// CM-001, Challenge: the board's own scene of a lost run. Returns the seconds the game screen waits before the end panel
+        /// (0, the default: no scene, the panel at once).
+        /// </summary>
+        public virtual float PlayLoss() => 0f;
+
         /// <summary>ErNa-007, Challenge save: the moves on the undo stack (oldest first) as integers in the game's format.</summary>
         public virtual IReadOnlyList<int> MoveHistory => Array.Empty<int>();
 

@@ -87,6 +87,7 @@ namespace ResolverMaster.Core.Audio
 
         public void PlayMusic(string key)
         {
+            key = AudioCatalog.Available(key, k => Clip(AudioCatalog.MusicResources + k) != null);
             if (key == _musicKey) return;
             _musicKey = key;
             var clip = string.IsNullOrEmpty(key) ? null : Clip(AudioCatalog.MusicResources + key);
