@@ -100,6 +100,7 @@ namespace ResolverMaster.Editor
             ApplyProjectSettings();
             UiArtSetup.ImportTmpEssentials();
             UiKitGenerator.RegenerateSprites();
+            Chameleon.ChameleonPlaceholderArt.Ensure();
             UiKitAssets.EnsureAssets();
             ConfigAssets.EnsureAll();
             MainSceneBuilder.Build();

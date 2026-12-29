@@ -11,6 +11,8 @@ using ResolverMaster.Core.Save;
 using ResolverMaster.Core.UI;
 using ResolverMaster.Core.UI.Screens;
 using ResolverMaster.Games.Plumber;
+using ResolverMaster.Games.Chameleon;
+using ResolverMaster.Games.Chameleon.View;
 using ResolverMaster.Games.Penguin;
 using ResolverMaster.Games.TrafficJam;
 using ResolverMaster.Core.UI.Themes;
@@ -482,7 +484,125 @@ namespace ResolverMaster.Editor
                     home.ShowCard(Math.Max(0, ctx.Games.Games.ToList().FindIndex(g => g.Id == PenguinModule.Id)));
                 },
             },
+
+            // CM-001: Cami: Home (4th card), mode choice, tutorial, chapters and levels, a level per chapter, partial, light bulb, win,
+            // Challenge (first level, playing, out of moves, lost), daily challenge
+            HomeShot("home_cm", ChameleonModule.Id), HomeRecordsShot(ChameleonModule.Id),
+            ModeShot(ChameleonModule.Id, false), ModeShot(ChameleonModule.Id, true), FirstChallengeShot(ChameleonModule.Id),
+            TutorialShot("chameleon", 0), TutorialShot("chameleon", 1),
+            CmScreenShot("cm_chapters", 0), CmScreenShot("cm_levels_c4", 4),
+            CmGameShot("game_cm_c1_1", 0), CmGameShot("game_cm_c2_14", 13), CmGameShot("game_cm_c3_23", 22), CmGameShot("game_cm_c4_32", 31),
+            CmGameShot("game_cm_c5_41", 40), CmGameShot("game_cm_c6_50", 49), CmGameShot("game_cm_c7_63", 62),
+            CmGameShot("game_cm_partial", 40, BoardPreview.Partial),
+            CmGameShot("game_cm_hidden", 4, BoardPreview.Solved, after: (b, cfg) => b.PreviewWin(cfg.winHide + cfg.winBird * 0.3f)),
+            CmGameShot("game_cm_win", 4, BoardPreview.Solved, win: true),
+            CmChallengeShot("challenge_cm_game", 6, 0),
+            CmChallengeShot("challenge_cm_worried", 2, 0),
+            CmChallengeShot("challenge_cm_dive", 1, 0.5f),
+            CmChallengeShot("challenge_cm_carried", 1, 0.95f),
+            CmChallengeShot("challenge_cm_out_of_moves", 0, 0),
+            AdConfirmShot(ChameleonModule.Id, ResolverMaster.Core.Ads.RewardedAdUse.Continue),
         };
+
+        // ------------------------------------------------------------------ Cami shots (CM-001)
+
+        static Shot CmGameShot(string name, int levelIndex, BoardPreview state = BoardPreview.Start, bool win = false,
+            Action<ChameleonBoardView, ChameleonConfig> after = null) => new Shot
+        {
+            Name = name,
+            Setup = (ctx, m) =>
+            {
+                m.Get<GameScreen>(ScreenIds.Game).StartLevel(ctx.Games.FindModule(ChameleonModule.Id), levelIndex);
+                m.PushImmediate(ScreenIds.Game);
+            },
+            AfterLayout = (ctx, m) =>
+            {
+                var game = m.Get<GameScreen>(ScreenIds.Game);
+                game.Board.Refit();
+                game.Board.SnapVisuals();
+                game.Board.PreparePreview(state);
+                after?.Invoke((ChameleonBoardView)game.Board, ChameleonConfig.LoadOrDefault());
+                if (win) game.ShowWin(animate: false);
+            },
+        };
+
+        /// <summary>The chapter list (<paramref name="chapter"/> 0) or the levels of a chapter, with chapters 1-6 complete.</summary>
+        static Shot CmScreenShot(string name, int chapter) => new Shot
+        {
+            Name = name,
+            Setup = (ctx, m) =>
+            {
+                var module = ctx.Games.FindModule(ChameleonModule.Id);
+                var book = module.Story;
+                for (int i = 0; i < book.LevelCount - 9; i++) ctx.Data.progress.SetBest(StoryProgress.Mode, book.IdOf(i), 1 + (i * 5 % 3));
+                if (chapter == 0)
+                {
+                    m.Get<ChapterSelectScreen>(ScreenIds.ChapterSelect).Open(module);
+                    m.PushImmediate(ScreenIds.ChapterSelect);
+                }
+                else
+                {
+                    m.Get<LevelSelectScreen>(ScreenIds.LevelSelect).Open(module, chapter);
+                    m.PushImmediate(ScreenIds.LevelSelect);
+                }
+            },
+        };
+
+        /// <summary>
+        /// A sample Cami run (fixed seed) on level 23 with <paramref name="movesLeft"/> before the maximum (real moves that do not solve
+        /// it); <paramref name="lossAt"/> above 0: the loss scene at that time (one move left, so no popup covers it).
+        /// </summary>
+        static Shot CmChallengeShot(string name, int movesLeft, float lossAt) => new Shot
+        {
+            Name = name,
+            Setup = (ctx, m) =>
+            {
+                var module = ctx.Games.FindModule(ChameleonModule.Id);
+                var run = ResolverMaster.Core.Challenge.ChallengeRunState.Start(ChameleonModule.Id, 4242);
+                run.SetLevel(ResolverMaster.Core.Challenge.ChallengeRules.Generate(module.Challenge, run.runSeed, 23, 0));
+                run.stars = 40;
+                run.levelsCleared = 22;
+                var puzzle = new ChameleonPuzzle();
+                puzzle.Load(ChameleonChallenge.ToLevel(run.level, run.tierId, run.levelSeed, run.levelData, run.minMoves));
+                for (int i = 0; i < run.maxMoves - movesLeft; i++)
+                {
+                    int color = CmIdleColor(puzzle);
+                    if (color < 0 || !puzzle.ApplyHintColor(color)) break;
+                    run.OnMove(color);
+                }
+                ctx.Data.challenge.SetRun(run);
+                ctx.Data.challenge.SubmitScore(ChameleonModule.Id, 31, 14);
+                m.Get<GameScreen>(ScreenIds.Game).StartChallenge(module, run);
+                m.PushImmediate(ScreenIds.Game);
+            },
+            AfterLayout = (ctx, m) =>
+            {
+                var game = m.Get<GameScreen>(ScreenIds.Game);
+                game.Board.Refit();
+                game.Board.SnapVisuals();
+                if (lossAt > 0f) ((ChameleonBoardView)game.Board).PreviewLoss(lossAt);
+            },
+        };
+
+        /// <summary>The valid color that takes the fewest squares without solving the level (-1 = none).</summary>
+        static int CmIdleColor(ChameleonPuzzle puzzle)
+        {
+            var graph = puzzle.Graph;
+            int best = -1, bestCells = int.MaxValue;
+            for (int color = 0; color < ChameleonLayout.PaletteSize; color++)
+            {
+                if (color == puzzle.ZoneColor) continue;
+                var add = graph.Border(puzzle.Zone) & graph.OfColor(color);
+                if (add.IsEmpty || (puzzle.Zone | add).Equals(graph.All)) continue;
+                int cells = graph.CellsIn(add);
+                if (cells < bestCells)
+                {
+                    best = color;
+                    bestCells = cells;
+                }
+            }
+            return best;
+        }
 
         // ------------------------------------------------------------------ ErNa-021: records in Home, mode choice, first Challenge level
 

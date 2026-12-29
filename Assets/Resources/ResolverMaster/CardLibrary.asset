@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: CardLibrary
   m_EditorClassIdentifier: 
   entries:
+  - name: card_chameleon
+    sprite: {fileID: 21300000, guid: 516790c539bec9740a78b78001fa29cb, type: 3}
   - name: card_penguin
     sprite: {fileID: 21300000, guid: 59fca67e3e154ff582ca4615bc244428, type: 3}
   - name: card_plumber

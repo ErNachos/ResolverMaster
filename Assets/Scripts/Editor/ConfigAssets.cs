@@ -3,6 +3,7 @@ using System.IO;
 using ResolverMaster.Core.Puzzle;
 using ResolverMaster.Core.UI;
 using ResolverMaster.Core.UI.Themes;
+using ResolverMaster.Games.Chameleon;
 using ResolverMaster.Games.Penguin;
 using ResolverMaster.Games.Plumber;
 using ResolverMaster.Games.TrafficJam;
@@ -35,6 +36,10 @@ namespace ResolverMaster.Editor
         public const string PenguinConfigPath = PenguinDir + "/PenguinConfig.asset";
         public const string PenguinStoryPath = PenguinDir + "/penguin_story.json";
 
+        public const string ChameleonDir = "Assets/Resources/Games/Chameleon";
+        public const string ChameleonConfigPath = ChameleonDir + "/ChameleonConfig.asset";
+        public const string ChameleonStoryPath = ChameleonDir + "/chameleon_story.json";
+
         [MenuItem("Resolver Master/Setup/Ensure Config Assets")]
         public static void EnsureAll()
         {
@@ -44,6 +49,7 @@ namespace ResolverMaster.Editor
             Ensure<PlumberConfig>(PlumberConfigPath);
             Ensure<TrafficJamConfig>(TrafficJamConfigPath);
             Ensure<PenguinConfig>(PenguinConfigPath);
+            Ensure<ChameleonConfig>(ChameleonConfigPath);
             Ensure<ResolverMaster.Core.Audio.AudioConfig>(AudioConfigPath);
             AddMissingThemes();
             AddMissingPlumberStory();

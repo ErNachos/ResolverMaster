@@ -1,0 +1,15 @@
+# Cami minigame texts (Italian). Keys used by code: Scripts/Games/Chameleon/ChameleonKeys.cs
+game.chameleon.name = Cami
+
+chameleon.chapter1.name = Prato
+chameleon.chapter2.name = Bosco
+chameleon.chapter3.name = Torrente
+chameleon.chapter4.name = Giungla
+chameleon.chapter5.name = Mercato
+chameleon.chapter6.name = Barriera corallina
+chameleon.chapter7.name = Tempio
+
+# "Come si gioca"
+chameleon.guide.play = Tocca una casella vicina a Cami: Cami prende il suo colore e si allarga. Ogni tocco è una mossa.
+chameleon.guide.hide.title = Nasconditi!
+chameleon.guide.hide = Colora tutto il nascondiglio di un solo colore per nascondere Cami dall'uccello. I sassi non si colorano.

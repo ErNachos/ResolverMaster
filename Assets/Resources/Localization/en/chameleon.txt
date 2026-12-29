@@ -1,0 +1,15 @@
+# Cami minigame texts (English). Keys used by code: Scripts/Games/Chameleon/ChameleonKeys.cs
+game.chameleon.name = Cami
+
+chameleon.chapter1.name = Meadow
+chameleon.chapter2.name = Woods
+chameleon.chapter3.name = Stream
+chameleon.chapter4.name = Jungle
+chameleon.chapter5.name = Market
+chameleon.chapter6.name = Coral reef
+chameleon.chapter7.name = Temple
+
+# "How to play"
+chameleon.guide.play = Tap a square next to Cami: Cami takes its color and spreads. Every tap is one move.
+chameleon.guide.hide.title = Hide!
+chameleon.guide.hide = Paint the whole hiding place with a single color to hide Cami from the bird. Stones cannot be painted.

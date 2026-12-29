@@ -1,0 +1,1780 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b12d59cd5f119b349a8fd7a76a28e9d0, type: 3}
+  m_Name: ChameleonConfig
+  m_EditorClassIdentifier: 
+  colors:
+  - {r: 0.34509805, g: 0.7019608, b: 0.29803923, a: 1}
+  - {r: 0.96862745, g: 0.8156863, b: 0.28235295, a: 1}
+  - {r: 0.30980393, g: 0.5921569, b: 0.85882354, a: 1}
+  - {r: 0.5529412, g: 0.37254903, b: 0.7529412, a: 1}
+  - {r: 0.95686275, g: 0.6039216, b: 0.76862746, a: 1}
+  - {r: 0.93333334, g: 0.52156866, b: 0.20784314, a: 1}
+  stone: {r: 0.6039216, g: 0.6117647, b: 0.627451, a: 1}
+  patternShade: 0.2
+  spritePixelsPerCell: 192
+  boardInset: 26
+  compactCellBelow: 150
+  compactFrameScale: 0.5
+  compactOverflow: 16
+  skyHeight: 210
+  birdHeight: 185
+  camiSize: 1.16
+  hiddenAlpha: 0.28
+  waveTime: 0.26
+  popTime: 0.12
+  winHide: 0.35
+  winBird: 1.2
+  lossDive: 0.55
+  lossCarry: 0.75
+  storyMaxAttempts: 40000
+  storyMaxStates: 600000
+  storySeedBase: 7101000
+  challengeMaxAttempts: 1500
+  challengeMaxStates: 200000
+  chapters:
+  - nameKey: chameleon.chapter1.name
+    icon: landscape
+    color: {r: 0.6627451, g: 0.7882353, b: 0.49411765, a: 1}
+    theme: camimeadow
+  - nameKey: chameleon.chapter2.name
+    icon: game_chameleon
+    color: {r: 0.56078434, g: 0.6901961, b: 0.5254902, a: 1}
+    theme: camiwoods
+  - nameKey: chameleon.chapter3.name
+    icon: water_drop
+    color: {r: 0.62352943, g: 0.7647059, b: 0.7372549, a: 1}
+    theme: camistream
+  - nameKey: chameleon.chapter4.name
+    icon: palette
+    color: {r: 0.5254902, g: 0.6901961, b: 0.43137255, a: 1}
+    theme: camijungle
+  - nameKey: chameleon.chapter5.name
+    icon: storefront
+    color: {r: 0.7882353, g: 0.6901961, b: 0.54901963, a: 1}
+    theme: camimarket
+  - nameKey: chameleon.chapter6.name
+    icon: waves
+    color: {r: 0.7137255, g: 0.7882353, b: 0.72156864, a: 1}
+    theme: camireef
+  - nameKey: chameleon.chapter7.name
+    icon: castle
+    color: {r: 0.7490196, g: 0.69803923, b: 0.5764706, a: 1}
+    theme: camitemple
+  storyDifficulty:
+    tiers:
+    - id: st-1
+      firstLevel: 1
+      lastLevel: 1
+      values:
+      - key: cols
+        min: 5
+        max: 5
+      - key: rows
+        min: 6
+        max: 6
+      - key: colors
+        min: 3
+        max: 3
+      - key: stones
+        min: 0
+        max: 0
+      - key: walls
+        min: 0
+        max: 0
+      - key: minMoves
+        min: 3
+        max: 3
+    - id: st-2
+      firstLevel: 2
+      lastLevel: 2
+      values:
+      - key: cols
+        min: 5
+        max: 5
+      - key: rows
+        min: 6
+        max: 6
+      - key: colors
+        min: 3
+        max: 3
+      - key: stones
+        min: 0
+        max: 0
+      - key: walls
+        min: 0
+        max: 0
+      - key: minMoves
+        min: 4
+        max: 4
+    - id: st-3
+      firstLevel: 3
+      lastLevel: 3
+      values:
+      - key: cols
+        min: 5
+        max: 5
+      - key: rows
+        min: 6
+        max: 6
+      - key: colors
+        min: 3
+        max: 3
+      - key: stones
+        min: 0
+        max: 0
+      - key: walls
+        min: 0
+        max: 0
+      - key: minMoves
+        min: 4
+        max: 4
+    - id: st-4
+      firstLevel: 4
+      lastLevel: 4
+      values:
+      - key: cols
+        min: 5
+        max: 5
+      - key: rows
+        min: 6
+        max: 6
+      - key: colors
+        min: 3
+        max: 3
+      - key: stones
+        min: 0
+        max: 0
+      - key: walls
+        min: 0
+        max: 0
+      - key: minMoves
+        min: 5
+        max: 5
+    - id: st-5
+      firstLevel: 5
+      lastLevel: 5
+      values:
+      - key: cols
+        min: 5
+        max: 5
+      - key: rows
+        min: 6
+        max: 6
+      - key: colors
+        min: 3
+        max: 3
+      - key: stones
+        min: 0
+        max: 0
+      - key: walls
+        min: 0
+        max: 0
+      - key: minMoves
+        min: 5
+        max: 5
+    - id: st-6
+      firstLevel: 6
+      lastLevel: 6
+      values:
+      - key: cols
+        min: 5
+        max: 5
+      - key: rows
+        min: 6
+        max: 6
+      - key: colors
+        min: 3
+        max: 3
+      - key: stones
+        min: 0
+        max: 0
+      - key: walls
+        min: 0
+        max: 0
+      - key: minMoves
+        min: 6
+        max: 6
+    - id: st-7
+      firstLevel: 7
+      lastLevel: 7
+      values:
+      - key: cols
+        min: 5
+        max: 5
+      - key: rows
+        min: 6
+        max: 6
+      - key: colors
+        min: 3
+        max: 3
+      - key: stones
+        min: 0
+        max: 0
+      - key: walls
+        min: 0
+        max: 0
+      - key: minMoves
+        min: 5
+        max: 5
+    - id: st-8
+      firstLevel: 8
+      lastLevel: 8
+      values:
+      - key: cols
+        min: 5
+        max: 5
+      - key: rows
+        min: 6
+        max: 6
+      - key: colors
+        min: 3
+        max: 3
+      - key: stones
+        min: 0
+        max: 0
+      - key: walls
+        min: 0
+        max: 0
+      - key: minMoves
+        min: 6
+        max: 6
+    - id: st-9
+      firstLevel: 9
+      lastLevel: 9
+      values:
+      - key: cols
+        min: 5
+        max: 5
+      - key: rows
+        min: 6
+        max: 6
+      - key: colors
+        min: 3
+        max: 3
+      - key: stones
+        min: 0
+        max: 0
+      - key: walls
+        min: 0
+        max: 0
+      - key: minMoves
+        min: 7
+        max: 7
+    - id: st-10
+      firstLevel: 10
+      lastLevel: 10
+      values:
+      - key: cols
+        min: 5
+        max: 5
+      - key: rows
+        min: 7
+        max: 7
+      - key: colors
+        min: 4
+        max: 4
+      - key: stones
+        min: 0
+        max: 0
+      - key: walls
+        min: 0
+        max: 0
+      - key: minMoves
+        min: 6
+        max: 6
+    - id: st-11
+      firstLevel: 11
+      lastLevel: 11
+      values:
+      - key: cols
+        min: 5
+        max: 5
+      - key: rows
+        min: 7
+        max: 7
+      - key: colors
+        min: 4
+        max: 4
+      - key: stones
+        min: 0
+        max: 0
+      - key: walls
+        min: 0
+        max: 0
+      - key: minMoves
+        min: 6
+        max: 6
+    - id: st-12
+      firstLevel: 12
+      lastLevel: 12
+      values:
+      - key: cols
+        min: 5
+        max: 5
+      - key: rows
+        min: 7
+        max: 7
+      - key: colors
+        min: 4
+        max: 4
+      - key: stones
+        min: 0
+        max: 0
+      - key: walls
+        min: 0
+        max: 0
+      - key: minMoves
+        min: 7
+        max: 7
+    - id: st-13
+      firstLevel: 13
+      lastLevel: 13
+      values:
+      - key: cols
+        min: 5
+        max: 5
+      - key: rows
+        min: 7
+        max: 7
+      - key: colors
+        min: 4
+        max: 4
+      - key: stones
+        min: 0
+        max: 0
+      - key: walls
+        min: 0
+        max: 0
+      - key: minMoves
+        min: 7
+        max: 7
+    - id: st-14
+      firstLevel: 14
+      lastLevel: 14
+      values:
+      - key: cols
+        min: 6
+        max: 6
+      - key: rows
+        min: 8
+        max: 8
+      - key: colors
+        min: 4
+        max: 4
+      - key: stones
+        min: 0
+        max: 0
+      - key: walls
+        min: 0
+        max: 0
+      - key: minMoves
+        min: 8
+        max: 8
+    - id: st-15
+      firstLevel: 15
+      lastLevel: 15
+      values:
+      - key: cols
+        min: 6
+        max: 6
+      - key: rows
+        min: 8
+        max: 8
+      - key: colors
+        min: 4
+        max: 4
+      - key: stones
+        min: 0
+        max: 0
+      - key: walls
+        min: 0
+        max: 0
+      - key: minMoves
+        min: 9
+        max: 9
+    - id: st-16
+      firstLevel: 16
+      lastLevel: 16
+      values:
+      - key: cols
+        min: 6
+        max: 6
+      - key: rows
+        min: 8
+        max: 8
+      - key: colors
+        min: 4
+        max: 4
+      - key: stones
+        min: 0
+        max: 0
+      - key: walls
+        min: 0
+        max: 0
+      - key: minMoves
+        min: 8
+        max: 8
+    - id: st-17
+      firstLevel: 17
+      lastLevel: 17
+      values:
+      - key: cols
+        min: 6
+        max: 6
+      - key: rows
+        min: 8
+        max: 8
+      - key: colors
+        min: 4
+        max: 4
+      - key: stones
+        min: 0
+        max: 0
+      - key: walls
+        min: 0
+        max: 0
+      - key: minMoves
+        min: 9
+        max: 9
+    - id: st-18
+      firstLevel: 18
+      lastLevel: 18
+      values:
+      - key: cols
+        min: 6
+        max: 6
+      - key: rows
+        min: 8
+        max: 8
+      - key: colors
+        min: 4
+        max: 4
+      - key: stones
+        min: 0
+        max: 0
+      - key: walls
+        min: 0
+        max: 0
+      - key: minMoves
+        min: 10
+        max: 10
+    - id: st-19
+      firstLevel: 19
+      lastLevel: 19
+      values:
+      - key: cols
+        min: 6
+        max: 6
+      - key: rows
+        min: 8
+        max: 8
+      - key: colors
+        min: 4
+        max: 4
+      - key: stones
+        min: 4
+        max: 4
+      - key: walls
+        min: 0
+        max: 0
+      - key: minMoves
+        min: 8
+        max: 8
+    - id: st-20
+      firstLevel: 20
+      lastLevel: 20
+      values:
+      - key: cols
+        min: 6
+        max: 6
+      - key: rows
+        min: 8
+        max: 8
+      - key: colors
+        min: 4
+        max: 4
+      - key: stones
+        min: 4
+        max: 4
+      - key: walls
+        min: 0
+        max: 0
+      - key: minMoves
+        min: 9
+        max: 9
+    - id: st-21
+      firstLevel: 21
+      lastLevel: 21
+      values:
+      - key: cols
+        min: 6
+        max: 6
+      - key: rows
+        min: 8
+        max: 8
+      - key: colors
+        min: 4
+        max: 4
+      - key: stones
+        min: 5
+        max: 5
+      - key: walls
+        min: 0
+        max: 0
+      - key: minMoves
+        min: 9
+        max: 9
+    - id: st-22
+      firstLevel: 22
+      lastLevel: 22
+      values:
+      - key: cols
+        min: 6
+        max: 6
+      - key: rows
+        min: 8
+        max: 8
+      - key: colors
+        min: 4
+        max: 4
+      - key: stones
+        min: 5
+        max: 5
+      - key: walls
+        min: 0
+        max: 0
+      - key: minMoves
+        min: 10
+        max: 10
+    - id: st-23
+      firstLevel: 23
+      lastLevel: 23
+      values:
+      - key: cols
+        min: 6
+        max: 6
+      - key: rows
+        min: 8
+        max: 8
+      - key: colors
+        min: 4
+        max: 4
+      - key: stones
+        min: 6
+        max: 6
+      - key: walls
+        min: 0
+        max: 0
+      - key: minMoves
+        min: 10
+        max: 10
+    - id: st-24
+      firstLevel: 24
+      lastLevel: 24
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: colors
+        min: 4
+        max: 4
+      - key: stones
+        min: 6
+        max: 6
+      - key: walls
+        min: 0
+        max: 0
+      - key: minMoves
+        min: 11
+        max: 11
+    - id: st-25
+      firstLevel: 25
+      lastLevel: 25
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: colors
+        min: 4
+        max: 4
+      - key: stones
+        min: 7
+        max: 7
+      - key: walls
+        min: 0
+        max: 0
+      - key: minMoves
+        min: 10
+        max: 10
+    - id: st-26
+      firstLevel: 26
+      lastLevel: 26
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: colors
+        min: 4
+        max: 4
+      - key: stones
+        min: 7
+        max: 7
+      - key: walls
+        min: 0
+        max: 0
+      - key: minMoves
+        min: 11
+        max: 11
+    - id: st-27
+      firstLevel: 27
+      lastLevel: 27
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: colors
+        min: 4
+        max: 4
+      - key: stones
+        min: 8
+        max: 8
+      - key: walls
+        min: 0
+        max: 0
+      - key: minMoves
+        min: 12
+        max: 12
+    - id: st-28
+      firstLevel: 28
+      lastLevel: 28
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: colors
+        min: 5
+        max: 5
+      - key: stones
+        min: 0
+        max: 0
+      - key: walls
+        min: 0
+        max: 0
+      - key: minMoves
+        min: 10
+        max: 10
+    - id: st-29
+      firstLevel: 29
+      lastLevel: 29
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: colors
+        min: 5
+        max: 5
+      - key: stones
+        min: 0
+        max: 0
+      - key: walls
+        min: 0
+        max: 0
+      - key: minMoves
+        min: 11
+        max: 11
+    - id: st-30
+      firstLevel: 30
+      lastLevel: 30
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: colors
+        min: 5
+        max: 5
+      - key: stones
+        min: 0
+        max: 0
+      - key: walls
+        min: 0
+        max: 0
+      - key: minMoves
+        min: 12
+        max: 12
+    - id: st-31
+      firstLevel: 31
+      lastLevel: 31
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: colors
+        min: 5
+        max: 5
+      - key: stones
+        min: 0
+        max: 0
+      - key: walls
+        min: 0
+        max: 0
+      - key: minMoves
+        min: 12
+        max: 12
+    - id: st-32
+      firstLevel: 32
+      lastLevel: 32
+      values:
+      - key: cols
+        min: 8
+        max: 8
+      - key: rows
+        min: 10
+        max: 10
+      - key: colors
+        min: 5
+        max: 5
+      - key: stones
+        min: 0
+        max: 0
+      - key: walls
+        min: 0
+        max: 0
+      - key: minMoves
+        min: 13
+        max: 13
+    - id: st-33
+      firstLevel: 33
+      lastLevel: 33
+      values:
+      - key: cols
+        min: 8
+        max: 8
+      - key: rows
+        min: 10
+        max: 10
+      - key: colors
+        min: 5
+        max: 5
+      - key: stones
+        min: 0
+        max: 0
+      - key: walls
+        min: 0
+        max: 0
+      - key: minMoves
+        min: 14
+        max: 14
+    - id: st-34
+      firstLevel: 34
+      lastLevel: 34
+      values:
+      - key: cols
+        min: 8
+        max: 8
+      - key: rows
+        min: 10
+        max: 10
+      - key: colors
+        min: 5
+        max: 5
+      - key: stones
+        min: 0
+        max: 0
+      - key: walls
+        min: 0
+        max: 0
+      - key: minMoves
+        min: 13
+        max: 13
+    - id: st-35
+      firstLevel: 35
+      lastLevel: 35
+      values:
+      - key: cols
+        min: 8
+        max: 8
+      - key: rows
+        min: 10
+        max: 10
+      - key: colors
+        min: 5
+        max: 5
+      - key: stones
+        min: 0
+        max: 0
+      - key: walls
+        min: 0
+        max: 0
+      - key: minMoves
+        min: 14
+        max: 14
+    - id: st-36
+      firstLevel: 36
+      lastLevel: 36
+      values:
+      - key: cols
+        min: 8
+        max: 8
+      - key: rows
+        min: 10
+        max: 10
+      - key: colors
+        min: 5
+        max: 5
+      - key: stones
+        min: 0
+        max: 0
+      - key: walls
+        min: 0
+        max: 0
+      - key: minMoves
+        min: 15
+        max: 15
+    - id: st-37
+      firstLevel: 37
+      lastLevel: 37
+      values:
+      - key: cols
+        min: 8
+        max: 8
+      - key: rows
+        min: 10
+        max: 10
+      - key: colors
+        min: 5
+        max: 5
+      - key: stones
+        min: 14
+        max: 14
+      - key: walls
+        min: 1
+        max: 1
+      - key: minMoves
+        min: 13
+        max: 13
+    - id: st-38
+      firstLevel: 38
+      lastLevel: 38
+      values:
+      - key: cols
+        min: 8
+        max: 8
+      - key: rows
+        min: 10
+        max: 10
+      - key: colors
+        min: 5
+        max: 5
+      - key: stones
+        min: 14
+        max: 14
+      - key: walls
+        min: 1
+        max: 1
+      - key: minMoves
+        min: 14
+        max: 14
+    - id: st-39
+      firstLevel: 39
+      lastLevel: 39
+      values:
+      - key: cols
+        min: 8
+        max: 8
+      - key: rows
+        min: 10
+        max: 10
+      - key: colors
+        min: 5
+        max: 5
+      - key: stones
+        min: 15
+        max: 15
+      - key: walls
+        min: 1
+        max: 1
+      - key: minMoves
+        min: 15
+        max: 15
+    - id: st-40
+      firstLevel: 40
+      lastLevel: 40
+      values:
+      - key: cols
+        min: 8
+        max: 8
+      - key: rows
+        min: 10
+        max: 10
+      - key: colors
+        min: 5
+        max: 5
+      - key: stones
+        min: 15
+        max: 15
+      - key: walls
+        min: 1
+        max: 1
+      - key: minMoves
+        min: 15
+        max: 15
+    - id: st-41
+      firstLevel: 41
+      lastLevel: 41
+      values:
+      - key: cols
+        min: 8
+        max: 8
+      - key: rows
+        min: 10
+        max: 10
+      - key: colors
+        min: 5
+        max: 5
+      - key: stones
+        min: 16
+        max: 16
+      - key: walls
+        min: 1
+        max: 1
+      - key: minMoves
+        min: 16
+        max: 16
+    - id: st-42
+      firstLevel: 42
+      lastLevel: 42
+      values:
+      - key: cols
+        min: 8
+        max: 8
+      - key: rows
+        min: 10
+        max: 10
+      - key: colors
+        min: 5
+        max: 5
+      - key: stones
+        min: 16
+        max: 16
+      - key: walls
+        min: 1
+        max: 1
+      - key: minMoves
+        min: 17
+        max: 17
+    - id: st-43
+      firstLevel: 43
+      lastLevel: 43
+      values:
+      - key: cols
+        min: 8
+        max: 8
+      - key: rows
+        min: 10
+        max: 10
+      - key: colors
+        min: 5
+        max: 5
+      - key: stones
+        min: 17
+        max: 17
+      - key: walls
+        min: 1
+        max: 1
+      - key: minMoves
+        min: 16
+        max: 16
+    - id: st-44
+      firstLevel: 44
+      lastLevel: 44
+      values:
+      - key: cols
+        min: 8
+        max: 8
+      - key: rows
+        min: 10
+        max: 10
+      - key: colors
+        min: 5
+        max: 5
+      - key: stones
+        min: 17
+        max: 17
+      - key: walls
+        min: 1
+        max: 1
+      - key: minMoves
+        min: 17
+        max: 17
+    - id: st-45
+      firstLevel: 45
+      lastLevel: 45
+      values:
+      - key: cols
+        min: 8
+        max: 8
+      - key: rows
+        min: 10
+        max: 10
+      - key: colors
+        min: 5
+        max: 5
+      - key: stones
+        min: 18
+        max: 18
+      - key: walls
+        min: 1
+        max: 1
+      - key: minMoves
+        min: 18
+        max: 18
+    - id: st-46
+      firstLevel: 46
+      lastLevel: 46
+      values:
+      - key: cols
+        min: 8
+        max: 8
+      - key: rows
+        min: 10
+        max: 10
+      - key: colors
+        min: 6
+        max: 6
+      - key: stones
+        min: 8
+        max: 8
+      - key: walls
+        min: 0
+        max: 0
+      - key: minMoves
+        min: 16
+        max: 16
+    - id: st-47
+      firstLevel: 47
+      lastLevel: 47
+      values:
+      - key: cols
+        min: 8
+        max: 8
+      - key: rows
+        min: 10
+        max: 10
+      - key: colors
+        min: 6
+        max: 6
+      - key: stones
+        min: 9
+        max: 9
+      - key: walls
+        min: 0
+        max: 0
+      - key: minMoves
+        min: 17
+        max: 17
+    - id: st-48
+      firstLevel: 48
+      lastLevel: 48
+      values:
+      - key: cols
+        min: 8
+        max: 8
+      - key: rows
+        min: 10
+        max: 10
+      - key: colors
+        min: 6
+        max: 6
+      - key: stones
+        min: 10
+        max: 10
+      - key: walls
+        min: 0
+        max: 0
+      - key: minMoves
+        min: 18
+        max: 18
+    - id: st-49
+      firstLevel: 49
+      lastLevel: 49
+      values:
+      - key: cols
+        min: 8
+        max: 8
+      - key: rows
+        min: 10
+        max: 10
+      - key: colors
+        min: 6
+        max: 6
+      - key: stones
+        min: 11
+        max: 11
+      - key: walls
+        min: 0
+        max: 0
+      - key: minMoves
+        min: 19
+        max: 19
+    - id: st-50
+      firstLevel: 50
+      lastLevel: 50
+      values:
+      - key: cols
+        min: 8
+        max: 8
+      - key: rows
+        min: 10
+        max: 10
+      - key: colors
+        min: 6
+        max: 6
+      - key: stones
+        min: 12
+        max: 12
+      - key: walls
+        min: 1
+        max: 1
+      - key: minMoves
+        min: 20
+        max: 20
+    - id: st-51
+      firstLevel: 51
+      lastLevel: 51
+      values:
+      - key: cols
+        min: 8
+        max: 8
+      - key: rows
+        min: 10
+        max: 10
+      - key: colors
+        min: 6
+        max: 6
+      - key: stones
+        min: 13
+        max: 13
+      - key: walls
+        min: 1
+        max: 1
+      - key: minMoves
+        min: 19
+        max: 19
+    - id: st-52
+      firstLevel: 52
+      lastLevel: 52
+      values:
+      - key: cols
+        min: 8
+        max: 8
+      - key: rows
+        min: 10
+        max: 10
+      - key: colors
+        min: 6
+        max: 6
+      - key: stones
+        min: 14
+        max: 14
+      - key: walls
+        min: 1
+        max: 1
+      - key: minMoves
+        min: 20
+        max: 20
+    - id: st-53
+      firstLevel: 53
+      lastLevel: 53
+      values:
+      - key: cols
+        min: 8
+        max: 8
+      - key: rows
+        min: 10
+        max: 10
+      - key: colors
+        min: 6
+        max: 6
+      - key: stones
+        min: 15
+        max: 15
+      - key: walls
+        min: 1
+        max: 1
+      - key: minMoves
+        min: 21
+        max: 21
+    - id: st-54
+      firstLevel: 54
+      lastLevel: 54
+      values:
+      - key: cols
+        min: 8
+        max: 8
+      - key: rows
+        min: 10
+        max: 10
+      - key: colors
+        min: 6
+        max: 6
+      - key: stones
+        min: 16
+        max: 16
+      - key: walls
+        min: 1
+        max: 1
+      - key: minMoves
+        min: 22
+        max: 22
+    - id: st-55
+      firstLevel: 55
+      lastLevel: 55
+      values:
+      - key: cols
+        min: 8
+        max: 8
+      - key: rows
+        min: 10
+        max: 10
+      - key: colors
+        min: 6
+        max: 6
+      - key: stones
+        min: 18
+        max: 18
+      - key: walls
+        min: 1
+        max: 1
+      - key: minMoves
+        min: 20
+        max: 20
+    - id: st-56
+      firstLevel: 56
+      lastLevel: 56
+      values:
+      - key: cols
+        min: 8
+        max: 8
+      - key: rows
+        min: 10
+        max: 10
+      - key: colors
+        min: 6
+        max: 6
+      - key: stones
+        min: 19
+        max: 19
+      - key: walls
+        min: 1
+        max: 1
+      - key: minMoves
+        min: 21
+        max: 21
+    - id: st-57
+      firstLevel: 57
+      lastLevel: 57
+      values:
+      - key: cols
+        min: 8
+        max: 8
+      - key: rows
+        min: 10
+        max: 10
+      - key: colors
+        min: 6
+        max: 6
+      - key: stones
+        min: 20
+        max: 20
+      - key: walls
+        min: 1
+        max: 1
+      - key: minMoves
+        min: 22
+        max: 22
+    - id: st-58
+      firstLevel: 58
+      lastLevel: 58
+      values:
+      - key: cols
+        min: 8
+        max: 8
+      - key: rows
+        min: 10
+        max: 10
+      - key: colors
+        min: 6
+        max: 6
+      - key: stones
+        min: 21
+        max: 21
+      - key: walls
+        min: 1
+        max: 1
+      - key: minMoves
+        min: 23
+        max: 23
+    - id: st-59
+      firstLevel: 59
+      lastLevel: 59
+      values:
+      - key: cols
+        min: 8
+        max: 8
+      - key: rows
+        min: 10
+        max: 10
+      - key: colors
+        min: 6
+        max: 6
+      - key: stones
+        min: 22
+        max: 22
+      - key: walls
+        min: 1
+        max: 1
+      - key: minMoves
+        min: 24
+        max: 24
+    - id: st-60
+      firstLevel: 60
+      lastLevel: 60
+      values:
+      - key: cols
+        min: 8
+        max: 8
+      - key: rows
+        min: 10
+        max: 10
+      - key: colors
+        min: 6
+        max: 6
+      - key: stones
+        min: 23
+        max: 23
+      - key: walls
+        min: 1
+        max: 1
+      - key: minMoves
+        min: 25
+        max: 25
+    - id: st-61
+      firstLevel: 61
+      lastLevel: 61
+      values:
+      - key: cols
+        min: 8
+        max: 8
+      - key: rows
+        min: 10
+        max: 10
+      - key: colors
+        min: 6
+        max: 6
+      - key: stones
+        min: 24
+        max: 24
+      - key: walls
+        min: 1
+        max: 1
+      - key: minMoves
+        min: 26
+        max: 26
+    - id: st-62
+      firstLevel: 62
+      lastLevel: 62
+      values:
+      - key: cols
+        min: 8
+        max: 8
+      - key: rows
+        min: 10
+        max: 10
+      - key: colors
+        min: 6
+        max: 6
+      - key: stones
+        min: 25
+        max: 25
+      - key: walls
+        min: 1
+        max: 1
+      - key: minMoves
+        min: 27
+        max: 27
+    - id: st-63
+      firstLevel: 63
+      lastLevel: 63
+      values:
+      - key: cols
+        min: 8
+        max: 8
+      - key: rows
+        min: 10
+        max: 10
+      - key: colors
+        min: 6
+        max: 6
+      - key: stones
+        min: 26
+        max: 26
+      - key: walls
+        min: 1
+        max: 1
+      - key: minMoves
+        min: 28
+        max: 28
+  challengeDifficulty:
+    tiers:
+    - id: ch-1
+      firstLevel: 1
+      lastLevel: 2
+      values:
+      - key: cols
+        min: 6
+        max: 6
+      - key: rows
+        min: 7
+        max: 7
+      - key: colors
+        min: 4
+        max: 4
+      - key: stones
+        min: 0
+        max: 0
+      - key: walls
+        min: 0
+        max: 0
+      - key: minMoves
+        min: 8
+        max: 8
+    - id: ch-2
+      firstLevel: 3
+      lastLevel: 4
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 8
+        max: 8
+      - key: colors
+        min: 4
+        max: 4
+      - key: stones
+        min: 0
+        max: 0
+      - key: walls
+        min: 0
+        max: 0
+      - key: minMoves
+        min: 9
+        max: 9
+    - id: ch-3
+      firstLevel: 5
+      lastLevel: 6
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 8
+        max: 8
+      - key: colors
+        min: 5
+        max: 5
+      - key: stones
+        min: 0
+        max: 0
+      - key: walls
+        min: 0
+        max: 0
+      - key: minMoves
+        min: 10
+        max: 10
+    - id: ch-4
+      firstLevel: 7
+      lastLevel: 8
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: colors
+        min: 5
+        max: 5
+      - key: stones
+        min: 0
+        max: 0
+      - key: walls
+        min: 0
+        max: 0
+      - key: minMoves
+        min: 11
+        max: 11
+    - id: ch-5
+      firstLevel: 9
+      lastLevel: 10
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: colors
+        min: 5
+        max: 5
+      - key: stones
+        min: 6
+        max: 6
+      - key: walls
+        min: 0
+        max: 0
+      - key: minMoves
+        min: 12
+        max: 12
+    - id: ch-6
+      firstLevel: 11
+      lastLevel: 12
+      values:
+      - key: cols
+        min: 8
+        max: 8
+      - key: rows
+        min: 9
+        max: 9
+      - key: colors
+        min: 5
+        max: 5
+      - key: stones
+        min: 8
+        max: 8
+      - key: walls
+        min: 1
+        max: 1
+      - key: minMoves
+        min: 13
+        max: 13
+    - id: ch-7
+      firstLevel: 13
+      lastLevel: 14
+      values:
+      - key: cols
+        min: 7
+        max: 7
+      - key: rows
+        min: 9
+        max: 9
+      - key: colors
+        min: 6
+        max: 6
+      - key: stones
+        min: 6
+        max: 6
+      - key: walls
+        min: 0
+        max: 0
+      - key: minMoves
+        min: 14
+        max: 14
+    - id: ch-8
+      firstLevel: 15
+      lastLevel: 16
+      values:
+      - key: cols
+        min: 8
+        max: 8
+      - key: rows
+        min: 9
+        max: 9
+      - key: colors
+        min: 6
+        max: 6
+      - key: stones
+        min: 8
+        max: 8
+      - key: walls
+        min: 0
+        max: 0
+      - key: minMoves
+        min: 15
+        max: 15
+    - id: ch-9
+      firstLevel: 17
+      lastLevel: 18
+      values:
+      - key: cols
+        min: 8
+        max: 8
+      - key: rows
+        min: 10
+        max: 10
+      - key: colors
+        min: 6
+        max: 6
+      - key: stones
+        min: 8
+        max: 8
+      - key: walls
+        min: 0
+        max: 0
+      - key: minMoves
+        min: 16
+        max: 16
+    - id: ch-10
+      firstLevel: 19
+      lastLevel: 20
+      values:
+      - key: cols
+        min: 8
+        max: 8
+      - key: rows
+        min: 10
+        max: 10
+      - key: colors
+        min: 6
+        max: 6
+      - key: stones
+        min: 12
+        max: 12
+      - key: walls
+        min: 0
+        max: 0
+      - key: minMoves
+        min: 17
+        max: 17
+    - id: ch-11
+      firstLevel: 21
+      lastLevel: 23
+      values:
+      - key: cols
+        min: 8
+        max: 8
+      - key: rows
+        min: 10
+        max: 10
+      - key: colors
+        min: 6
+        max: 6
+      - key: stones
+        min: 14
+        max: 14
+      - key: walls
+        min: 1
+        max: 1
+      - key: minMoves
+        min: 18
+        max: 18
+    - id: ch-12
+      firstLevel: 24
+      lastLevel: 26
+      values:
+      - key: cols
+        min: 8
+        max: 8
+      - key: rows
+        min: 10
+        max: 10
+      - key: colors
+        min: 6
+        max: 6
+      - key: stones
+        min: 16
+        max: 16
+      - key: walls
+        min: 1
+        max: 1
+      - key: minMoves
+        min: 19
+        max: 19
+    - id: ch-13
+      firstLevel: 27
+      lastLevel: 29
+      values:
+      - key: cols
+        min: 8
+        max: 8
+      - key: rows
+        min: 10
+        max: 10
+      - key: colors
+        min: 6
+        max: 6
+      - key: stones
+        min: 18
+        max: 18
+      - key: walls
+        min: 1
+        max: 1
+      - key: minMoves
+        min: 20
+        max: 20
+    - id: ch-14
+      firstLevel: 30
+      lastLevel: 32
+      values:
+      - key: cols
+        min: 8
+        max: 8
+      - key: rows
+        min: 10
+        max: 10
+      - key: colors
+        min: 6
+        max: 6
+      - key: stones
+        min: 20
+        max: 20
+      - key: walls
+        min: 1
+        max: 1
+      - key: minMoves
+        min: 21
+        max: 21
+  challenge:
+    marginStartPercent: 60
+    marginEndPercent: 10
+    maxSeedRetries: 30
+    dailyTiers:
+    - ch-2
+    - ch-4
+    - ch-6
+    - ch-8
+    - ch-10

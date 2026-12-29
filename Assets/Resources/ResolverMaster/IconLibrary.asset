@@ -35,6 +35,8 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: f9e9535d75fdef342b15b82aaf14d5e6, type: 3}
   - name: fork
     sprite: {fileID: 21300000, guid: 017c15588effb654cb00a7c02d5b4c51, type: 3}
+  - name: game_chameleon
+    sprite: {fileID: 21300000, guid: 3e1dd13ead354354fbf74258e38bf947, type: 3}
   - name: game_penguin
     sprite: {fileID: 21300000, guid: b830a427fedd4f78b619d4654440b1d3, type: 3}
   - name: game_plumber

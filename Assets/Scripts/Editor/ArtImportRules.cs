@@ -14,7 +14,7 @@ namespace ResolverMaster.Editor
     public sealed class ArtImportRules : AssetPostprocessor
     {
         public static readonly string[] IllustrationDirs = { "Assets/Art/Plumber/", "Assets/Art/Cards/", "Assets/Art/TrafficJam/" };
-        public static readonly string[] CrispIllustrationDirs = { "Assets/Art/Penguin/" };
+        public static readonly string[] CrispIllustrationDirs = { "Assets/Art/Penguin/", "Assets/Art/Chameleon/" };
 
         static bool IsIcon(string path) => path.StartsWith("Assets/Art/Icons/");
         static bool IsAppIcon(string path) => path.StartsWith(AppIconSetup.Folder);
